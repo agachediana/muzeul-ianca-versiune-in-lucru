@@ -1,0 +1,3086 @@
+{
+ "date": {
+  "despre": "Informațiile publice ale site-ului Muzeului Ianca, citite direct din baza de date. Folosite de asistentul muzeului.",
+  "generat": "2026-11-26T16:34:45+00:00",
+  "muzeu": {
+   "nume": "Muzeul Ianca",
+   "asociatia": "Asociația cultural-istorică „Muzeul” Ianca",
+   "adresa": "Str. Gării nr. 9, Ianca, jud. Brăila",
+   "program": "Marți – Duminică 10:00 – 14:00 · Luni închis",
+   "orar": [
+    {
+     "zi": "Luni",
+     "deschis": null,
+     "inchis": null
+    },
+    {
+     "zi": "Marți",
+     "deschis": "10:00",
+     "inchis": "14:00"
+    },
+    {
+     "zi": "Miercuri",
+     "deschis": "10:00",
+     "inchis": "14:00"
+    },
+    {
+     "zi": "Joi",
+     "deschis": "10:00",
+     "inchis": "14:00"
+    },
+    {
+     "zi": "Vineri",
+     "deschis": "10:00",
+     "inchis": "14:00"
+    },
+    {
+     "zi": "Sâmbătă",
+     "deschis": "10:00",
+     "inchis": "14:00"
+    },
+    {
+     "zi": "Duminică",
+     "deschis": "10:00",
+     "inchis": "14:00"
+    }
+   ],
+   "telefon": "0723 609 033",
+   "email": "iancamuzeul@yahoo.ro",
+   "bilete": "https://muzeul-ianca.booktes.com/",
+   "preturi": "Adulți: 4,4 lei\nCopii, elevi și studenți: 2,2 lei (cu legitimație sau carnet de elev/student, arătat la intrare)\nPrețurile includ comisionul de plată online. Biletul cumpărat online e valabil o lună, iar ziua vizitei se poate alege.",
+   "grupuri": "Pentru grupurile mai mari, sunați-ne înainte: stabilim împreună ziua și ora și pregătim muzeul pentru voi. La nevoie, putem discuta și o vizită în afara programului obișnuit.",
+   "facebook": "https://www.facebook.com/muzeuliancadinjudetulbraila/",
+   "youtube": "https://www.youtube.com/channel/UCLBgqLUfyg9zFQsDvL5UjUA",
+   "site": "",
+   "acreditare": "Acreditat de Ministerul Culturii: O.M.C.C.P.N. nr. 2465/03.11.2009"
+  },
+  "evenimente": [
+   {
+    "titlu": "24 Ianuarie la Muzeul Ianca: Unirea Principatelor Române",
+    "stare": "trecut",
+    "data": "2020-01-24",
+    "sfarsit": "2020-01-24",
+    "data_text": "24 ianuarie 2020",
+    "adresa": "index.php/stiri-si-evenimente/evenimente/24-ianuarie-la-muzeul-ianca-unirea-principatelor-romane"
+   },
+   {
+    "titlu": "Moș Crăciun la Muzeul Ianca",
+    "stare": "trecut",
+    "data": "2019-12",
+    "sfarsit": "2019-12-31",
+    "data_text": "decembrie 2019",
+    "adresa": "index.php/stiri-si-evenimente/evenimente/mos-craciun-la-muzeul-ianca"
+   },
+   {
+    "titlu": "Muzeul Ianca la ceas aniversar",
+    "stare": "trecut",
+    "data": "2019-11-29",
+    "sfarsit": "2019-11-29",
+    "data_text": "29 noiembrie 2019",
+    "adresa": "index.php/stiri-si-evenimente/evenimente/muzeul-ianca-la-ceas-aniversar"
+   },
+   {
+    "titlu": "Lansare de carte la Muzeul Ianca",
+    "stare": "trecut",
+    "data": "2019-11-15",
+    "sfarsit": "2019-11-15",
+    "data_text": "15 noiembrie 2019",
+    "adresa": "index.php/stiri-si-evenimente/evenimente/lansare-de-carte-la-muzeul-ianca"
+   },
+   {
+    "titlu": "„Muzeul Ianca – promotor al tradiției locale”",
+    "stare": "trecut",
+    "data": "2019-11",
+    "sfarsit": "2019-11-30",
+    "data_text": "noiembrie 2019",
+    "adresa": "index.php/stiri-si-evenimente/evenimente/muzeul-ianca-promotor-al-traditiei-locale"
+   },
+   {
+    "titlu": "ÎPS Casian în vizită la Muzeul Ianca",
+    "stare": "trecut",
+    "data": "2019-10-31",
+    "sfarsit": "2019-10-31",
+    "data_text": "31 octombrie 2019",
+    "adresa": "index.php/stiri-si-evenimente/evenimente/ips-casian-in-vizita-la-muzeul-ianca"
+   },
+   {
+    "titlu": "Școala de vară: „Tradiția la Ianca – lucruri vechi la vremuri noi”",
+    "stare": "trecut",
+    "data": "2019-08-19",
+    "sfarsit": "2019-08-31",
+    "data_text": "19–31 august 2019",
+    "adresa": "index.php/stiri-si-evenimente/evenimente/scoala-de-vara-traditia-la-ianca-lucruri-vechi-la-vremuri-no"
+   },
+   {
+    "titlu": "„Vremuri de altădată” la aniversarea a 20 de ani a muzeului",
+    "stare": "trecut",
+    "data": "2019-08-09",
+    "sfarsit": "2019-08-09",
+    "data_text": "9 august 2019",
+    "adresa": "index.php/stiri-si-evenimente/evenimente/vremuri-de-altadata-la-aniversarea-a-20-de-ani-a-muzeului"
+   },
+   {
+    "titlu": "Ziua Eroilor alături de Muzeul Ianca",
+    "stare": "trecut",
+    "data": "2019-06",
+    "sfarsit": "2019-06-30",
+    "data_text": "iunie 2019",
+    "adresa": "index.php/stiri-si-evenimente/evenimente/ziua-eroilor-alaturi-de-muzeul-ianca"
+   },
+   {
+    "titlu": "Noaptea Muzeelor la Muzeul Ianca",
+    "stare": "trecut",
+    "data": "2019-05",
+    "sfarsit": "2019-05-31",
+    "data_text": "mai 2019",
+    "adresa": "index.php/stiri-si-evenimente/evenimente/noaptea-muzeelor-la-muzeul-ianca"
+   },
+   {
+    "titlu": "Stejari pentru eroi",
+    "stare": "trecut",
+    "data": "2019-03-29",
+    "sfarsit": "2019-03-29",
+    "data_text": "29 martie 2019",
+    "adresa": "index.php/stiri-si-evenimente/evenimente/stejari-pentru-eroi"
+   },
+   {
+    "titlu": "Mica Unire, marcată la Muzeul Ianca",
+    "stare": "trecut",
+    "data": "2019-01",
+    "sfarsit": "2019-01-31",
+    "data_text": "ianuarie 2019",
+    "adresa": "index.php/stiri-si-evenimente/evenimente/mica-unire-marcata-la-muzeul-ianca"
+   },
+   {
+    "titlu": "Datini, tradiții și obiceiuri de Crăciun",
+    "stare": "trecut",
+    "data": "2018-12",
+    "sfarsit": "2018-12-31",
+    "data_text": "decembrie 2018",
+    "adresa": "index.php/stiri-si-evenimente/evenimente/datini-traditii-si-obiceiuri-de-craciun"
+   },
+   {
+    "titlu": "Proiectul „Ianca – Centenar – Unire și Recunoștință”",
+    "stare": "trecut",
+    "data": "2018-11",
+    "sfarsit": "2018-11-30",
+    "data_text": "noiembrie 2018",
+    "adresa": "index.php/stiri-si-evenimente/evenimente/proiectul-ianca-centenar-unire-si-recunostinta"
+   },
+   {
+    "titlu": "Școala de vară: „De la micii sanitari la Regina Maria – mama răniților”",
+    "stare": "trecut",
+    "data": "2018-07",
+    "sfarsit": "2018-07-31",
+    "data_text": "iulie 2018",
+    "adresa": "index.php/stiri-si-evenimente/evenimente/scoala-de-vara-de-la-micii-sanitari-la-regina-maria-mama-ran"
+   },
+   {
+    "titlu": "Noaptea Europeană a Muzeelor la Ianca",
+    "stare": "trecut",
+    "data": "2018-05",
+    "sfarsit": "2018-05-31",
+    "data_text": "mai 2018",
+    "adresa": "index.php/stiri-si-evenimente/evenimente/noaptea-europeana-a-muzeelor-la-ianca"
+   },
+   {
+    "titlu": "Lecție despre eroul brăilean Stan Poetaș, din Primul Război Mondial",
+    "stare": "trecut",
+    "data": "2018-03",
+    "sfarsit": "2018-03-31",
+    "data_text": "martie 2018",
+    "adresa": "index.php/stiri-si-evenimente/evenimente/lectie-despre-eroul-brailean-stan-poetas-din-primul-razboi-m"
+   },
+   {
+    "titlu": "Omagierea Unirii lui Cuza: de la Mica la Marea Unire",
+    "stare": "trecut",
+    "data": "2018-01-24",
+    "sfarsit": "2018-01-24",
+    "data_text": "24 ianuarie 2018",
+    "adresa": "index.php/stiri-si-evenimente/evenimente/omagierea-unirii-lui-cuza-de-la-mica-la-marea-unire"
+   },
+   {
+    "titlu": "Expoziție cu obiecte donate de Casa Regală",
+    "stare": "trecut",
+    "data": "2017-12",
+    "sfarsit": "2017-12-31",
+    "data_text": "decembrie 2017",
+    "adresa": "index.php/stiri-si-evenimente/evenimente/expozitie-cu-obiecte-donate-de-casa-regala"
+   },
+   {
+    "titlu": "Expoziție militară la Muzeul Ianca",
+    "stare": "trecut",
+    "data": "2017-10-20",
+    "sfarsit": "2017-10-20",
+    "data_text": "20 octombrie 2017",
+    "adresa": "index.php/stiri-si-evenimente/evenimente/expozitie-militara-la-muzeul-ianca"
+   },
+   {
+    "titlu": "Școala de vară, ediția a X-a: „Ianca Eroică”",
+    "stare": "trecut",
+    "data": "2017-07",
+    "sfarsit": "2017-07-31",
+    "data_text": "iulie 2017",
+    "adresa": "index.php/stiri-si-evenimente/evenimente/scoala-de-vara-editia-a-x-a-ianca-eroica"
+   },
+   {
+    "titlu": "Eroii satelor noastre – povestiri de război",
+    "stare": "trecut",
+    "data": "2016-11-29",
+    "sfarsit": "2016-11-29",
+    "data_text": "29 noiembrie 2016",
+    "adresa": "index.php/stiri-si-evenimente/evenimente/eroii-satelor-noastre-povestiri-de-razboi"
+   },
+   {
+    "titlu": "Expoziție: „Pionieri ai aeronauticii din spațiul brăilean”",
+    "stare": "trecut",
+    "data": "2016-11",
+    "sfarsit": "2016-11-30",
+    "data_text": "noiembrie 2016",
+    "adresa": "index.php/stiri-si-evenimente/evenimente/expozitie-pionieri-ai-aeronauticii-din-spatiul-brailean"
+   },
+   {
+    "titlu": "Muzeul Ianca își mărește biblioteca",
+    "stare": "trecut",
+    "data": "2016-08",
+    "sfarsit": "2016-08-31",
+    "data_text": "august 2016",
+    "adresa": "index.php/stiri-si-evenimente/evenimente/muzeul-ianca-isi-mareste-biblioteca"
+   },
+   {
+    "titlu": "Școala de vară la Muzeul Ianca",
+    "stare": "trecut",
+    "data": "2016-07-25",
+    "sfarsit": "2016-07-25",
+    "data_text": "25 iulie 2016",
+    "adresa": "index.php/stiri-si-evenimente/evenimente/scoala-de-vara-la-muzeul-ianca"
+   },
+   {
+    "titlu": "Mica Unire la Muzeul Ianca",
+    "stare": "trecut",
+    "data": "2016-01-24",
+    "sfarsit": "2016-01-24",
+    "data_text": "24 ianuarie 2016",
+    "adresa": "index.php/stiri-si-evenimente/evenimente/mica-unire-la-muzeul-ianca"
+   },
+   {
+    "titlu": "In memoriam Georgeta Crainic",
+    "stare": "trecut",
+    "data": "2015-12",
+    "sfarsit": "2015-12-31",
+    "data_text": "decembrie 2015",
+    "adresa": "index.php/stiri-si-evenimente/evenimente/in-memoriam-georgeta-crainic"
+   },
+   {
+    "titlu": "Ziua Națională la Muzeul Ianca",
+    "stare": "trecut",
+    "data": "2015-11",
+    "sfarsit": "2015-11-30",
+    "data_text": "noiembrie 2015",
+    "adresa": "index.php/stiri-si-evenimente/evenimente/ziua-nationala-la-muzeul-ianca"
+   },
+   {
+    "titlu": "Ziua Eroilor celebrată la Muzeul Ianca",
+    "stare": "trecut",
+    "data": "2015-05",
+    "sfarsit": "2015-05-31",
+    "data_text": "mai 2015",
+    "adresa": "index.php/stiri-si-evenimente/evenimente/ziua-eroilor-celebrata-la-muzeul-ianca"
+   },
+   {
+    "titlu": "Lecție de istorie și de încondeiat ouă",
+    "stare": "trecut",
+    "data": "2015-04",
+    "sfarsit": "2015-04-30",
+    "data_text": "aprilie 2015",
+    "adresa": "index.php/stiri-si-evenimente/evenimente/lectie-de-istorie-si-de-incondeiat-oua"
+   }
+  ],
+  "pagini": [
+   {
+    "titlu": "Visit the museum",
+    "categorie": "Uncategorised",
+    "adresa": "index.php/visit",
+    "actualizat": "2026-11-19 08:35:02",
+    "text": "The Ianca Museum is a local history museum in Ianca, Brăila County, on the Brăila Plain, in south-eastern Romania. It was opened on 1 December 1999 by Professor Ion M. Bărbuceanu and is accredited by the Romanian Ministry of Culture (Order no. 2465 of 3 November 2009). It is run by the „Muzeul” Ianca Cultural-Historical Association. What you can see Building A: the art section, the library and the exhibition dedicated to the Great Union of 1918. Building B: the church, the army, the school and village life: everyday objects, tools, folk costumes and rugs, and the aviation history of the Ianca airfield. Building C: a traditional peasant house, moved to the museum courtyard from the village of Oprișenești. Building D: the tool shed, with traditional painted carts. Opening hours Tuesday to Sunday, 10:00 to 14:00. Closed on Mondays. Address Str. Gării nr. 9, Ianca, Brăila County, Romania. Contact and tickets Phone: +40 723 609 033 E-mail: iancamuzeul@yahoo.ro Tickets can be bought online at muzeul-ianca.booktes.com. For groups and school visits, please call or write to us before you come. Virtual tour You can also walk through the museum online, in the 360° virtual tour, and turn 31 objects around in 3D in the photo galleries. The rest of the website is in Romanian."
+   },
+   {
+    "titlu": "Vizită și bilete",
+    "categorie": "Uncategorised",
+    "adresa": "index.php/vizita",
+    "actualizat": "2026-11-07 12:57:54",
+    "text": ""
+   },
+   {
+    "titlu": "Politica de confidențialitate",
+    "categorie": "Uncategorised",
+    "adresa": "index.php/confidentialitate",
+    "actualizat": "2026-11-18 21:28:52",
+    "text": "Politica de confidențialitate este în pregătire. Până la publicarea ei, pentru orice întrebare despre datele personale ne puteți scrie la iancamuzeul@yahoo.ro sau ne puteți suna la 0723 609 033. Site-ul nu folosește cookie-uri de urmărire și nu încarcă hărți, tururi sau videoclipuri de pe alte site-uri până nu le deschideți dumneavoastră."
+   },
+   {
+    "titlu": "Amplasament",
+    "categorie": "Uncategorised",
+    "adresa": "index.php/despre/amplasament",
+    "actualizat": "2026-11-07 13:50:06",
+    "text": "Muzeul din orașul Ianca, județul Brăila, este găzduit într-o casă construită înainte de ultimul război mondial și donată de proprietar autorităților din Ianca. Fondatorul muzeului este profesorul Ion Bărbuceanu, sufletul acestei instituții. Muzeul are mai multe încăperi în care sunt prezentate obiectele colecționate cu multă pasiune de profesorul Ion Bărbuceanu, fondatorul și directorul acestei instituții de cultură din Ianca. Muzeul ilustrează existența satului românesc, a școlii de altădată, a bisericii strămoșești și a aviației militare de la Aerodromul Ianca."
+   },
+   {
+    "titlu": "Tur virtual",
+    "categorie": "Uncategorised",
+    "adresa": "index.php/muzeul-in-imagini/tur-virtual",
+    "actualizat": "2026-10-24 07:12:26",
+    "text": ""
+   },
+   {
+    "titlu": "Galerii foto",
+    "categorie": "Uncategorised",
+    "adresa": "index.php/muzeul-in-imagini/galerii-foto",
+    "actualizat": "2026-10-24 07:12:26",
+    "text": ""
+   },
+   {
+    "titlu": "Contact",
+    "categorie": "Uncategorised",
+    "adresa": "index.php/contact",
+    "actualizat": "2026-10-22 12:07:29",
+    "text": ""
+   },
+   {
+    "titlu": "Artă",
+    "categorie": "Uncategorised",
+    "adresa": "index.php/muzeul-in-imagini/galerii-foto/arta",
+    "actualizat": "2026-10-22 12:18:29",
+    "text": ""
+   },
+   {
+    "titlu": "Științe",
+    "categorie": "Uncategorised",
+    "adresa": "index.php/muzeul-in-imagini/galerii-foto/stiinte",
+    "actualizat": "2026-10-22 12:18:28",
+    "text": ""
+   },
+   {
+    "titlu": "Etnografie",
+    "categorie": "Uncategorised",
+    "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+    "actualizat": "2026-10-22 12:18:27",
+    "text": ""
+   },
+   {
+    "titlu": "Oamenii muzeului",
+    "categorie": "Uncategorised",
+    "adresa": "index.php/oamenii-muzeului",
+    "actualizat": "2026-11-07 13:50:06",
+    "text": "Prof. Ion M. Bărbuceanu, muzeograf Profesor de istorie pensionar, pasionat de artă și literatură, a pus bazele muzeului din orașul brăilean Ianca, mergând din casă în casă pentru a aduna exponate. Pentru profesorul Ion Bărbuceanu nimic nu este prea mult atunci când vine vorba despre zona în care s-a născut și trăiește. O zonă eminamente rurală a dat țării oameni de cultură și eroi care ar cădea definitiv în uitare dacă nu ar exista persoane care să readucă în mintea contemporanilor faptele lor din trecut. Sursa: Adevărul Născut 15 decembrie 1946, Oprișănești, Brăila Studii Facultatea de Istorie și Filozofie, București Gala Premiilor Culturale Brăilene, 27 ianuarie 2012 Diploma de excelență și trofeul au fost obținute de Muzeul din Ianca, prin prof. Ion Bărbuceanu, pentru salvgardarea și promovarea mărturiilor tradiționale ale locuirii sătești specifice zonei Brăilei. Un profesor, un muzeu, un eveniment zonal De remarcat cum un singur om, profesorul Bărbuceanu, a reușit să promoveze la Ianca un proiect pentru care prin alte locuri se cheltuie prea mult banul public sau nu se face nimic. Respectabil, omul a reușit să atragă alături autoritățile și oamenii de suflet, astfel că, din 1999, a înființat și administrează un muzeu bogat și în piese rare. Sursa: Viața Liberă"
+   },
+   {
+    "titlu": "Istoric muzeu",
+    "categorie": "Uncategorised",
+    "adresa": "index.php/despre/istoric",
+    "actualizat": "2026-11-07 13:50:06",
+    "text": "1833 Este menționată în documentele vremii existența primei Biserici Ortodoxe la Ianca, pe moșia cucoanei Elena Drugănescu, construită din cărămidă și acoperită cu olane, cu preotul Vasile. 1930–1941 Învățătorii Moroianu Ștefan (de la Școala nr. 1 Ianca), Dogărescu Mihai (director la Școala nr. 2 Sărățeni Ianca, revizor școlar de zonă) și Boboc Ghiță de la Școala din satul Oprișănești au avut în preocuparea lor și realizarea unor scurte monografii ale localității, ale școlii și bisericii. 1938 Este menționată în localitatea Ianca prima școală, cu primul ei învățător, Tudor Sârbu Rizea. 1958–1968 Profesorii de istorie de la Liceul Teoretic „Constantin Angelescu”, precum prof. Liviu Cojocaru și prof. Costel Paraschiv, au amenajat în holul central mai multe vitrine cu obiecte de valoare istorică: colecții numismatice, de documente, de istorie locală, plachete, decorații, brevete și medalii ale unor veterani de război, fotografii vechi din zonă. 1968–1978 Învățătorul Anastasiu Dumitru, fost director al Școlii din satul Târlele Filiu, director de Cămin Cultural din Ianca, a amenajat în 3 camere din această instituție o expoziție de etnografie, cu multe obiecte colecționate din zonă. După plecarea sa din localitate, acest mic muzeu s-a desființat. 1979–1989 Prof. Ion M. Bărbuceanu avea amenajate în Școlile nr. 1 și nr. 2 din Ianca colțuri muzeistice. 1995 Prof. Ion M. Bărbuceanu solicită Consiliului Local al orașului Ianca un spațiu pentru muzeu. Prin HCL 45/21 dec. 1995, Consiliul Local aprobă deschiderea unui muzeu în localul Școlii nr. 1 Ianca, unde acesta funcționa ca profesor. 1995–1998 Mai multe solicitări ale prof. Ion M. Bărbuceanu adresate Consiliului Local Ianca pentru acordarea unei clădiri pentru muzeu. 1998 La Unitatea Militară de Aviație Ianca, după plecarea trupelor sovietice și dizlocarea Regimentului 49 Aviație Vânătoare-Bombardament, s-a amenajat o secție de istoria aviației numită Sala de Tradiție, cu uniforme militare de aviație, chiar și din perioada interbelică, și documente legate de începuturile aeronauticii reactive în România. Aici, la Ianca, la 26 iunie 1951, a avut loc primul zbor al unui avion militar cu reacție în România. În timpul Revoluției, o parte din această colecție a fost luată pentru viitorul Muzeu al Aviației de la București. 26 noiembrie 1998 Prof. Ion M. Bărbuceanu obține de la Consiliul Local, pentru muzeu, o locație stabilă: clădirea din strada Gării nr. 9 (H.C.L. nr. 102/26.XI.1998). 1999 Prof. Ion M. Bărbuceanu contactează Muzeul Brăilei „Carol I”, pe prof. univ. dr. Ionel Cândea, managerul muzeului, care acordă sprijin logistic și unele exponate în custodie pentru amenajarea muzeului. 25 februarie 1999 Prof. Ion M. Bărbuceanu obține repartizarea, în folosință gratuită, a unei camere din imobilul muzeului, pentru înființarea unei asociații și fundații cultural-umanitare (H.C.L. nr. 21/25.02.1999). 25 octombrie 1999 Fundația cultural-istorică „Bălașa” dobândește personalitate juridică la Tribunalul Brăila. Membrii fondatori: dr. Nicolae Baltă, născut în satul Perișoru, medic, șef de secție la Spitalul Filantropia din București, preot paroh Ispas Vasile, de la Biserica din Ianca, și prof. Ion M. Bărbuceanu. Dr. Nicolae Robitu, fiu al localității Ianca, fost deținut politic, a fost inițiatorul acestei fundații pentru înființarea muzeului. Fundația „Bălașa” a contribuit, împreună cu Muzeul Brăilei „Carol I” și Primăria orașului Ianca, la întemeierea muzeului. 1 decembrie 1999 Deschiderea oficială a muzeului de către prof. Ion M. Bărbuceanu, în prezența prof. univ. dr. Ionel Cândea, directorul Muzeului Brăilei „Carol I”, a comandorului Sandache Paul, directorul Muzeului Național al Aviației Române, și a unor personalități județene și locale (președintele CJ Brăila, conf. univ. dr. Aurel Gabriel Simionescu, și primarul orașului Ianca, prof. Oprișan Tudor). Coordonator și muzeograf voluntar, de la înființare și până azi: prof. Ion M. Bărbuceanu. Februarie 2000 Se extinde activitatea muzeului și în Corpul B, anexă a Corpului A (H.C.L. nr. 10/24.02.2000). 22 iulie 2003 Ministerul Culturii și Cultelor aprobă înființarea instituției culturale „Muzeul Ianca” (adresa nr. 1519/30.07.2003). 2004 Încheierea Protocolului de parteneriat între Consiliul Local al orașului Ianca și Asociația cultural-istorică „Muzeul” Ianca (H.C.L. nr. 8/2004, primar Fănel George Chiriță). 2009 Acreditarea muzeului de către Ministerul Culturii, Cultelor și Patrimoniului Național (ordinul ministrului nr. 2465/3.XI.2009). 2010 Darea în folosință gratuită a întregului Corp B de către Primăria orașului Ianca, după mutarea acesteia într-o nouă locație. 2011–2012 Strămutarea unei case țărănești din satul Oprișenești în curtea muzeului și deschiderea ei, cu sprijinul specialiștilor de la Secția Etnografie a Muzeului Brăilei „Carol I”, coordonați de dr. Brîndușa Ilie, și al prof. univ. dr. Ionel Cândea. Principalul sponsor material a fost ROMSILVA. Inițiator și realizator al proiectului: prof. Ion M. Bărbuceanu, în parteneriat cu Muzeul Brăilei „Carol I” și Primăria Ianca. 2012 Consiliul Județean Brăila aprobă protocolul de parteneriat între Muzeul Brăilei „Carol I” și Asociația cultural-istorică „Muzeul” Ianca (H.C.J. nr. 107/25.09.2012) și sprijină financiar reabilitarea acoperișului Corpului B. 2013–2014 Proiectul „Gospodăria țărănească din zona de câmpie a Brăilei”, finanțat de AFCN (anexă la casa țărănească), inaugurat la 23 noiembrie 2013. „Școala de la Muzeu”, curs de inițiere „Calculatorul, prietenul meu”, finanțat de Fundația PACT București. Reabilitarea sălii de conferințe și amenajarea bibliotecii muzeului, cu sprijinul Fundației PACT. 2014 Reparații capitale la Corpul B, în valoare de 10.000 lei, de către SC Miofan Agrotrans SRL (ing. Marin Ionuț și cdt. aviație Marin Ștefan). Proiectul „Valori cultural-istorice ale orașului Ianca”, finanțat de Consiliul Județean Brăila. 23 iulie 2014 Asociației cultural-istorice „Muzeul” Ianca i se recunoaște, prin Hotărârea nr. 613, statutul de asociație de utilitate publică. 2016 Proiectul „Totul pentru o planetă vie”, finanțat de Fundația pentru Parteneriat (Programul Spații Verzi), și proiectul „Pionieri ai aeronauticii din spațiul brăilean. Ianca și aeronautica”, finanțat de Consiliul Județean Brăila. S-a reamenajat Secția Aviație a muzeului. 2017 Proiectul „Uniforme și însemne ale unităților militare brăilene în Primul Război Mondial. Ianca Eroică”, finanțat de Consiliul Județean Brăila, și broșura „Ianca Eroică”. 2018 Proiectul „Ianca – Centenar – Unire și Recunoștință”, cu broșura cu același nume, și pliantul „Muzeul Ianca – Un început pentru viitor”. 2019 Proiectul „Muzeul Ianca – promotor al tradiției locale”, finanțat de Consiliul Județean Brăila, în parteneriat cu Secția Etnografie a Muzeului Brăilei „Carol I”. 2020–2021 Proiectul „Muzeul Ianca – de la muzeul real la cel virtual”, cu consultant științific dr. Brîndușa Ilie (Muzeul Brăilei „Carol I”, Secția Etnografie). Publicații Pionieri ai aeronauticii din spațiul brăilean Ianca Eroică Ianca – Centenar – Unire și Recunoștință, coord. Ion M. Bărbuceanu, Editura Lucas, Brăila Muzeul Ianca – Un început pentru viitor Muzeul Ianca – promotor al tradiției locale, editori Ion M. Bărbuceanu și Brîndușa Ilie, Editura Lucas, Brăila La toate proiectele de mai sus, manager de proiect a fost prof. Ion M. Bărbuceanu."
+   },
+   {
+    "titlu": "Comunicate de presă",
+    "categorie": "Uncategorised",
+    "adresa": "index.php/despre/comunicate-de-presa",
+    "actualizat": "2026-10-22 12:18:26",
+    "text": ""
+   },
+   {
+    "titlu": "Corpurile muzeului",
+    "categorie": "Uncategorised",
+    "adresa": "index.php/corpurile-muzeului",
+    "actualizat": "2026-11-07 13:50:06",
+    "text": "Corpul A · Secția Artă și Expoziții Temporare Clădire construită la jumătatea secolului al XX-lea și donată de proprietar, până la intrarea României în al Doilea Război Mondial, Administrației Plasei Ianca. A fost, pe rând, Circă fiscală a Plasei Ianca, iar în timpul războiului, atât pentru germani, cât și pentru ruși, sediu al comandamentului militar zonal. După încheierea războiului a fost sediu al PCR Ianca, al Casei Pionierului și, după Revoluție, al Bibliotecii orășenești. În anul 1998, Consiliul Local al orașului Ianca, la solicitarea profesorului Ion M. Bărbuceanu, acordă această clădire pentru înființarea unui muzeu în orașul Ianca. Corpul B · Biserica, Armata, Școala și Viața Satului Clădire construită în timpul regimului comunist, anexă a Corpului A, spațiu pentru Casa Pionierului. Începând cu anul 1990 aici au funcționat mai multe servicii ale Primăriei Ianca, instituție vecină acestui așezământ. După mutarea Primăriei în noul sediu de pe Calea Brăilei, acest corp de clădire a fost dat în folosință gratuită muzeului. Cu sprijinul Consiliului Județean Brăila și al Primăriei Ianca (primar Fănel George Chiriță) s-a realizat un acoperiș nou, iar pentru interior muzeul a beneficiat de sprijinul financiar al domnilor Marin Ștefan și Marin Ionuț. Toate încăperile au fost reabilitate spre a fi folosite în scop muzeal. În holul clădirii se află o expoziție de costume naționale, piese din cultura țărănească și unelte agricole. Corpul C · Casa țărănească Casa țărănească a fost strămutată în curtea muzeului din satul Oprișenești. A fost construită de Stan Mortu în perioada 1909–1910. Moștenitorii acestuia au vândut-o familiei Mitrea Stan și Radian, care a construit pe acel teren un complex comercial. Profesorul Ion M. Bărbuceanu, în înțelegere cu această familie, primește gratuit casa pentru a o aduce în curtea muzeului. În colaborare cu Muzeul Brăilei „Carol I”, cu sprijinul prof. univ. dr. Ionel Cândea, se acordă sprijinul de specialitate pentru valorificarea științifică a casei, prin dr. Brîndușa Ilie, muzeograf la Secția Etnografie. Munca maistrului Radu Nenu și a nepotului său, din satul Plopu, în perioada 2011–2012, a făcut posibilă aducerea casei în muzeu, iar transportul materialelor a fost asigurat de Primăria orașului Ianca. Interiorul casei reproduce habitatul cotidian al unei familii de țărani din Câmpia Brăilei de acum 100 de ani. Piesele expuse aparțin fondului personal al familiei Ion și Ecaterina Bărbuceanu, strânse din generație în generație de la bunici, părinți, socri și rude apropiate. Corpul D · Depozitul de unelte În Depozitul de unelte sunt expuse unelte din zona de câmpie a Brăilei: un car, mai multe căruțe, diferite pluguri și unelte care arată civilizația agricolă specifică acestei zone etnografice. În curtea interioară a muzeului este amenajat un model de gospodărie țărănească din zonă, unde regăsim bucătăria de vară, umbrarul, fântâna cu cumpănă și ulucul din piatră pentru animale, porumbarul și cotețul pentru păsări. Proiectul a fost realizat cu fonduri AFCN, manager de proiect prof. Ion M. Bărbuceanu."
+   },
+   {
+    "titlu": "Și tu poți susține Muzeul Ianca",
+    "categorie": "Uncategorised",
+    "adresa": "index.php/sustine-muzeul",
+    "actualizat": "2026-11-07 13:50:06",
+    "text": "Istoria și cultura orașului Ianca trăiesc și sunt susținute prin activitatea Muzeului Ianca. Sponsorizările și mecanismul de redirecționare a 3,5% din impozitul pe venit ajută muzeul să-și continue activitatea. Descarcă și completează formularul 230 sau adaugă online, la Declarația Unică, Asociația „Muzeul” Ianca ca beneficiar al celor 3,5% din impozitul pe venit. Contactează-ne pentru detalii."
+   },
+   {
+    "titlu": "Asociația „Muzeul” Ianca",
+    "categorie": "Uncategorised",
+    "adresa": "index.php/despre/asociatia",
+    "actualizat": "2026-11-07 13:50:06",
+    "text": "Asociația cultural-istorică „Muzeul” Ianca este un O.N.G. de utilitate publică ce are în subordine Muzeul din orașul Ianca, județul Brăila. Conform statutului, Asociația noastră militează pentru valorificarea prin muzeu a tradițiilor locale din zonă. Președintele de onoare al Asociației este prof. univ. dr. Ionel Cândea, managerul Muzeului Brăilei „Carol I”, membru corespondent al Academiei Române. Asociația a fost constituită juridic la jumătatea anului 2000, când Guvernul României anulează prevederile Legii nr. 21/1924 și emite Ordonanța nr. 26/2000. Obiectivele Asociației Cercetarea în vederea valorificării științifice, educative și culturale a zonei de câmpie a Brăilei, reflectată în patrimoniul muzeului. Cercetare pe domenii, cât și interdisciplinar, pentru identificarea, conservarea și valorificarea muzeală a patrimoniului cultural și natural. Implicarea în activitățile legale menite să contribuie la ocrotirea mediului înconjurător și a patrimoniului cultural național. Membrii Asociației Prof. univ. dr. Ionel Cândea Managerul Muzeului Brăilei „Carol I”, membru corespondent al Academiei Române, președinte de onoare Prof. Ion M. Bărbuceanu Președinte Dr. Marcel Isac Chestor-general (r) Ion Moțoc Chestor-general (r) Ștefan Marin Comandant aviație civilă Nicolae Ionașcu Comandor (r) aviator Dorin Ilie Ecaterina Bărbuceanu Educatoare Marius Diaconu Manager Muzeul nu este bugetat, se autofinanțează prin cotizații ale membrilor Asociației, sponsorizări, donații și accesări, prin concurs, de proiecte cu finanțare nerambursabilă. Muzeul Ianca a primit un sprijin valoros din partea Consiliului Județean Brăila, a Consiliului Local și Primăriei Ianca (primari Oprișan Tudor și Fănel George Chiriță), Muzeului Brăilei „Carol I”, prin prof. univ. dr. Ionel Cândea și dr. Brîndușa Ilie, cât și din partea unor persoane fizice din zonă; dintre acestea, amintim pe domnii: comandant aviație civilă Marin Ștefan, manager Nae Moise, manager Stanciu Niță, manager Mitache Gicu și profesor Dragomir Ștefănuț."
+   },
+   {
+    "titlu": "24 Ianuarie la Muzeul Ianca: Unirea Principatelor Române",
+    "categorie": "Evenimente",
+    "adresa": "index.php/stiri-si-evenimente/evenimente/24-ianuarie-la-muzeul-ianca-unirea-principatelor-romane",
+    "actualizat": "2026-10-22 18:34:08",
+    "text": "După 161 de ani, ziua de 24 ianuarie, ne face din nou să retrăim, cel puțin la nivel de poveste, acești câțiva ani făcuți de strămoșii noștri pentru tot ce înseamnă astăzi România. Astfel, Muzeul Ianca, la inițiativa d-lui prof. Ion M. Barbuceanu, a sărbătorit in data de 24 ianuarie 2020, Unirea Principatelor Române, printr-o activitate deosebită la care au luat parte dl. director al Liceului Teoretic „C. Angelescu” Ianca, Stefanut Dragomir, elevi ai liceului, coordonați de doamnele prof. înv. primar Mădălina Boboc și Gina Constantin, părinții elevilor, cadre didactice pensionare, cadre militare în rezervă, dar și alți cetățeni ai orașului. Programul a debutat cu intonarea Imnului național, după care a urmat oficierea slujbei religioase de către Preot Paroh Cristian Cosmin Ion, continuând cu inegalabila lecția de istorie a d-lui prof. Bărbuceanu, după care elevii au prezentat un adevărat spectacol de poezii și cântece patriotice, încheind cu o „HORĂ MARE A MICII UNIRI”. Mulțumim tuturor celor ce au avut plăcerea de a participa la acest eveniment istoric!"
+   },
+   {
+    "titlu": "Moș Crăciun la Muzeul Ianca",
+    "categorie": "Evenimente",
+    "adresa": "index.php/stiri-si-evenimente/evenimente/mos-craciun-la-muzeul-ianca",
+    "actualizat": "2026-10-22 18:34:08",
+    "text": "Într-o frumoasa după amiază, Moș Crăciun a poposit și la muzeu. Aici dl.prof. Ion Barbuceanu a pregătit surprize pentru elevii claselor I B și C. P. B de la Liceul Teoretic „C. Angelescu” Ianca, care după ce au prezentat un scurt program artistic au primit daruri, iar părinții acestora au fost invitați să viziteze muzeul. Muzeul Ianca mulțumește celor ce au ajutat în realizarea acestei surprize și urează tuturor SĂRBĂTORI BINECUVÂNTATE și CRĂCIUN FERICIT!!!"
+   },
+   {
+    "titlu": "Muzeul Ianca la ceas aniversar",
+    "categorie": "Evenimente",
+    "adresa": "index.php/stiri-si-evenimente/evenimente/muzeul-ianca-la-ceas-aniversar",
+    "actualizat": "2026-10-22 18:34:08",
+    "text": "Vineri, 29 noiembrie, Muzeul Ianca a fost sărbătorit pentru împlinirea a 20 de ani de la înființare. Evenimentul a fost marcat printr-un mic spectacol, avându-i ca protagoniști pe actrița Vanesa Radu, solista de muzică populară Maria Radu și Viorica Vasile, elevă la Liceul Teoretic Constantin Angelescu. Domnul vicepreședinte al Consiliului Județean Brăila, Epureanu Ionel, a înmânat, în semn de recunoștință, diplome tuturor celor care au fost aproape de-a lungul timpului, sprijinind activitatea de pe lângă muzeu, începând cu fondatorul acestuia, prof. Ion M. Bărbuceanu. Mulțumiri celor prezenți! La multi ani, Muzeul Ianca!"
+   },
+   {
+    "titlu": "Lansare de carte la Muzeul Ianca",
+    "categorie": "Evenimente",
+    "adresa": "index.php/stiri-si-evenimente/evenimente/lansare-de-carte-la-muzeul-ianca",
+    "actualizat": "2026-10-22 18:34:08",
+    "text": "15 NOIEMBRIE 2019 - MUZEUL IANCA a găzduit două evenimente deosebit de importante - LANSARE DE CARTE - \" MUZEUL IANCA-PROMOTOR AL TRADIȚIIEI LOCALE” autori Ion M. Bărbuceanu, Brîndușa Ilie \"PE TREPTE” - autor Viorel Mortu"
+   },
+   {
+    "titlu": "„Muzeul Ianca – promotor al tradiției locale”",
+    "categorie": "Evenimente",
+    "adresa": "index.php/stiri-si-evenimente/evenimente/muzeul-ianca-promotor-al-traditiei-locale",
+    "actualizat": "2026-10-22 18:34:08",
+    "text": "Proiectul „MUZEUL IANCA-PROMOTOR AL TRADIȚIEI LOCALE” s-a încheiat cu o festivitate deosebită la care au luat parte reprezentanți ai C. J. Brăila, Muzeul Brăilei „Carol I”, Liceul Teoretic „C. Angelescu” Ianca, C. D. I. Brăila, precum și preot Cristian Cosmin Ion, elevi ai Liceului Teoretic „C. Angelescu” Ianca, coordonați de doamnele prof. înv. primar Mădălina Boboc și Marioara Enache, dar și părinți ai acestora. Activitatea a debutat cu intonarea Imnului național, urmată de binecuvântarea părintelui, după care, domnul prof. Ion Barbuceanu a mulțumit tuturor celor implicați în proiect prin acordarea unor plachete și medalii. Programul a continuat cu un recital de muzică populară susținut de prof. Maria Radu, iar elevii au încins o adevărată horă strămoșească. Atât elevii, cât și invitații au vizitat expoziția „Lucruri vechi la vremuri noi”, apoi au fost serviți cu gogoși calde și sucuri."
+   },
+   {
+    "titlu": "ÎPS Casian în vizită la Muzeul Ianca",
+    "categorie": "Evenimente",
+    "adresa": "index.php/stiri-si-evenimente/evenimente/ips-casian-in-vizita-la-muzeul-ianca",
+    "actualizat": "2026-10-22 18:34:08",
+    "text": "In data de 31.octombrie 2019, Muzeul Ianca a avut onoarea de a primi vizita ÎPS CASIAN, care a fost întâmpinat de elevi cu tradiționalul colac și sare, apoi a vizitat Casa Țărănească, unde a stat de vorbă cu bătrânele din satul Oprișenești ce lucrau de zor la război, a vizitat depozitul de unelete, dar și celelalte secții ale muzeului, declarându-se foarte încântat de cele văzute. În continuare ÎPS CASIAN a asistat la un scurt program artistic pe care talentații școlărei de la CLS. PREGĂTITOARE B din cadrul Liceului Teoretic „C. Angelescu”- Ianca l-au pregătit cu mare atenție, copilașii primind binecuvântarea ÎPS Casian."
+   },
+   {
+    "titlu": "Școala de vară: „Tradiția la Ianca – lucruri vechi la vremuri noi”",
+    "categorie": "Evenimente",
+    "adresa": "index.php/stiri-si-evenimente/evenimente/scoala-de-vara-traditia-la-ianca-lucruri-vechi-la-vremuri-no",
+    "actualizat": "2026-10-22 18:34:08",
+    "text": "Timp de două săptămâni, elevi din clasele a III-a şi a IV-a au asimilat cunoştinţe despre istoria locurilor dimprejurul oraşului Ianca. În perioada 19-31 august, la Muzeul Ianca s-a desfăşurat Şcoala de vară. Tema aleasă pentru această ediţie din 2019 a fost “Tradiţia la Ianca - Lucruri vechi la vremuri noi”. Partener: Muzeul Brăilei „Carol I”, Secția Etnografie, reprezentant dr. Brîndușa Ilie"
+   },
+   {
+    "titlu": "„Vremuri de altădată” la aniversarea a 20 de ani a muzeului",
+    "categorie": "Evenimente",
+    "adresa": "index.php/stiri-si-evenimente/evenimente/vremuri-de-altadata-la-aniversarea-a-20-de-ani-a-muzeului",
+    "actualizat": "2026-10-22 18:34:08",
+    "text": "La împlinirea a 20 de ani de la înfiinţarea Muzeului Ianca, vineri, 9 august, în micul oraş brăilean a avut loc un evenimentul ce a făcut parte din proiectul “Muzeul Ianca-promotor al tradiţiei locale”, gândit de prof. Ion M. Bărbuceanu, avându-i ca parteneri pe Parohia “Sf. Ioan Botezătorul” Ianca I, Liceul Teoretic “Constantin Angelescu”, Biblioteca comunală Mircea Vodă şi Muzeul Brăilei “Carol I”. Proiectul a fost finanţat de Consiliul Judeţean Brăila."
+   },
+   {
+    "titlu": "Ziua Eroilor alături de Muzeul Ianca",
+    "categorie": "Evenimente",
+    "adresa": "index.php/stiri-si-evenimente/evenimente/ziua-eroilor-alaturi-de-muzeul-ianca",
+    "actualizat": "2026-10-22 18:34:08",
+    "text": "De Înălțarea Domnului și de Ziua Eroilor, din inițiativa conducerii muzeului Ianca, membri ai filialei Ianca a Asociației Cadrelor Militare în Rezervă și Retragere- președinte lt.col(r) Antonescu Georgică, cu participarea unui grup de elevi din clasele a III-a și a IV-a de la Liceul Constantin Angelescu coordonați de d-na prof. Boboc Mădălina, profesori pensionari din Ianca, au mers la Cimitirul orășenesc, la Aleea Eroilor, unde la cele 142 de cruci ale Eroilor din Ianca, căzuți în Războiul de Independență 1877-1878, în primul și al II-lea Război Mondial, au fost depuse flori și a fost aprinsă câte o lumânare!"
+   },
+   {
+    "titlu": "Noaptea Muzeelor la Muzeul Ianca",
+    "categorie": "Evenimente",
+    "adresa": "index.php/stiri-si-evenimente/evenimente/noaptea-muzeelor-la-muzeul-ianca",
+    "actualizat": "2026-10-22 18:34:08",
+    "text": "Noaptea Muzeelor este un eveniment de succes European desfasurat la nivel international si aflat acum la Muzeul nostru. Va invitam, mic si mare, ca si in acest an sa vizitati expozitiile, salile si sa ascultati povestirile despre eroii nostri."
+   },
+   {
+    "titlu": "Stejari pentru eroi",
+    "categorie": "Evenimente",
+    "adresa": "index.php/stiri-si-evenimente/evenimente/stejari-pentru-eroi",
+    "actualizat": "2026-10-22 18:34:08",
+    "text": "Vineri 29 martie 2019, la inițiativa Muzeului IANCA, în parteneriat cu Primăria Bordei Verde și Ocolul Silvic Ianca, împreună cu elevii din clasa a IV-a A de la Liceul Teoretic „C. Angelescu ” Ianca, coordonați de doamna prof.înv.primar Boboc Mădălina, elevi ai căror bunici și străbunici au fost strămutați din satul Budișteni în orașul Ianca, locuind în prezent pe strada Budișteni din oraș, alături de elevii Școlii Gimnaziale Bordei Verde, îndrumați de doamna director Dogarescu-Lipan Marioara, au hotărât să planteze în acest areal în jurul Troiței „,stejari pentru eroi”."
+   },
+   {
+    "titlu": "Mica Unire, marcată la Muzeul Ianca",
+    "categorie": "Evenimente",
+    "adresa": "index.php/stiri-si-evenimente/evenimente/mica-unire-marcata-la-muzeul-ianca",
+    "actualizat": "2026-10-22 18:34:08",
+    "text": "Momentul Unirii Principatelor a fost marcat la Ianca, la sediul Asociaţiei Cultural-Istorică “Muzeul” Ianca, unde a avut loc un eveniment cu ocazia sărbătoririi a 160 de ani de la înfăptuirea Micii Uniri. Activitatea a început cu intonarea imnului şi serviciul religios oficiat de preotul paroh Cristian Cosmin Ion. Apoi, prof. Ion Bărbuceanu a ţinut un discurs, o adevărată lecţie de istorie, despre evenimentele din 1859."
+   },
+   {
+    "titlu": "Datini, tradiții și obiceiuri de Crăciun",
+    "categorie": "Evenimente",
+    "adresa": "index.php/stiri-si-evenimente/evenimente/datini-traditii-si-obiceiuri-de-craciun",
+    "actualizat": "2026-10-22 18:34:08",
+    "text": "“Datini, traditii si obiceiuri romanesti de Craciun si Anul Nou” – activitate extracurriculara desfasurata la Liceul Teoretic “Constantin Angelescu”-Ianca in colaborare cu Scoala Gimnaziala “ Mihai Viteazul”din Braila si Asociatia cultural – istorica “Muzeul Ianca”. Elevii clasei a III-a B de la Scoala Gimnaziala \"MIhai Viteazul\" din Braila insotiti de doamnele invatatoare Daniela Adriana Cotet, Alina Chiru si Mădălina Boboc au venit in vizita la muzeu pentru a finaliza aceasta activitate intr-un cadru adecvat temei alese."
+   },
+   {
+    "titlu": "Proiectul „Ianca – Centenar – Unire și Recunoștință”",
+    "categorie": "Evenimente",
+    "adresa": "index.php/stiri-si-evenimente/evenimente/proiectul-ianca-centenar-unire-si-recunostinta",
+    "actualizat": "2026-10-22 18:34:08",
+    "text": "Muzeul din Ianca a găzduit un nou eveniment dedicat Centenarului Marii Uniri, în cadrul proiectului “Ianca-Centenar – Unire şi Recunoştinţă”. Sala de festivităţi a instituţiei a devenit neîncăpătoare pentru participanţi, printre care s-au numărat reprezentanţi ai Consiliului Judeţean Brăila, Serviciului Arhivelor Naţionale Brăila şi Asociaţiei “RoMilitaria”. Activitatea a început cu un moment religios dedicat eroilor căzuţi pe toate câmpurile de luptă şi cu prezentarea proiectului de către managerul acestuia, prof. Ion M. Bărbuceanu."
+   },
+   {
+    "titlu": "Școala de vară: „De la micii sanitari la Regina Maria – mama răniților”",
+    "categorie": "Evenimente",
+    "adresa": "index.php/stiri-si-evenimente/evenimente/scoala-de-vara-de-la-micii-sanitari-la-regina-maria-mama-ran",
+    "actualizat": "2026-10-22 18:34:08",
+    "text": "A devenit deja o tradiţie ca Muzeul din Ianca să organizeze “Şcoala de Vară”, in anul 2018 evenimentul ajungând la a XI-a ediţie. Tematica acestui an a fost “De la micii sanitari la Regina Maria - mama răniţilor”, iar pe parcusul a două săptămâni elevi de clasele primare de la Liceul Teoretic Constantin Angelescu Ianca au participat la o serie de activităţi."
+   },
+   {
+    "titlu": "Noaptea Europeană a Muzeelor la Ianca",
+    "categorie": "Evenimente",
+    "adresa": "index.php/stiri-si-evenimente/evenimente/noaptea-europeana-a-muzeelor-la-ianca",
+    "actualizat": "2026-10-22 18:34:08",
+    "text": "Noaptea Muzeelor este un eveniment de succes European desfasurat la nivel international si aflat acum la Muzeul nostru, la cea de a opta editie! Va invitam, mic si mare, ca in acest an sa vizitati expozitia permanenta: \"Uniforme si insemne a Unitatilor militare brailene in Marele Razboi (1916-1918). Ianca Eroica\"- Proiect realizat de catre noi, in vara anului trecut, cu finantare primita din partea Consiliului Judetean Braila si a Primariei Ianca. Alaturi de expozitia din corpul B al muzeului va asteapta \"Casa taraneasca\" - casa muzeu si depozitul de unelte agricole specifice zonei noastre."
+   },
+   {
+    "titlu": "Lecție despre eroul brăilean Stan Poetaș, din Primul Război Mondial",
+    "categorie": "Evenimente",
+    "adresa": "index.php/stiri-si-evenimente/evenimente/lectie-despre-eroul-brailean-stan-poetas-din-primul-razboi-m",
+    "actualizat": "2026-10-22 18:34:08",
+    "text": "CENTENAR- UNIREA BASARABIEI CU ROMANIA - Eroul brailean general Stan Poetas, cazut in lupta pentru eliberarea Basarabiei O frumoasă lecţie de istorie despre eroul brăilean Stan Poetaş, general în timpul Primului Război Mondial, a fost ţinută în cadrul Muzeului Ianca, atât de fondatorul muzeului, prof. Ion Bărbuceanu, cât şi de cei aflaţi la conducerea Filialelor Judeţene a Cadrelor Militare în Rezervă şi Retragere şi a Cultului Eroilor. Publicul a fost format din elevi ai Liceului Teoretic “Constantin Angelescu” din Ianca, însoţiţi de profesorii Manuel Grosu şi Costel Berchiu, dar şi de directorul liceulu, Ştefănuţ Dragomir."
+   },
+   {
+    "titlu": "Omagierea Unirii lui Cuza: de la Mica la Marea Unire",
+    "categorie": "Evenimente",
+    "adresa": "index.php/stiri-si-evenimente/evenimente/omagierea-unirii-lui-cuza-de-la-mica-la-marea-unire",
+    "actualizat": "2026-10-22 18:34:08",
+    "text": "Împlinirea celor 159 de ani de la Unirea lui Cuza va fi marcată şi la Ianca, Miercuri, 24 ianuarie, la Sala de Conferinţe a Muzeului Orăşenesc Ianca, unde va avea loc manifestarea cultural-memorativă din programul “1918 - Centar România - Ianca. Eroica Ianca - 2018”, cu tema “Omagierea Unirii lui Cuza. De la Mica la Marea Unire”."
+   },
+   {
+    "titlu": "Expoziție cu obiecte donate de Casa Regală",
+    "categorie": "Evenimente",
+    "adresa": "index.php/stiri-si-evenimente/evenimente/expozitie-cu-obiecte-donate-de-casa-regala",
+    "actualizat": "2026-10-22 18:34:08",
+    "text": "Muzeul “Ianca”, în colaborare cu Liceul Teoretic “Constantin Angelescu” Ianca şi Parohia “Sf. Ioan Botezătorul”, au organizat o expoziţie cu obiecte donate chiar de Casa Regală muzeului. Este vorba despre o icoană pe sticlă, o fotografie cu prima vizită a Regelui Mihai şi întâlnirea cu Patriarhul, o farfurie din ceramică, timbre UNESCO, plus alte fotografii care ilustrează momente din viaţa Regelui."
+   },
+   {
+    "titlu": "Expoziție militară la Muzeul Ianca",
+    "categorie": "Evenimente",
+    "adresa": "index.php/stiri-si-evenimente/evenimente/expozitie-militara-la-muzeul-ianca",
+    "actualizat": "2026-10-22 18:34:08",
+    "text": "Festivitățile de Vineri 20 octombrie 2017, din Sala de Conferință a Muzeului Ianca au inclus: -Scurt serviciu religios închinat eroilor noștri căzuți pe toate câmpurile de lupta -Vernisajul expoziției „Uniforme, decorații, fotografii și documente din Marele Război 1916-1918” -Moment artistic de cântece patriotice: „Eroi am fost, eroi sunt încă” -Moment demonstrativ a 6 voluntari în uniforme din primul război mondial cu mânuiri de arme conform regulamentelor vremii. Proiect finanțat de Consiliul Județean Brăila - 2017 Manager proiect: Ion M. Bărbuceanu"
+   },
+   {
+    "titlu": "Școala de vară, ediția a X-a: „Ianca Eroică”",
+    "categorie": "Evenimente",
+    "adresa": "index.php/stiri-si-evenimente/evenimente/scoala-de-vara-editia-a-x-a-ianca-eroica",
+    "actualizat": "2026-10-22 18:34:08",
+    "text": "În curtea muzeului din Ianca a avut loc ceremonialul de deschidere a celei de-a X-a ediții Școală de Vara. Tematică acestei ediții se încadrează în ciclul manifestărilor naționale dedicate momentului: “Centenar- Mărăști-Mărășești-Oituz”. După cuvântul de deschidere a acestei ediții de către profesorul Ion M. Bărbuceanu, fondatorul Muzeului Ianca și inițiatorul acestui proiect, profesoara Constantin Georgeta de la Liceul Teoretic “Constantin Angelescu” Ianca, prezintă copiilor programul, pe zile, al acestei ediții."
+   },
+   {
+    "titlu": "Eroii satelor noastre – povestiri de război",
+    "categorie": "Evenimente",
+    "adresa": "index.php/stiri-si-evenimente/evenimente/eroii-satelor-noastre-povestiri-de-razboi",
+    "actualizat": "2026-10-22 18:34:08",
+    "text": "Aniversarea Centenarului Primului Război Mondial a fost marcată, marţi, 29 noiembrie 2016, la Muzeul din Ianca. Manifestarea a fost organizată în parteneriat cu Asociaţia cadrelor militare în rezervă şi în retragere Brăila şi Liceul Tehnologic „Nicolae Oncescu” Ianca. Activitatea EROII SATELOR NOASTRE - poveşti de război a fost dedicată eroilor ţărani din Ianca şi satele componente - Plopu, Perişoru, Oprişeneşti şi Berleşti - despre ale căror fapte a vorbit profesorul Ion M. Bărbuceanu- fondatorul muzeului Ianca."
+   },
+   {
+    "titlu": "Expoziție: „Pionieri ai aeronauticii din spațiul brăilean”",
+    "categorie": "Evenimente",
+    "adresa": "index.php/stiri-si-evenimente/evenimente/expozitie-pionieri-ai-aeronauticii-din-spatiul-brailean",
+    "actualizat": "2026-10-22 18:34:08",
+    "text": "Muzeul Ianca – realizat la inițiativa profesorului de istorie Ion M. Bărbuceanu – a găzduit în această perioadaluna Noiembrie 2016 o interesantă expoziție care amintește contemporanilor că la Ianca a fost un aerodrom (n.aut. Din nefericire, astăzi nu mai este funcțional, fiind desființat de Ministeruil Apărării Naționale sub coordonarea căruia se află). De altfel, cei care trec prin localitate (un drum național, DN 2B, traversează orașul) pot să vadă un avion de mici dimensiuni așezat pe post de statuie - simbol în fața Casei de Cultură."
+   },
+   {
+    "titlu": "Muzeul Ianca își mărește biblioteca",
+    "categorie": "Evenimente",
+    "adresa": "index.php/stiri-si-evenimente/evenimente/muzeul-ianca-isi-mareste-biblioteca",
+    "actualizat": "2026-10-22 18:34:08",
+    "text": "Profesorul Ion Bărbuceanu – directorul muzeului: „Ing. Cantor a sprijinit muzeul nostru încă din primii ani de la înființare, din 1982, mijlocind ajungerea în țară a mai multe tablouri de artista Georgeta Crainic – fiica a orașului Ianca. La începutul acestui an, domnul Cantor A. Valentin ne-a făcut propunerea că o parte din biblioteca să personală să fie donată muzeului nostru. Am acceptat donația, care însumează 741 de volume.\" În 2014 a avut loc inaugurarea noii biblioteci a Muzeului din Ianca. La evenimentul din sala de conferinţe a muzeului. au fost prezentate cărţile strânse din donaţii, în prezent biblioteca numărând aproximativ 3.000 de volume. Principalul donator este Editura Istros a Muzeului Brăilei, editură care încă de la întemeierea muzeului, în 1999, a contribuit la dezvoltarea fondului de carte. Alte persoane care au dăruit cărţi bibliotecii sunt familia prof. Soancă Ecaterina, prof. Buiescu Cornel din Bucureşti, ing. Gură Petre din Ploieşti şi chiar prof. Ion M. Bărbuceanu, fondatorul Muzeului Ianca. Biblioteca Judeţeană \"Panait Istrati\" Brăila a acordat sprijinul logistic şi materialele necesare organizării bibliotecii."
+   },
+   {
+    "titlu": "Școala de vară la Muzeul Ianca",
+    "categorie": "Evenimente",
+    "adresa": "index.php/stiri-si-evenimente/evenimente/scoala-de-vara-la-muzeul-ianca",
+    "actualizat": "2026-10-22 18:34:08",
+    "text": "A devenit o tradiţie că Muzeul din Ianca să organizeze o „şcoală de vară\" pentru elevi, cu o durată de două săptămâni. În anul 2016, Muzeul Ianca – prin coordonator prof. Ion Bărbuceanu – a derulat școală de vara cu tema „Biodiversitatea de ieri și de azi în zona de Câmpie a Brăilei (studii de caz Moșia Ianca)” în perioada 25 iulie – 5 august 2016. Este a IX-a ediție a proiectului coordonat de Ion Bărbuceanu; are loc în parteneriat cu cele două instituții liceale din orașul Ianca – Liceul Teoretic „Constantin Angelescu” și Liceul Tehnologic „Nicolae Oncescu’. Preotul parorh Ion Cristian va binecuvântă proiectul și va asista la deschidea primei zile a școlii de vara, luni – 25 iulie 2016"
+   },
+   {
+    "titlu": "Mica Unire la Muzeul Ianca",
+    "categorie": "Evenimente",
+    "adresa": "index.php/stiri-si-evenimente/evenimente/mica-unire-la-muzeul-ianca",
+    "actualizat": "2026-10-22 18:34:08",
+    "text": "Unirea de la 24 ianuarie 1859, important eveniment istoric pentru întreaga Românie, a fost marcat și la Muzeul din Ianca, în avans, vineri – 22 ianuarie 2016 – de la ora 10.00, printr-o manifestare cultural-educativă. Manifestarea a cuprins un program artistic susținut de elevi ai Liceului Tehnologic “Nicolae Oncescu” coordonați de profesor Dan Alina și învățător Pirlog Alexandrina."
+   },
+   {
+    "titlu": "In memoriam Georgeta Crainic",
+    "categorie": "Evenimente",
+    "adresa": "index.php/stiri-si-evenimente/evenimente/in-memoriam-georgeta-crainic",
+    "actualizat": "2026-10-22 18:34:08",
+    "text": "La instituția muzeală s-au desfasoarat pe tot parcursul lunii decembrie 2015 evenimente sub genericul “În memoriam Georgeta Crainic – 89 de ani de la nașterea acesteia și 10 ani de la trecerea în neființă”. Muzeul Ianca este organizator, în parteneriat cu Primăria orașului Ianca și Casă de Cultură “Ion Theodorescu – Sion” din localitate."
+   },
+   {
+    "titlu": "Ziua Națională la Muzeul Ianca",
+    "categorie": "Evenimente",
+    "adresa": "index.php/stiri-si-evenimente/evenimente/ziua-nationala-la-muzeul-ianca",
+    "actualizat": "2026-10-22 18:34:08",
+    "text": "În sala de conferinţe a Muzeului Ianca s-au derulat o serie de manifestări culturale dedicate Zilei Naţionale a României. Evenimentul organizat de muzeu în parteneriat cu Liceul Tehnologic \"Nicolae Oncescu\" Ianca include un moment artistic susţinut de elevii unităţii de învăţământ, program compus din cântece şi poezii patriotice dedicate zilei de 1 Decembrie, cât şi o prelegere a prof. Ion M. Bărbuceanu, directorul muzeului, care a vorbit despre importanţa istorică a Zilei Naţionale."
+   },
+   {
+    "titlu": "Ziua Eroilor celebrată la Muzeul Ianca",
+    "categorie": "Evenimente",
+    "adresa": "index.php/stiri-si-evenimente/evenimente/ziua-eroilor-celebrata-la-muzeul-ianca",
+    "actualizat": "2026-10-22 18:34:08",
+    "text": "La sediul Muzeului din oraşul Ianca a avut loc un eveniment dedicat Zilei Eroilor şi au participat elevi ai Şcolii Gimnaziale Comuna Mircea Vodă şi ai Liceului Tehnologic \"Nicolae Oncescu\" Ianca. Şcolarii au prezentat referate despre semnificaţia şi importanţa Zilei Eroilor, au cântat şi au recitat poezii patriotice, iar la final au depus flori la Monumentul Eroilor din oraş. Organizatorii manifestării au fost Asociaţia Cultural-Istorică \"Muzeul\" Ianca, reprezentată prin prof. Ion Bărbuceanu, şi Şcoala Gimnazială Comuna Mircea Vodă, reprezentată de prof. Săndica Aramă. Aceştia au înmânat diplome de merit elevilor prezenţi."
+   },
+   {
+    "titlu": "Lecție de istorie și de încondeiat ouă",
+    "categorie": "Evenimente",
+    "adresa": "index.php/stiri-si-evenimente/evenimente/lectie-de-istorie-si-de-incondeiat-oua",
+    "actualizat": "2026-10-22 18:34:08",
+    "text": "Elevii din Ianca au învăţat să încondeieze ouă pentru Paşte în cadrul programului \"Şcoala altfel\", gazda fiind Muzeul Ianca. Elevii au avut ocazia să viziteze şi recenta expoziţie \"Valori cultural-istorice ale oraşului Ianca\", finanţată de Consiliul Judeţean Brăila, al cărui iniţiator este prof. Ion Bărbuceanu. După o prezentare succesivă, în imagini şi documente ale localităţii, de la prima atestare documentară până în zilele noastre, copiii au vizitat sala de Tradiţie. DESPRE MUZEU Asociația Istoricul Amplasamentul"
+   },
+   {
+    "titlu": "La 22 de ani de la înființarea muzeului",
+    "categorie": "Articole istorice",
+    "adresa": "index.php/povesti-ale-locului/la-22-de-ani-de-la-infiintarea-muzeului",
+    "actualizat": "2026-11-18 19:50:01",
+    "text": "Scrisoarea generalului de aviație (r) Constantin Gheorghe, comandantul unității de aviație de la Ianca între 1983 și 1987, la aniversarea muzeului. Călătoria nu are sens, până când nu ajungi la destinație. Abia atunci când partea activă a vieții mele s-a încheiat, m-am găsit în situația de a mă uita înapoi, pentru a rememora o parte din evenimentele care m-au marcat. Am lucrat la Ianca în perioada 1983-1987, fiind comandantul unității de aviație. Am găsit aici militari care m-au ajutat să-mi conturez personalitatea și cărora le port o mare prețuire; același sentiment îl am față de oamenii locului, pe care i-am cunoscut ca fiind hotărâți, destoinici și foarte curajoși. În acea perioadă l-am cunoscut pe profesorul Ion Bărbuceanu. Inițiativa înființării și, ulterior, a dezvoltării muzeului orașului îi aparține și este, cu siguranță, cea mai bună faptă din viața sa. Muzeul, o prezență importantă în cultura și tradiția locală, nu poate pretinde că oferă imaginea completă a trecutului, dar ne ajută să construim punți cu trecutul, cu gândul la prezent, iar pe cei mai tineri îi ajută să aprindă scânteia năzuinței către viitor. Se respiră în această casă-muzeu, donată de un inimos cetățean al urbei, aerul îmbibat de mireasma de autentic vechi autohton, fiind, fără exagerare, depozitul valoros pentru istoria civilizației zonei. La aniversarea a 22 de ani de la înființarea acestui muzeu, adresez felicitări tuturor celor care au participat la îndeplinirea acestui act de cultură. Efectul permanentei căutări de creștere a atractivității este, începând din acest an, modernizarea prezentării exponatelor și informațiilor, prin abordarea narativă a vizionării online a muzeului. Turul virtual interactiv, cu toate avantajele sale, lansează ideea de muzeu din categoria „Noua Generație”. La mulți ani! Gl. av. (r) Constantin Gheorghe, București, 30 decembrie 2021"
+   },
+   {
+    "titlu": "Interviu cu dr. Brîndușa Ilie",
+    "categorie": "Articole istorice",
+    "adresa": "index.php/povesti-ale-locului/interviu-dr-brindusa-ilie",
+    "actualizat": "2026-11-18 19:50:01",
+    "text": "Dr. Brîndușa Ilie, muzeograf la Secția Etnografie a Muzeului Brăilei „Carol I”, a coordonat sprijinul de specialitate pentru casa țărănească strămutată în curtea muzeului. Vezi interviul (4:16)"
+   },
+   {
+    "titlu": "Interviu cu preotul paroh",
+    "categorie": "Articole istorice",
+    "adresa": "index.php/povesti-ale-locului/interviu-preotul-paroh",
+    "actualizat": "2026-11-18 19:50:01",
+    "text": "Preotul paroh din Ianca, filmat în fața casei țărănești a muzeului. Vezi interviul (2:53)"
+   },
+   {
+    "titlu": "Interviu cu col. Gaju",
+    "categorie": "Articole istorice",
+    "adresa": "index.php/povesti-ale-locului/interviu-col-gaju",
+    "actualizat": "2026-11-18 19:50:01",
+    "text": "Un interviu din turul virtual al Muzeului Ianca. Vezi interviul (3:20)"
+   },
+   {
+    "titlu": "Interviu cu comandorul (r) aviator Dorin Ilie",
+    "categorie": "Articole istorice",
+    "adresa": "index.php/povesti-ale-locului/interviu-comandor-dorin-ilie",
+    "actualizat": "2026-11-18 19:50:01",
+    "text": "Comandorul (r) aviator Dorin Ilie, fost comandant la Ianca și membru al Asociației „Muzeul” Ianca. Vezi interviul (10:37)"
+   },
+   {
+    "titlu": "Muzeul Ianca la TVR 3",
+    "categorie": "Articole istorice",
+    "adresa": "index.php/povesti-ale-locului/muzeul-ianca-la-tvr-3",
+    "actualizat": "2026-11-18 19:50:01",
+    "text": "Prezentarea muzeului făcută de prof. Ion Bărbuceanu în emisiunea „Cântec și poveste” de la TVR 3. Vezi emisiunea (6:45)"
+   },
+   {
+    "titlu": "Film: Muzeul Ianca și prof. Ion M. Bărbuceanu",
+    "categorie": "Articole istorice",
+    "adresa": "index.php/povesti-ale-locului/film-muzeul-ianca-ion-barbuceanu",
+    "actualizat": "2026-11-18 19:50:01",
+    "text": "Un film despre muzeu și despre fondatorul lui. Filmul e mare (aproape 1,2 GB) și pornește după ce apeși pe el. Vezi filmul (7:01)"
+   },
+   {
+    "titlu": "Căruța brăileană",
+    "categorie": "Obiectul lunii",
+    "adresa": "",
+    "actualizat": "2026-11-19 08:35:02",
+    "text": "În Depozitul de unelte al muzeului (Corpul D) sunt păstrate căruțe tradiționale pictate, cu motive specifice regiunii. Căruța brăileană din colecție a fost scanată 3D: în Galerii foto, la Scanări 3D, o puteți întoarce pe toate părțile, ca și cum ați fi lângă ea."
+   }
+  ]
+ },
+ "locuri": [
+  {
+   "tip": "loc",
+   "titlu": "Pagina Povești ale locului",
+   "adresa": "index.php/povesti-ale-locului",
+   "eticheta": "Pagina · Povești ale locului",
+   "text": "Povești ale locului: amintiri, scrisori, interviuri și filme cu oamenii care au făcut muzeul (profesori, aviatori, preoți, muzeografi, oameni ai locului). Poveștile de pe site: La 22 de ani de la înființarea muzeului; Interviu cu dr. Brîndușa Ilie; Interviu cu preotul paroh; Interviu cu col. Gaju; Interviu cu comandorul (r) aviator Dorin Ilie; Muzeul Ianca la TVR 3; Film: Muzeul Ianca și prof. Ion M. Bărbuceanu."
+  },
+  {
+   "tip": "loc",
+   "titlu": "Pagina Istoric muzeu",
+   "adresa": "index.php/despre/istoric",
+   "eticheta": "Pagina · Istoric muzeu",
+   "text": "Istoricul muzeului: repere de la 1833 până azi, din vitrinele școlii până la muzeul de acum."
+  },
+  {
+   "tip": "loc",
+   "titlu": "Pagina Evenimente",
+   "adresa": "index.php/stiri-si-evenimente/evenimente",
+   "eticheta": "Pagina · Evenimente",
+   "text": "Evenimentele muzeului: lecții de istorie, școli de vară, expoziții, lansări de carte, sărbători ale comunității, cu fotografii."
+  },
+  {
+   "tip": "loc",
+   "titlu": "Pagina Știri",
+   "adresa": "index.php/stiri-si-evenimente/stiri",
+   "eticheta": "Pagina · Știri",
+   "text": "Știrile muzeului: noutăți și anunțuri."
+  },
+  {
+   "tip": "loc",
+   "titlu": "Pagina Vizită și bilete",
+   "adresa": "index.php/vizita",
+   "eticheta": "Pagina · Vizită și bilete",
+   "text": "Vizită și bilete: program, adresă, cum ajungeți la muzeu și cumpărarea biletelor online."
+  },
+  {
+   "tip": "loc",
+   "titlu": "Pagina Contact",
+   "adresa": "index.php/contact",
+   "eticheta": "Pagina · Contact",
+   "text": "Contact: telefonul și e-mailul muzeului, formularul de mesaje și harta."
+  },
+  {
+   "tip": "loc",
+   "titlu": "Pagina Oamenii muzeului",
+   "adresa": "index.php/oamenii-muzeului",
+   "eticheta": "Pagina · Oamenii muzeului",
+   "text": "Oamenii muzeului: cei care au întemeiat și îngrijesc muzeul."
+  },
+  {
+   "tip": "loc",
+   "titlu": "Pagina Asociația „Muzeul” Ianca",
+   "adresa": "index.php/despre/asociatia",
+   "eticheta": "Pagina · Asociația „Muzeul” Ianca",
+   "text": "Asociația cultural-istorică „Muzeul” Ianca, organizația care administrează muzeul."
+  },
+  {
+   "tip": "loc",
+   "titlu": "Pagina Susține muzeul",
+   "adresa": "index.php/sustine-muzeul",
+   "eticheta": "Pagina · Susține muzeul",
+   "text": "Susține muzeul: cum puteți ajuta muzeul (donații, obiecte, voluntariat)."
+  },
+  {
+   "tip": "loc",
+   "titlu": "Corpul A · Artă și expoziții temporare",
+   "adresa": "index.php/corpurile-muzeului#corp-a",
+   "eticheta": "Corpul A · Artă și expoziții temporare",
+   "text": "Corpul A al muzeului (clădirea A, zona A): Artă și expoziții temporare. Secția de artă, biblioteca și expoziția dedicată Marii Uniri. Pe pagina Corpurile muzeului sunt fotografii și descrierea clădirii."
+  },
+  {
+   "tip": "loc",
+   "titlu": "Tur virtual 360° · Corpul A",
+   "adresa": "index.php/muzeul-in-imagini/tur-virtual#tour-0",
+   "eticheta": "Tur virtual 360° · Corpul A",
+   "text": "Turul virtual 360° al Corpului A (Artă și expoziții temporare): plimbare virtuală prin sălile clădirii A, din orice loc; se deschide pe tot ecranul. Zona: Artă și expoziții temporare. Secția de artă, biblioteca și expoziția dedicată Marii Uniri."
+  },
+  {
+   "tip": "loc",
+   "titlu": "Corpul B · Biserica, Armata, Școala și Viața Satului",
+   "adresa": "index.php/corpurile-muzeului#corp-b",
+   "eticheta": "Corpul B · Biserica, Armata, Școala și Viața Satului",
+   "text": "Corpul B al muzeului (clădirea B, zona B): Biserica, Armata, Școala și Viața Satului. Piese de uz curent, unelte, costume populare și scoarțe. Pe pagina Corpurile muzeului sunt fotografii și descrierea clădirii."
+  },
+  {
+   "tip": "loc",
+   "titlu": "Tur virtual 360° · Corpul B",
+   "adresa": "index.php/muzeul-in-imagini/tur-virtual#tour-1",
+   "eticheta": "Tur virtual 360° · Corpul B",
+   "text": "Turul virtual 360° al Corpului B (Biserica, Armata, Școala și Viața Satului): plimbare virtuală prin sălile clădirii B, din orice loc; se deschide pe tot ecranul. Zona: Biserica, Armata, Școala și Viața Satului. Piese de uz curent, unelte, costume populare și scoarțe."
+  },
+  {
+   "tip": "loc",
+   "titlu": "Corpul C · Casa țărănească",
+   "adresa": "index.php/corpurile-muzeului#corp-c",
+   "eticheta": "Corpul C · Casa țărănească",
+   "text": "Corpul C al muzeului (clădirea C, zona C): Casa țărănească. Casă strămutată din satul Oprișenești, refăcută cu sprijinul Muzeului Brăilei. Pe pagina Corpurile muzeului sunt fotografii și descrierea clădirii."
+  },
+  {
+   "tip": "loc",
+   "titlu": "Tur virtual 360° · Corpul C",
+   "adresa": "index.php/muzeul-in-imagini/tur-virtual#tour-2",
+   "eticheta": "Tur virtual 360° · Corpul C",
+   "text": "Turul virtual 360° al Corpului C (Casa țărănească): plimbare virtuală prin sălile clădirii C, din orice loc; se deschide pe tot ecranul. Zona: Casa țărănească. Casă strămutată din satul Oprișenești, refăcută cu sprijinul Muzeului Brăilei."
+  },
+  {
+   "tip": "loc",
+   "titlu": "Corpul D · Depozitul de unelte",
+   "adresa": "index.php/corpurile-muzeului#corp-d",
+   "eticheta": "Corpul D · Depozitul de unelte",
+   "text": "Corpul D al muzeului (clădirea D, zona D): Depozitul de unelte. Căruțe tradiționale pictate, cu motive specifice regiunii. Pe pagina Corpurile muzeului sunt fotografii și descrierea clădirii."
+  },
+  {
+   "tip": "loc",
+   "titlu": "Tur virtual 360° · Corpul D",
+   "adresa": "index.php/muzeul-in-imagini/tur-virtual#tour-3",
+   "eticheta": "Tur virtual 360° · Corpul D",
+   "text": "Turul virtual 360° al Corpului D (Depozitul de unelte): plimbare virtuală prin sălile clădirii D, din orice loc; se deschide pe tot ecranul. Zona: Depozitul de unelte. Căruțe tradiționale pictate, cu motive specifice regiunii."
+  },
+  {
+   "tip": "loc",
+   "titlu": "Album foto: Tablouri de Georgeta Crainic",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto#gal-corp-A",
+   "eticheta": "Albumele foto · Tablouri de Georgeta Crainic",
+   "text": "Album foto „Tablouri de Georgeta Crainic” (Corpul A), 5 fotografii: Tablou cu stânci și portretul pictoriței Georgeta Crainic, cu documente; Tablou mare cu stâncile Babele, înrămat, între alte picturi; Perete cu tablouri colorate cu stânci, în sala de artă; Tablouri cu stânci și forme abstracte, cu etichetele lor; Perete întreg cu tablourile Georgetei Crainic."
+  },
+  {
+   "tip": "loc",
+   "titlu": "Album foto: Expoziția Marii Uniri și a Centenarului",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto#gal-corp-A",
+   "eticheta": "Albumele foto · Expoziția Marii Uniri și a Centenarului",
+   "text": "Album foto „Expoziția Marii Uniri și a Centenarului” (Corpul A), 12 fotografii: Sala Marii Uniri: uniforme militare, harta României Mari și fotografii vechi; Uniformă de ofițer cu decorații, lângă drapelul României; Panoul „Regele Ferdinand, întregitorul de țară”, cu fotografii de epocă; Panoul „Regina Maria, regina soldat”, cu uniformă de infirmieră; Costum de infirmieră a Crucii Roșii și fotografii din război; Uniformă de ofițer și fotografii de epocă pe pereții sălii; Harta României Mari cu drapele tricolore și fotografii; Manta militară cu cască, într-un colț al sălii; Panoul „Regina Maria, regina soldat”, cu uniforme alături; Uniformă de ofițer cu decorații și drapel; Vitrină cu sabie, pistoale, o lopățică și medalii; Vitrină cu o icoană, fotografii și insigne."
+  },
+  {
+   "tip": "loc",
+   "titlu": "Album foto: Expoziție temporară",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto#gal-corp-A",
+   "eticheta": "Albumele foto · Expoziție temporară",
+   "text": "Album foto „Expoziție temporară” (Corpul A), 21 fotografii: Raft cu icoane pictate pe sticlă și desene cu sfinți, în expoziția temporară; Mașină de cusut veche, fier de călcat și unelte de tâmplărie pe raft; Pieptene de lemn pentru lână, fus și război mic de țesut, cu etichete; Unelte de tâmplărie din lemn și panoul „Școala de arte și meserii de altădată”; Diplomă înrămată și unelte vechi pe un raft alb; Raft cu opinci, pieptene pentru lână și ștergare; Unelte de tors și de țesut, cu etichete, pe rafturi albe; Pieptene de lemn pentru lână și răschitor, de aproape; Raft cu sifon de sticlă, cană pictată, ploscă de lut și vas de ceramică; Rafturi cu unelte de țesut, costume populare și un coș cu lână; Opinci de piele și diplomă înrămată, pe raft; Opinci de piele de aproape, cu eticheta lor; Răschitor de lemn cu fire albe, pe un ștergar cusut; Râșniță, piuliță de alamă și vas de lemn, cu sifon și ceramică dedesubt; Ciorapi și mănuși de lână tricotate, pe raft; Râșniță de cafea, piuliță și albie de lemn, cu etichete; Opinci de piele și diplomă înrămată pe rafturi; Străchini pictate, sticle vechi și o mașină de tocat, cu etichete; Sifon de sticlă, cană pictată, ploscă și oală de lut; Rafturi cu farfurii pictate, sticle și obiecte de bucătărie; Raft cu obiecte de uz casnic, vase de lut și o putinei de lemn."
+  },
+  {
+   "tip": "loc",
+   "titlu": "Album foto: Școala de altădată",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto#gal-corp-B",
+   "eticheta": "Albumele foto · Școala de altădată",
+   "text": "Album foto „Școala de altădată” (Corpul B), 15 fotografii: Bancă școlară veche de lemn, cu o tablă mică; Clasa de altădată: bănci de lemn, tablă și costume populare; Catedra cu catalog, abac și o servietă de piele; Clasa veche, cu bănci, tablă și drapelul tricolor; Vitrină cu tăblițe, abecedare și cărți școlare vechi; Abac, călimară și un ziar vechi „Universul” pe catedră; Clasa de altădată, cu bănci, tablă și costum bărbătesc; Vitrină cu caiete vechi ale elevilor din Ianca; Tablă cu harta României și costume populare în clasa veche; Tablou cu învățători din județul Brăila și portret de profesor; Panoul „Dascăli și elevi de altădată”, cu fotografii vechi de școală; Catedră cu abac și costum bărbătesc, sub drapelul tricolor; Cărți școlare vechi: astronomie, zoologie, citire; Caiete de școală vechi, deschise, în vitrină; Cărți școlare de geografie și istorie, în vitrină."
+  },
+  {
+   "tip": "loc",
+   "titlu": "Album foto: Biserica strămoșească",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto#gal-corp-B",
+   "eticheta": "Albumele foto · Biserica strămoșească",
+   "text": "Album foto „Biserica strămoșească” (Corpul B), 11 fotografii: Biserica strămoșească: cruce mare de lemn, odăjdii și icoane; Obiecte de cult: sfeșnice, candele, o carte și un vas, pe o masă; Icoană veche a lui Iisus Pantocrator; Icoană mare a lui Iisus, de aproape; Trei icoane vechi pe perete, deasupra panoului despre bisericile din Ianca; Prapor bisericesc și vitrină cu cărți vechi; Icoană a Maicii Domnului cu Pruncul; Strană de lemn, sutană și panouri despre bisericile locului; Icoane, un candelabru și o cruce, într-un colț al sălii; Icoane pictate pe lemn și desene cu sfinți; Raft cu icoane pe sticlă și desene cu sfinți."
+  },
+  {
+   "tip": "loc",
+   "titlu": "Album foto: Secția Aviație",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto#gal-corp-B",
+   "eticheta": "Albumele foto · Secția Aviație",
+   "text": "Album foto „Secția Aviație” (Corpul B), 41 fotografii: Panoul „Ianca, leagănul aviației reactive”, cu fotografii de piloți; Uniforme de aviator, albastre, în vitrină; Panoul despre aviația brăileană în al Doilea Război Mondial; Uniformă de ofițer și uniformă de aviator, alături; Centrală telefonică manuală veche, cu cabluri; Uniformă albă de ofițer și costum de pilot, cu documente; Cască militară și gamelă pe o măsuță; Vitrină cu fotografia unui ofițer și obiecte personale; Un bărbat prezintă panoul despre aviația brăileană; Sala aviației: uniforme, costum de pilot și drapel; Parașută deschisă și uniforme de aviatori; Uniformă de ofițer de aviație cu decorații; Panoul despre dislocarea regimentului de aviație pe aerodromul Ianca; Uniformă albastră de aviator lângă panoul despre aviația brăileană; Machete de avioane reactive și tabloul „Aviația reactivă pe aerodromul militar Ianca”; Uniformă de ofițer cu fireturi aurii; Panoul despre începuturile aeronauticii brăilene, cu o uniformă; Uniformă de general de aviație, albastră; Centrală telefonică modernă; Vitrine și o uniformă lângă panourile sălii; Mască de gaze, cască militară, mașină de scris și aparate de bord; Instrumente de bord ale unui avion; Uniformă albă de ofițer, în vitrină; Mașină de scris, căști și aparatură militară; Drapel de regiment, în vitrină; Raniță militară și cutie de muniție; Costum de pilot, cască și uniforme în sala aviației; Pușcă, pistol, lopățică și cartușe, în vitrină; Fotografia unui ofițer de aviație și obiecte personale; Hartă, carnet și epoleți, în vitrină; Uniformă albastră de aviator cu cascheta ei; Ținută de gală de aviator; Epoleți, centuri și însemne de aviație; Medalii, un pumnal și o caschetă de aviator; Diplomă înrămată și un telefon de campanie; Tunică de aviator și fotografii de ofițeri; Ținută de gală de aviator, de aproape; Tunică albastră cu epoleți și fotografia unui ofițer; Diplome, medalii și un pumnal, în vitrină; Drapel de regiment și fotografia unui comandant; Uniformă de general de aviație cu decorații."
+  },
+  {
+   "tip": "loc",
+   "titlu": "Album foto: Secția Etnografie",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto#gal-corp-B",
+   "eticheta": "Albumele foto · Secția Etnografie",
+   "text": "Album foto „Secția Etnografie” (Corpul B), 17 fotografii: Secția de etnografie: instrumente muzicale, costum popular și ladă de zestre; Costum popular femeiesc, cu marama albă; Război de țesut, scoarțe și obiecte de casă; Instrumente muzicale pe perete: mandolină, acordeon, țambal și vioară; Costum popular bărbătesc cu brâu tricolor și instrumente muzicale; Costum popular femeiesc cu fotă; Costume populare pe perete și un covor cu trandafiri; Costum popular bărbătesc cu vestă cusută; Masă cu un radio vechi, oale de lut și coșuri; Costume populare și o scoarță cu trandafiri; Costum bărbătesc cu brâu tricolor; Costum popular femeiesc, cu catrință cusută; Război de țesut, pat cu scoarțe și icoane; Costum bărbătesc cu cămașă cusută în albastru; Costum popular bărbătesc alb, cu vestă cusută; Două costume populare, femeiesc și bărbătesc; Costum popular femeiesc, de aproape."
+  },
+  {
+   "tip": "loc",
+   "titlu": "Album foto: Casa țărănească din Oprișenești",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto#gal-corp-C",
+   "eticheta": "Albumele foto · Casa țărănească din Oprișenești",
+   "text": "Album foto „Casa țărănească din Oprișenești” (Corpul C), 21 fotografii: Casa țărănească din curtea muzeului, cu prispa și ferestre verzi; Tinda casei, cu un cuptor alb; Perete cu linguri, oale și obiecte de bucătărie; Dulap de vase și oale de lut, în colțul unei camere; Șa de cal pe o scoarță cusută cu flori; Masa din camera curată, cu ștergare și farfurii pictate; Cămara cu oale și o mătură de nuiele; Șa de cal de aproape, cu eticheta ei; Interior cu scoarțe, o etajeră și unelte; Camera cu pat, scoarță cu flori și haine bărbătești; Pat cu perne cusute și scoarță roșie; Vârtelniță și unelte de tors, pe un preș; Masă cu un radio vechi, ceainic și ștergar cusut; Pat cu perne cusute și tablouri pe perete; Cuier cu pălărie și tinda casei; Scoarță mare cu trandafiri deasupra patului; Pat cu lăicer verde și o masă cu radio; Război de țesut, vârtelniță și unelte, în camera din spate; Mașină de cusut cu pedală și un fier de călcat; Pat cu așternut alb și un ștergar cusut; Război de țesut și unelte de tors."
+  },
+  {
+   "tip": "loc",
+   "titlu": "Album foto: Depozitul de unelte din câmpia Brăilei",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto#gal-corp-D",
+   "eticheta": "Albumele foto · Depozitul de unelte din câmpia Brăilei",
+   "text": "Album foto „Depozitul de unelte din câmpia Brăilei” (Corpul D), 20 fotografii: Depozitul de unelte, cu căruțe, pluguri și roți; Plug vechi cu roți, în fața depozitului; Căruță veche de lemn; Grapă de fier pe iarbă; Plug cu roți, din profil; Plug de fier cu roți mici; Căruță pictată în verde, cu roți roșii; Mașină de cusut și o putină de lemn; Prășitoare de fier; Căruță veche plină cu unelte; Căruță verde, cu roțile roșii; Tăvălug de piatră pentru treierat; Car pictat în roșu, cu un felinar; Unelte agricole așezate în fața depozitului; Căruță mare de lemn și roți; Grapă de fier, din profil; Strung vechi de lemn; Unealtă de fier pentru câmp, în curte; Plug vechi cu roată, din lateral; Pluguri și grape așezate în curte."
+  },
+  {
+   "tip": "loc",
+   "titlu": "Album foto: Curtea interioară și gospodăria țărănească",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto#gal-corp-D",
+   "eticheta": "Albumele foto · Curtea interioară și gospodăria țărănească",
+   "text": "Album foto „Curtea interioară și gospodăria țărănească” (Corpul D), 7 fotografii: Fântâna din curtea muzeului, cu placa ei; Cruce de piatră și fântâna, în curte, toamna; Curtea interioară: cruce de piatră, fântână, foișor și cumpăna; Foișorul și cuptorul din curte; Cuptorul de pâine sub foișor, cu flori; Copac cu frunze de toamnă și cumpăna fântânii; Masă și bănci din trunchiuri de copac, sub foișor."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Ștergar",
+   "titlu": "Ștergar",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Ștergar."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Vârtelniță",
+   "titlu": "Vârtelniță",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Vârtelniță."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Strachină",
+   "titlu": "Strachină",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Strachină."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Ștergar",
+   "titlu": "Ștergar",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Ștergar."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Borcan",
+   "titlu": "Borcan",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Borcan."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Ștergar",
+   "titlu": "Ștergar",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Ștergar."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Spată",
+   "titlu": "Spată",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Spată."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Fus",
+   "titlu": "Fus",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Fus."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Scoarță",
+   "titlu": "Scoarță",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Scoarță."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Vioară",
+   "titlu": "Vioară",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Vioară."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Vas tip moșoaică",
+   "titlu": "Vas tip moșoaică",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Vas tip moșoaică."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Tablou ”Ieșirea la semănat”",
+   "titlu": "Tablou ”Ieșirea la semănat”",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Tablou ”Ieșirea la semănat”."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Car țărănesc",
+   "titlu": "Car țărănesc",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Car țărănesc."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Ștergar",
+   "titlu": "Ștergar",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Ștergar."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Borcan cu motive decorative",
+   "titlu": "Borcan cu motive decorative",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Borcan cu motive decorative."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Ulcior cu motive decorative",
+   "titlu": "Ulcior cu motive decorative",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Ulcior cu motive decorative."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Ștergar",
+   "titlu": "Ștergar",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Ștergar."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Balanță",
+   "titlu": "Balanță",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Balanță."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Tocilă",
+   "titlu": "Tocilă",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Tocilă."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Strung de lemne",
+   "titlu": "Strung de lemne",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Strung de lemne."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Jug",
+   "titlu": "Jug",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Jug."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Furcă cu colți de lemn",
+   "titlu": "Furcă cu colți de lemn",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Furcă cu colți de lemn."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Plug",
+   "titlu": "Plug",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Plug."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Mașină manuală de bătut porumb",
+   "titlu": "Mașină manuală de bătut porumb",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Mașină manuală de bătut porumb."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Pietroi mic pentru treierat cereale",
+   "titlu": "Pietroi mic pentru treierat cereale",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Pietroi mic pentru treierat cereale."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Pietroi mare pentru treierat",
+   "titlu": "Pietroi mare pentru treierat",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Pietroi mare pentru treierat."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Plug din fier cu o brazdă",
+   "titlu": "Plug din fier cu o brazdă",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Plug din fier cu o brazdă."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Prășitoare",
+   "titlu": "Prășitoare",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Prășitoare."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Tocilă mijlocie",
+   "titlu": "Tocilă mijlocie",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Tocilă mijlocie."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Piatra de tocilă mică",
+   "titlu": "Piatra de tocilă mică",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Piatra de tocilă mică."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Cană",
+   "titlu": "Cană",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Cană."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Strachină",
+   "titlu": "Strachină",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Strachină."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Roată din lemn cu șină din fier pentru căruță",
+   "titlu": "Roată din lemn cu șină din fier pentru căruță",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Roată din lemn cu șină din fier pentru căruță."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Bidon mic de apă",
+   "titlu": "Bidon mic de apă",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Bidon mic de apă."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Scoarță",
+   "titlu": "Scoarță",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Scoarță."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Lanț pentru măsurat pământul",
+   "titlu": "Lanț pentru măsurat pământul",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Lanț pentru măsurat pământul."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Râșniță din piatră",
+   "titlu": "Râșniță din piatră",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Râșniță din piatră."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Cheie pentru roți căruță",
+   "titlu": "Cheie pentru roți căruță",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Cheie pentru roți căruță."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Căruță cu scoarțe cu ornamente pictate",
+   "titlu": "Căruță cu scoarțe cu ornamente pictate",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Căruță cu scoarțe cu ornamente pictate."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Roată de făcut mosoare",
+   "titlu": "Roată de făcut mosoare",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Roată de făcut mosoare."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Fierăstrău",
+   "titlu": "Fierăstrău",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Fierăstrău."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Cobiliță",
+   "titlu": "Cobiliță",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Cobiliță."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Ciocan de bătut fierul",
+   "titlu": "Ciocan de bătut fierul",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Ciocan de bătut fierul."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Echer",
+   "titlu": "Echer",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Echer."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Rindea GIALĂU",
+   "titlu": "Rindea GIALĂU",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Rindea GIALĂU."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Joagăr",
+   "titlu": "Joagăr",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Joagăr."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Fierăstrău",
+   "titlu": "Fierăstrău",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Fierăstrău."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Furcă pentru scos găleți din fântână",
+   "titlu": "Furcă pentru scos găleți din fântână",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Furcă pentru scos găleți din fântână."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Furcă pentru scos sfecla",
+   "titlu": "Furcă pentru scos sfecla",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Furcă pentru scos sfecla."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Icoană de lemn mică ”Maica Domnului”",
+   "titlu": "Icoană de lemn mică ”Maica Domnului”",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Icoană de lemn mică ”Maica Domnului”."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Icoană de lemn mică ”Maica Domnului cu Pruncul”",
+   "titlu": "Icoană de lemn mică ”Maica Domnului cu Pruncul”",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Icoană de lemn mică ”Maica Domnului cu Pruncul”."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Icoană de lemn mică ”Sf Nicolae”",
+   "titlu": "Icoană de lemn mică ”Sf Nicolae”",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Icoană de lemn mică ”Sf Nicolae”."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Reverendă",
+   "titlu": "Reverendă",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Reverendă."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Dulap din lemn",
+   "titlu": "Dulap din lemn",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Dulap din lemn."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Dulap cu două uși",
+   "titlu": "Dulap cu două uși",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Dulap cu două uși."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Armonică",
+   "titlu": "Armonică",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Armonică."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Contrabas",
+   "titlu": "Contrabas",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Contrabas."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Ploscă",
+   "titlu": "Ploscă",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Ploscă."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Lampă de perete",
+   "titlu": "Lampă de perete",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Lampă de perete."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Pat din lemn cu tăblii",
+   "titlu": "Pat din lemn cu tăblii",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Pat din lemn cu tăblii."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Covată mică",
+   "titlu": "Covată mică",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Covată mică."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Putinei",
+   "titlu": "Putinei",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Putinei."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Vîrtelniță",
+   "titlu": "Vîrtelniță",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Vîrtelniță."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Stativ pentru mosoare",
+   "titlu": "Stativ pentru mosoare",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Stativ pentru mosoare."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Război de țesut",
+   "titlu": "Război de țesut",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Război de țesut."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Ladă de zestre",
+   "titlu": "Ladă de zestre",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Ladă de zestre."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Mașină de cusut cu manivelă",
+   "titlu": "Mașină de cusut cu manivelă",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Mașină de cusut cu manivelă."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Dispozitiv de scos semințele de bumbac",
+   "titlu": "Dispozitiv de scos semințele de bumbac",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Dispozitiv de scos semințele de bumbac."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Mașină de cusut cu pedală Singer",
+   "titlu": "Mașină de cusut cu pedală Singer",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Mașină de cusut cu pedală Singer."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Cămașă de noapte bărbătească",
+   "titlu": "Cămașă de noapte bărbătească",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Cămașă de noapte bărbătească."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Ie cusătură roșie",
+   "titlu": "Ie cusătură roșie",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Ie cusătură roșie."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Botă pentru apă",
+   "titlu": "Botă pentru apă",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Botă pentru apă."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Roata de tors",
+   "titlu": "Roata de tors",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Roata de tors."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Brici",
+   "titlu": "Brici",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Brici."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Fier de călcat",
+   "titlu": "Fier de călcat",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Fier de călcat."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Cruce de hotar din piatră",
+   "titlu": "Cruce de hotar din piatră",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Cruce de hotar din piatră."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Ventuze",
+   "titlu": "Ventuze",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Ventuze."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Foișor",
+   "titlu": "Foișor",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Foișor."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Uluc de piatră",
+   "titlu": "Uluc de piatră",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Uluc de piatră."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Coteț păsări",
+   "titlu": "Coteț păsări",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Coteț păsări."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Cuptor de cărămidă",
+   "titlu": "Cuptor de cărămidă",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Cuptor de cărămidă."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Mașină de gătit",
+   "titlu": "Mașină de gătit",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Mașină de gătit."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Pompă pentru incendiu",
+   "titlu": "Pompă pentru incendiu",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Pompă pentru incendiu."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Cască pompieri",
+   "titlu": "Cască pompieri",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Cască pompieri."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Porumbar",
+   "titlu": "Porumbar",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Porumbar."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Casetă largabilă pentru bombe",
+   "titlu": "Casetă largabilă pentru bombe",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Casetă largabilă pentru bombe."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Casa țărănească",
+   "titlu": "Casa țărănească",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Casa țărănească."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Bancă școlară pentru 3 elevi",
+   "titlu": "Bancă școlară pentru 3 elevi",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Bancă școlară pentru 3 elevi."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Bancă școlară pentru 2 elevi",
+   "titlu": "Bancă școlară pentru 2 elevi",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Bancă școlară pentru 2 elevi."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Ampermetru",
+   "titlu": "Ampermetru",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Ampermetru."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Geantă școlară",
+   "titlu": "Geantă școlară",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Geantă școlară."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Lampă de iluminat pe petrol",
+   "titlu": "Lampă de iluminat pe petrol",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Lampă de iluminat pe petrol."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Condică școlară 1929",
+   "titlu": "Condică școlară 1929",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Condică școlară 1929."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Abac",
+   "titlu": "Abac",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Abac."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Bete femeiești",
+   "titlu": "Bete femeiești",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Bete femeiești."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Bete",
+   "titlu": "Bete",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Bete."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Ventuze",
+   "titlu": "Ventuze",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Ventuze."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Curea pentru acuțit",
+   "titlu": "Curea pentru acuțit",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Curea pentru acuțit."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Mașină de tuns manuală",
+   "titlu": "Mașină de tuns manuală",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Mașină de tuns manuală."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Corn de vânătoare pentru pază câmp",
+   "titlu": "Corn de vânătoare pentru pază câmp",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Corn de vânătoare pentru pază câmp."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Fus",
+   "titlu": "Fus",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Fus."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Ciorap de lână",
+   "titlu": "Ciorap de lână",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Ciorap de lână."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Darac pieptene",
+   "titlu": "Darac pieptene",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Darac pieptene."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Rășchitor",
+   "titlu": "Rășchitor",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Rășchitor."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Coș de răchită",
+   "titlu": "Coș de răchită",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Coș de răchită."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Ie copil",
+   "titlu": "Ie copil",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Ie copil."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Maramă deteriorată",
+   "titlu": "Maramă deteriorată",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Maramă deteriorată."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Ștergar",
+   "titlu": "Ștergar",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Ștergar."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Ștergar",
+   "titlu": "Ștergar",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Ștergar."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Ștergar",
+   "titlu": "Ștergar",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Ștergar."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Ștergar",
+   "titlu": "Ștergar",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Ștergar."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Ștergar",
+   "titlu": "Ștergar",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Ștergar."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Cămașă de noapte bărbătească",
+   "titlu": "Cămașă de noapte bărbătească",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Cămașă de noapte bărbătească."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Fustă copil",
+   "titlu": "Fustă copil",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Fustă copil."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Cămașă femeiască",
+   "titlu": "Cămașă femeiască",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Cămașă femeiască."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Ștergar",
+   "titlu": "Ștergar",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Ștergar."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Cămașă copil",
+   "titlu": "Cămașă copil",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Cămașă copil."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Cămașă bărbătească",
+   "titlu": "Cămașă bărbătească",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Cămașă bărbătească."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Bete copii",
+   "titlu": "Bete copii",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Bete copii."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Bete copii",
+   "titlu": "Bete copii",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Bete copii."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Țiglă BUZEU Simileasca",
+   "titlu": "Țiglă BUZEU Simileasca",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Țiglă BUZEU Simileasca."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Icoană de lemn mare_Maica Domnului cu Pruncul",
+   "titlu": "Icoană de lemn mare_Maica Domnului cu Pruncul",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Icoană de lemn mare_Maica Domnului cu Pruncul."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Icoană de lemn mare_Iisus Pantocrator",
+   "titlu": "Icoană de lemn mare_Iisus Pantocrator",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Icoană de lemn mare_Iisus Pantocrator."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Găleată mică apă",
+   "titlu": "Găleată mică apă",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Găleată mică apă."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Baniță pentru cereale - dublă",
+   "titlu": "Baniță pentru cereale - dublă",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Baniță pentru cereale - dublă."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Butoiaș pentru vin",
+   "titlu": "Butoiaș pentru vin",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Butoiaș pentru vin."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Scăunel rotund",
+   "titlu": "Scăunel rotund",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Scăunel rotund."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Cartușe de tun",
+   "titlu": "Cartușe de tun",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Cartușe de tun."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Tuburi de cartușe",
+   "titlu": "Tuburi de cartușe",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Tuburi de cartușe."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Râșniță de piper",
+   "titlu": "Râșniță de piper",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Râșniță de piper."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Râșniță de cafea",
+   "titlu": "Râșniță de cafea",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Râșniță de cafea."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Marcă de înfierat vitele MI",
+   "titlu": "Marcă de înfierat vitele MI",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Marcă de înfierat vitele MI."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Rindea",
+   "titlu": "Rindea",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Rindea."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Rindea",
+   "titlu": "Rindea",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Rindea."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Rindea",
+   "titlu": "Rindea",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Rindea."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Rindea",
+   "titlu": "Rindea",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Rindea."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Rindea",
+   "titlu": "Rindea",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Rindea."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Rindea de cant",
+   "titlu": "Rindea de cant",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Rindea de cant."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Clește potcoave",
+   "titlu": "Clește potcoave",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Clește potcoave."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Mojar",
+   "titlu": "Mojar",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Mojar."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Certificat cartografie 1938",
+   "titlu": "Certificat cartografie 1938",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Certificat cartografie 1938."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Targă",
+   "titlu": "Targă",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Targă."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Piua de aluminiu",
+   "titlu": "Piua de aluminiu",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Piua de aluminiu."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Aparat DONDER",
+   "titlu": "Aparat DONDER",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Aparat DONDER."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Rindea foarte mare",
+   "titlu": "Rindea foarte mare",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Rindea foarte mare."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Ciocan de îndoit tablă",
+   "titlu": "Ciocan de îndoit tablă",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Ciocan de îndoit tablă."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Cămașă spic grâu liber",
+   "titlu": "Cămașă spic grâu liber",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Cămașă spic grâu liber."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Cămașă femeiască",
+   "titlu": "Cămașă femeiască",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Cămașă femeiască."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Cămașă motive geometrice",
+   "titlu": "Cămașă motive geometrice",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Cămașă motive geometrice."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Ceas de masă",
+   "titlu": "Ceas de masă",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Ceas de masă."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Ceas de masă",
+   "titlu": "Ceas de masă",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Ceas de masă."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Ceas de masă",
+   "titlu": "Ceas de masă",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Ceas de masă."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Ceas de masă",
+   "titlu": "Ceas de masă",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Ceas de masă."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Ceas de masă",
+   "titlu": "Ceas de masă",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Ceas de masă."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Cască pompier",
+   "titlu": "Cască pompier",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Cască pompier."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Felinar AIDA 233N",
+   "titlu": "Felinar AIDA 233N",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Felinar AIDA 233N."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Felinar CFR lumina galbenă 1974",
+   "titlu": "Felinar CFR lumina galbenă 1974",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Felinar CFR lumina galbenă 1974."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Felinar Metaloglobus 104",
+   "titlu": "Felinar Metaloglobus 104",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Felinar Metaloglobus 104."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Felinar Metaloglobus 107",
+   "titlu": "Felinar Metaloglobus 107",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Felinar Metaloglobus 107."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Felinar Metaloglobus 101",
+   "titlu": "Felinar Metaloglobus 101",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Felinar Metaloglobus 101."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Țap de bere",
+   "titlu": "Țap de bere",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Țap de bere."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Titlu definitv de proprietate_Regalitate",
+   "titlu": "Titlu definitv de proprietate_Regalitate",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Titlu definitv de proprietate_Regalitate."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Titlu definitiv de proprietar_Comunism",
+   "titlu": "Titlu definitiv de proprietar_Comunism",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Titlu definitiv de proprietar_Comunism."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Cizme cu șanuri",
+   "titlu": "Cizme cu șanuri",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Cizme cu șanuri."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Diplomă 1943",
+   "titlu": "Diplomă 1943",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Diplomă 1943."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Țambal",
+   "titlu": "Țambal",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Țambal."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Căruță brăileană",
+   "titlu": "Căruță brăileană",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Căruță brăileană."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Pat cu tăblii",
+   "titlu": "Pat cu tăblii",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Pat cu tăblii."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Lampă gaz mică",
+   "titlu": "Lampă gaz mică",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Lampă gaz mică."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Ladă zestre",
+   "titlu": "Ladă zestre",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Ladă zestre."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Cicarag vertical",
+   "titlu": "Cicarag vertical",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Cicarag vertical."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Satâr",
+   "titlu": "Satâr",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Satâr."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Cuvertură în călcătură",
+   "titlu": "Cuvertură în călcătură",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Cuvertură în călcătură."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Cuvertură cu ițe multe",
+   "titlu": "Cuvertură cu ițe multe",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Cuvertură cu ițe multe."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Cuvertură în fulgi",
+   "titlu": "Cuvertură în fulgi",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Cuvertură în fulgi."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Scoarță 1926",
+   "titlu": "Scoarță 1926",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Scoarță 1926."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Crintă",
+   "titlu": "Crintă",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Crintă."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Dispozitiv pentru prepararea untului",
+   "titlu": "Dispozitiv pentru prepararea untului",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Dispozitiv pentru prepararea untului."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Dispozitiv pentru prăjit cafea",
+   "titlu": "Dispozitiv pentru prăjit cafea",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Dispozitiv pentru prăjit cafea."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Blidar",
+   "titlu": "Blidar",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Blidar."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Ventuze",
+   "titlu": "Ventuze",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Ventuze."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Lampă mică gaz",
+   "titlu": "Lampă mică gaz",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Lampă mică gaz."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Capsator metal borcane",
+   "titlu": "Capsator metal borcane",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Capsator metal borcane."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Botă mare",
+   "titlu": "Botă mare",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Botă mare."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Botă mică",
+   "titlu": "Botă mică",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Botă mică."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Piuă grâu fără băț",
+   "titlu": "Piuă grâu fără băț",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Piuă grâu fără băț."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Hârdău pentru apă",
+   "titlu": "Hârdău pentru apă",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Hârdău pentru apă."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Fier jar",
+   "titlu": "Fier jar",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Fier jar."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Foarfecă tuns oile",
+   "titlu": "Foarfecă tuns oile",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Foarfecă tuns oile."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Ceaun pirostrii",
+   "titlu": "Ceaun pirostrii",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Ceaun pirostrii."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Ceaun alamă",
+   "titlu": "Ceaun alamă",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Ceaun alamă."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Etnografie",
+   "obiect": "Șa de cavalerie Marin",
+   "titlu": "Șa de cavalerie Marin",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/etnografie",
+   "eticheta": "Etnografie",
+   "text": "Obiect din inventarul colecției Etnografie a muzeului: Șa de cavalerie Marin."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Artă",
+   "obiect": "”Gânduri de pasăre călătoare”",
+   "titlu": "”Gânduri de pasăre călătoare”",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/arta",
+   "eticheta": "Artă",
+   "text": "Obiect din inventarul colecției Artă a muzeului: ”Gânduri de pasăre călătoare”."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Artă",
+   "obiect": "”Mărturii ale trecutului - Arhipelagul Mignon”",
+   "titlu": "”Mărturii ale trecutului - Arhipelagul Mignon”",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/arta",
+   "eticheta": "Artă",
+   "text": "Obiect din inventarul colecției Artă a muzeului: ”Mărturii ale trecutului - Arhipelagul Mignon”."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Artă",
+   "obiect": "”Omagiu natură cu stânci”",
+   "titlu": "”Omagiu natură cu stânci”",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/arta",
+   "eticheta": "Artă",
+   "text": "Obiect din inventarul colecției Artă a muzeului: ”Omagiu natură cu stânci”."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Artă",
+   "obiect": "”A venit un zburător”",
+   "titlu": "”A venit un zburător”",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/arta",
+   "eticheta": "Artă",
+   "text": "Obiect din inventarul colecției Artă a muzeului: ”A venit un zburător”."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Artă",
+   "obiect": "”Basm românesc”",
+   "titlu": "”Basm românesc”",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/arta",
+   "eticheta": "Artă",
+   "text": "Obiect din inventarul colecției Artă a muzeului: ”Basm românesc”."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Artă",
+   "obiect": "”Profiluri în stâncă”",
+   "titlu": "”Profiluri în stâncă”",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/arta",
+   "eticheta": "Artă",
+   "text": "Obiect din inventarul colecției Artă a muzeului: ”Profiluri în stâncă”."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Artă",
+   "obiect": "”Omagiu florilor ce au plecat”",
+   "titlu": "”Omagiu florilor ce au plecat”",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/arta",
+   "eticheta": "Artă",
+   "text": "Obiect din inventarul colecției Artă a muzeului: ”Omagiu florilor ce au plecat”."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Artă",
+   "obiect": "”Fiecare cu destinul lui”",
+   "titlu": "”Fiecare cu destinul lui”",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/arta",
+   "eticheta": "Artă",
+   "text": "Obiect din inventarul colecției Artă a muzeului: ”Fiecare cu destinul lui”."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Artă",
+   "obiect": "”Culoar în insula Niapisca”",
+   "titlu": "”Culoar în insula Niapisca”",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/arta",
+   "eticheta": "Artă",
+   "text": "Obiect din inventarul colecției Artă a muzeului: ”Culoar în insula Niapisca”."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Artă",
+   "obiect": "”Întâlniri în afara timpului”",
+   "titlu": "”Întâlniri în afara timpului”",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/arta",
+   "eticheta": "Artă",
+   "text": "Obiect din inventarul colecției Artă a muzeului: ”Întâlniri în afara timpului”."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Artă",
+   "obiect": "”Briza matinală”",
+   "titlu": "”Briza matinală”",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/arta",
+   "eticheta": "Artă",
+   "text": "Obiect din inventarul colecției Artă a muzeului: ”Briza matinală”."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Artă",
+   "obiect": "”Stânci în Bucegi - Babele”",
+   "titlu": "”Stânci în Bucegi - Babele”",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/arta",
+   "eticheta": "Artă",
+   "text": "Obiect din inventarul colecției Artă a muzeului: ”Stânci în Bucegi - Babele”."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Artă",
+   "obiect": "”Cloșca și steagul dacic”",
+   "titlu": "”Cloșca și steagul dacic”",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/arta",
+   "eticheta": "Artă",
+   "text": "Obiect din inventarul colecției Artă a muzeului: ”Cloșca și steagul dacic”."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Artă",
+   "obiect": "”Nesiguranța”",
+   "titlu": "”Nesiguranța”",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/arta",
+   "eticheta": "Artă",
+   "text": "Obiect din inventarul colecției Artă a muzeului: ”Nesiguranța”."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Artă",
+   "obiect": "”Fiica stelelor”",
+   "titlu": "”Fiica stelelor”",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/arta",
+   "eticheta": "Artă",
+   "text": "Obiect din inventarul colecției Artă a muzeului: ”Fiica stelelor”."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Artă",
+   "obiect": "”Speranța care doarme”",
+   "titlu": "”Speranța care doarme”",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/arta",
+   "eticheta": "Artă",
+   "text": "Obiect din inventarul colecției Artă a muzeului: ”Speranța care doarme”."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Artă",
+   "obiect": "”Libertatea legendei”",
+   "titlu": "”Libertatea legendei”",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/arta",
+   "eticheta": "Artă",
+   "text": "Obiect din inventarul colecției Artă a muzeului: ”Libertatea legendei”."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Artă",
+   "obiect": "”Message de l'Averr”",
+   "titlu": "”Message de l'Averr”",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/arta",
+   "eticheta": "Artă",
+   "text": "Obiect din inventarul colecției Artă a muzeului: ”Message de l'Averr”."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Artă",
+   "obiect": "”Luceafărul”",
+   "titlu": "”Luceafărul”",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/arta",
+   "eticheta": "Artă",
+   "text": "Obiect din inventarul colecției Artă a muzeului: ”Luceafărul”."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Artă",
+   "obiect": "”Stânci în Carpați - Sfinxul”",
+   "titlu": "”Stânci în Carpați - Sfinxul”",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/arta",
+   "eticheta": "Artă",
+   "text": "Obiect din inventarul colecției Artă a muzeului: ”Stânci în Carpați - Sfinxul”."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Artă",
+   "obiect": "”Timpul care zboară”",
+   "titlu": "”Timpul care zboară”",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/arta",
+   "eticheta": "Artă",
+   "text": "Obiect din inventarul colecției Artă a muzeului: ”Timpul care zboară”."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Artă",
+   "obiect": "”Unde este ascuns bărbatul clovn”",
+   "titlu": "”Unde este ascuns bărbatul clovn”",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/arta",
+   "eticheta": "Artă",
+   "text": "Obiect din inventarul colecției Artă a muzeului: ”Unde este ascuns bărbatul clovn”."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Artă",
+   "obiect": "Vestigii seculare",
+   "titlu": "Vestigii seculare",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/arta",
+   "eticheta": "Artă",
+   "text": "Obiect din inventarul colecției Artă a muzeului: Vestigii seculare."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Artă",
+   "obiect": "Diploma GC",
+   "titlu": "Diploma GC",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/arta",
+   "eticheta": "Artă",
+   "text": "Obiect din inventarul colecției Artă a muzeului: Diploma GC."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Artă",
+   "obiect": "Cutie metal cu creioane",
+   "titlu": "Cutie metal cu creioane",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/arta",
+   "eticheta": "Artă",
+   "text": "Obiect din inventarul colecției Artă a muzeului: Cutie metal cu creioane."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Artă",
+   "obiect": "Pensulă",
+   "titlu": "Pensulă",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/arta",
+   "eticheta": "Artă",
+   "text": "Obiect din inventarul colecției Artă a muzeului: Pensulă."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Artă",
+   "obiect": "Șevalet",
+   "titlu": "Șevalet",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/arta",
+   "eticheta": "Artă",
+   "text": "Obiect din inventarul colecției Artă a muzeului: Șevalet."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Artă",
+   "obiect": "Ochelari",
+   "titlu": "Ochelari",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/arta",
+   "eticheta": "Artă",
+   "text": "Obiect din inventarul colecției Artă a muzeului: Ochelari."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Artă",
+   "obiect": "Etui",
+   "titlu": "Etui",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/arta",
+   "eticheta": "Artă",
+   "text": "Obiect din inventarul colecției Artă a muzeului: Etui."
+  },
+  {
+   "tip": "inventar",
+   "colectie": "Artă",
+   "obiect": "Portretul Georgetei CRAINIC",
+   "titlu": "Portretul Georgetei CRAINIC",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto/arta",
+   "eticheta": "Artă",
+   "text": "Obiect din inventarul colecției Artă a muzeului: Portretul Georgetei CRAINIC."
+  },
+  {
+   "tip": "loc",
+   "titlu": "Scanare 3D: Ie cusătură neagră",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto#model-1",
+   "eticheta": "Scanări 3D · Ie cusătură neagră",
+   "text": "Obiect scanat 3D, care se poate roti pe toate părțile pe pagina Galerii foto: Ie cusătură neagră."
+  },
+  {
+   "tip": "loc",
+   "titlu": "Scanare 3D: Cămașă de noapte bărbătească",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto#model-2",
+   "eticheta": "Scanări 3D · Cămașă de noapte bărbătească",
+   "text": "Obiect scanat 3D, care se poate roti pe toate părțile pe pagina Galerii foto: Cămașă de noapte bărbătească."
+  },
+  {
+   "tip": "loc",
+   "titlu": "Scanare 3D: Tun demilitarizat",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto#model-3",
+   "eticheta": "Scanări 3D · Tun demilitarizat",
+   "text": "Obiect scanat 3D, care se poate roti pe toate părțile pe pagina Galerii foto: Tun demilitarizat."
+  },
+  {
+   "tip": "loc",
+   "titlu": "Scanare 3D: Telefon militar",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto#model-4",
+   "eticheta": "Scanări 3D · Telefon militar",
+   "text": "Obiect scanat 3D, care se poate roti pe toate părțile pe pagina Galerii foto: Telefon militar."
+  },
+  {
+   "tip": "loc",
+   "titlu": "Scanare 3D: Vioară",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto#model-5",
+   "eticheta": "Scanări 3D · Vioară",
+   "text": "Obiect scanat 3D, care se poate roti pe toate părțile pe pagina Galerii foto: Vioară."
+  },
+  {
+   "tip": "loc",
+   "titlu": "Scanare 3D: Uniformă militară de aviație albastră de ofițer",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto#model-6",
+   "eticheta": "Scanări 3D · Uniformă militară de aviație albastră de ofițer",
+   "text": "Obiect scanat 3D, care se poate roti pe toate părțile pe pagina Galerii foto: Uniformă militară de aviație albastră de ofițer."
+  },
+  {
+   "tip": "loc",
+   "titlu": "Scanare 3D: Cuvă de mălai",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto#model-7",
+   "eticheta": "Scanări 3D · Cuvă de mălai",
+   "text": "Obiect scanat 3D, care se poate roti pe toate părțile pe pagina Galerii foto: Cuvă de mălai."
+  },
+  {
+   "tip": "loc",
+   "titlu": "Scanare 3D: Darac pieptene",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto#model-8",
+   "eticheta": "Scanări 3D · Darac pieptene",
+   "text": "Obiect scanat 3D, care se poate roti pe toate părțile pe pagina Galerii foto: Darac pieptene."
+  },
+  {
+   "tip": "loc",
+   "titlu": "Scanare 3D: Rindea GIALĂU",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto#model-9",
+   "eticheta": "Scanări 3D · Rindea GIALĂU",
+   "text": "Obiect scanat 3D, care se poate roti pe toate părțile pe pagina Galerii foto: Rindea GIALĂU."
+  },
+  {
+   "tip": "loc",
+   "titlu": "Scanare 3D: Rindea de cant",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto#model-10",
+   "eticheta": "Scanări 3D · Rindea de cant",
+   "text": "Obiect scanat 3D, care se poate roti pe toate părțile pe pagina Galerii foto: Rindea de cant."
+  },
+  {
+   "tip": "loc",
+   "titlu": "Scanare 3D: Găleată mică apă",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto#model-11",
+   "eticheta": "Scanări 3D · Găleată mică apă",
+   "text": "Obiect scanat 3D, care se poate roti pe toate părțile pe pagina Galerii foto: Găleată mică apă."
+  },
+  {
+   "tip": "loc",
+   "titlu": "Scanare 3D: Telefon campanie Wilka",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto#model-12",
+   "eticheta": "Scanări 3D · Telefon campanie Wilka",
+   "text": "Obiect scanat 3D, care se poate roti pe toate părțile pe pagina Galerii foto: Telefon campanie Wilka."
+  },
+  {
+   "tip": "loc",
+   "titlu": "Scanare 3D: Armonică",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto#model-13",
+   "eticheta": "Scanări 3D · Armonică",
+   "text": "Obiect scanat 3D, care se poate roti pe toate părțile pe pagina Galerii foto: Armonică."
+  },
+  {
+   "tip": "loc",
+   "titlu": "Scanare 3D: Bancă școlară pentru 3 elevi",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto#model-14",
+   "eticheta": "Scanări 3D · Bancă școlară pentru 3 elevi",
+   "text": "Obiect scanat 3D, care se poate roti pe toate părțile pe pagina Galerii foto: Bancă școlară pentru 3 elevi."
+  },
+  {
+   "tip": "loc",
+   "titlu": "Scanare 3D: Stativ pentru mosoare",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto#model-15",
+   "eticheta": "Scanări 3D · Stativ pentru mosoare",
+   "text": "Obiect scanat 3D, care se poate roti pe toate părțile pe pagina Galerii foto: Stativ pentru mosoare."
+  },
+  {
+   "tip": "loc",
+   "titlu": "Scanare 3D: Icoană de lemn mare - Maica Domnului cu Pruncul",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto#model-16",
+   "eticheta": "Scanări 3D · Icoană de lemn mare - Maica Domnului cu Pruncul",
+   "text": "Obiect scanat 3D, care se poate roti pe toate părțile pe pagina Galerii foto: Icoană de lemn mare - Maica Domnului cu Pruncul."
+  },
+  {
+   "tip": "loc",
+   "titlu": "Scanare 3D: Icoană de lemn mică ”Sf Nicolae”",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto#model-17",
+   "eticheta": "Scanări 3D · Icoană de lemn mică ”Sf Nicolae”",
+   "text": "Obiect scanat 3D, care se poate roti pe toate părțile pe pagina Galerii foto: Icoană de lemn mică ”Sf Nicolae”."
+  },
+  {
+   "tip": "loc",
+   "titlu": "Scanare 3D: Icoană de lemn mică ”Maica Domnului cu Pruncul”",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto#model-18",
+   "eticheta": "Scanări 3D · Icoană de lemn mică ”Maica Domnului cu Pruncul”",
+   "text": "Obiect scanat 3D, care se poate roti pe toate părțile pe pagina Galerii foto: Icoană de lemn mică ”Maica Domnului cu Pruncul”."
+  },
+  {
+   "tip": "loc",
+   "titlu": "Scanare 3D: Căruță brăileană",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto#model-19",
+   "eticheta": "Scanări 3D · Căruță brăileană",
+   "text": "Obiect scanat 3D, care se poate roti pe toate părțile pe pagina Galerii foto: Căruță brăileană."
+  },
+  {
+   "tip": "loc",
+   "titlu": "Scanare 3D: Car țărănesc",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto#model-20",
+   "eticheta": "Scanări 3D · Car țărănesc",
+   "text": "Obiect scanat 3D, care se poate roti pe toate părțile pe pagina Galerii foto: Car țărănesc."
+  },
+  {
+   "tip": "loc",
+   "titlu": "Scanare 3D: Prășitoare",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto#model-21",
+   "eticheta": "Scanări 3D · Prășitoare",
+   "text": "Obiect scanat 3D, care se poate roti pe toate părțile pe pagina Galerii foto: Prășitoare."
+  },
+  {
+   "tip": "loc",
+   "titlu": "Scanare 3D: Plug din fier cu două brazde",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto#model-22",
+   "eticheta": "Scanări 3D · Plug din fier cu două brazde",
+   "text": "Obiect scanat 3D, care se poate roti pe toate părțile pe pagina Galerii foto: Plug din fier cu două brazde."
+  },
+  {
+   "tip": "loc",
+   "titlu": "Scanare 3D: Râșniță din piatră",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto#model-23",
+   "eticheta": "Scanări 3D · Râșniță din piatră",
+   "text": "Obiect scanat 3D, care se poate roti pe toate părțile pe pagina Galerii foto: Râșniță din piatră."
+  },
+  {
+   "tip": "loc",
+   "titlu": "Scanare 3D: Ladă de zestre",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto#model-24",
+   "eticheta": "Scanări 3D · Ladă de zestre",
+   "text": "Obiect scanat 3D, care se poate roti pe toate părțile pe pagina Galerii foto: Ladă de zestre."
+  },
+  {
+   "tip": "loc",
+   "titlu": "Scanare 3D: Plug",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto#model-25",
+   "eticheta": "Scanări 3D · Plug",
+   "text": "Obiect scanat 3D, care se poate roti pe toate părțile pe pagina Galerii foto: Plug."
+  },
+  {
+   "tip": "loc",
+   "titlu": "Scanare 3D: Cască 1938 - Carol II",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto#model-26",
+   "eticheta": "Scanări 3D · Cască 1938 - Carol II",
+   "text": "Obiect scanat 3D, care se poate roti pe toate părțile pe pagina Galerii foto: Cască 1938 - Carol II."
+  },
+  {
+   "tip": "loc",
+   "titlu": "Scanare 3D: Vârtelniță",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto#model-27",
+   "eticheta": "Scanări 3D · Vârtelniță",
+   "text": "Obiect scanat 3D, care se poate roti pe toate părțile pe pagina Galerii foto: Vârtelniță."
+  },
+  {
+   "tip": "loc",
+   "titlu": "Scanare 3D: Borcan din ceramică",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto#model-28",
+   "eticheta": "Scanări 3D · Borcan din ceramică",
+   "text": "Obiect scanat 3D, care se poate roti pe toate părțile pe pagina Galerii foto: Borcan din ceramică."
+  },
+  {
+   "tip": "loc",
+   "titlu": "Scanare 3D: Ploscă",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto#model-29",
+   "eticheta": "Scanări 3D · Ploscă",
+   "text": "Obiect scanat 3D, care se poate roti pe toate părțile pe pagina Galerii foto: Ploscă."
+  },
+  {
+   "tip": "loc",
+   "titlu": "Scanare 3D: Centrală telefonică semiautomată",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto#model-30",
+   "eticheta": "Scanări 3D · Centrală telefonică semiautomată",
+   "text": "Obiect scanat 3D, care se poate roti pe toate părțile pe pagina Galerii foto: Centrală telefonică semiautomată."
+  },
+  {
+   "tip": "loc",
+   "titlu": "Scanare 3D: Borcan",
+   "adresa": "index.php/muzeul-in-imagini/galerii-foto#model-31",
+   "eticheta": "Scanări 3D · Borcan",
+   "text": "Obiect scanat 3D, care se poate roti pe toate părțile pe pagina Galerii foto: Borcan."
+  }
+ ]
+}

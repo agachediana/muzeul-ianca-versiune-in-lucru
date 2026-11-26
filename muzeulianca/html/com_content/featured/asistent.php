@@ -35,6 +35,8 @@ $tmp    = rtrim((string) $app->get('tmp_path'), '\\/');
 // modelul, prin serviciul comun (partials/model.php): adresa, cheia, limitele de timp, „siguranta”
 require_once JPATH_THEMES . '/muzeulianca/partials/model.php';
 $model = MuzeuModel::dinSetari($params, $tmp);
+// asistentul poate raspunde si fara model (partials/raspuns-fara-model.php): pe loc, fara niciun program pornit
+$faraModelMereu = (string) $params->get('asistentMod', 'model') === 'fara';
 
 while (ob_get_level()) {
 	ob_end_clean();
@@ -49,6 +51,12 @@ if (strtoupper($in->getMethod()) === 'GET' && $in->getInt('stare')) {
 	header('Content-Type: application/json; charset=utf-8');
 	header('Cache-Control: no-store');
 	header('X-Robots-Tag: noindex');
+	if ($faraModelMereu) {
+		// fara model nu e nimic de urmarit in afara site-ului
+		http_response_code(200);
+		echo json_encode(['model' => 'nefolosit', 'asistent' => !$params->get('asistentActiv', 0) ? 'oprit din setari' : 'raspunde fara model']);
+		$app->close();
+	}
 	$s = $model->sanatate();
 	$s['asistent'] = !$params->get('asistentActiv', 0) ? 'oprit din setari' : ($s['model'] === 'ok' ? 'raspunde' : 'raspunde cu mesajul de rezerva');
 	http_response_code($s['model'] === 'ok' ? 200 : 503);
@@ -260,6 +268,62 @@ $q     = array_values(array_unique($cuvinte($intrebare)));
 $qIst  = array_values(array_diff(array_unique($cuvinte(implode(' ', array_column(array_filter($istoric, static fn ($m) => $m['role'] === 'user'), 'content')))), $q));
 $docs  = array_map(static fn ($b) => array_count_values($cuvinte($b['text'])), $bucati);
 $tit   = array_map(static fn ($b) => array_flip($cuvinte($b['titlu'])), $bucati);
+
+/*
+  Cuvinte scrise gresit („stregar”, „vioarra”): daca un cuvant din intrebare nu apare
+  nicaieri pe site, dar pe site exista un singur fel de cuvant la o litera distanta
+  (o litera gresita, lipsa, in plus sau doua litere inversate), cautam dupa acela si
+  spunem in raspuns ce am cautat. Doar cuvinte de cel putin 5 litere, cu aceeasi prima
+  litera: „elicopter” sau „trasura” nu au un asemenea vecin, deci raman „negasit”.
+*/
+$reparat = [];
+$areCuv  = static fn (string $w): bool => (bool) array_filter($docs, static fn ($d) => isset($d[$w]));
+$lipsa   = [];
+foreach (preg_split('/ +/', trim($qNorm), -1, PREG_SPLIT_NO_EMPTY) as $w) {
+	$st = $cuvinte($w);
+	if (strlen($w) >= 5 && $st && in_array($st[0], $q, true) && !$areCuv($st[0])) {
+		$lipsa[$w] = $st[0];
+	}
+}
+if ($lipsa) {
+	$vocab = [];
+	$norm  = static fn (string $x): string => strtolower((string) preg_replace('/[^a-z0-9]+/i', ' ', class_exists('Normalizer') ? (string) preg_replace('/\p{Mn}+/u', '', (string) Normalizer::normalize(mb_strtolower($x), Normalizer::FORM_D)) : $x));
+	foreach ($bucati as $b) {
+		// cuvantul fara diacritice => cum e scris pe site („stergar” => „ștergar”)
+		foreach (preg_split('/[^\p{L}\p{N}]+/u', mb_strtolower($b['titlu'] . ' ' . $b['text']), -1, PREG_SPLIT_NO_EMPTY) as $scris) {
+			$v = trim($norm($scris));
+			if (strlen($v) >= 5 && !str_contains($v, ' ')) {
+				$vocab[$v] ??= $scris;
+			}
+		}
+	}
+	foreach ($lipsa as $w => $st) {
+		$w    = (string) $w;
+		$cand = [];
+		foreach ($vocab as $v => $n) {
+			$v = (string) $v;
+			if ($v[0] !== $w[0] || abs(strlen($v) - strlen($w)) > 1) {
+				continue;
+			}
+			$aproape = levenshtein($w, $v) === 1;
+			if (!$aproape && strlen($v) === strlen($w)) {
+				// doua litere alaturate inversate
+				for ($i = 0; $i < strlen($w) - 1 && !$aproape; $i++) {
+					$aproape = $w[$i] !== $w[$i + 1] && substr_replace($w, $w[$i + 1] . $w[$i], $i, 2) === $v;
+				}
+			}
+			if ($aproape && ($sv = $cuvinte($v))) {
+				$cand[$sv[0]] = $n;
+			}
+		}
+		// doar cand vecinul e unul singur (altfel am ghici)
+		if (count($cand) === 1) {
+			$nou         = (string) array_key_first($cand);
+			$q           = array_values(array_unique(array_map(static fn ($x) => $x === $st ? $nou : $x, $q)));
+			$reparat[$w] = $cand[$nou];
+		}
+	}
+}
 $N     = max(1, count($docs));
 $med   = array_sum(array_map('array_sum', $docs)) / $N ?: 1;
 $bm25  = static function (array $q) use ($docs, $tit, $N, $med): array {
@@ -350,6 +414,7 @@ $topAcum = $scorAcum ? reset($scorAcum) : 0;
 // pastram doar fragmentele apropiate de cel mai bun (altfel cuvinte comune ca „deschis” aduc pagini fara legatura)
 $prag  = $scor ? max(1.5, reset($scor) * 0.45) : 0;
 $ales  = [];
+$alesB = [];
 $surse = [];
 $total = 0;
 foreach ($scor as $i => $s) {
@@ -361,6 +426,8 @@ foreach ($scor as $i => $s) {
 		break;
 	}
 	$ales[] = '[' . $bucati[$i]['titlu'] . "]\n" . $bucati[$i]['text'];
+	// aceleasi bucati, pe campuri, pentru raspunsul fara model (partials/raspuns-fara-model.php)
+	$alesB[] = ['titlu' => $bucati[$i]['titlu'], 'text' => $bucati[$i]['text'], 'loc' => isset($bucati[$i]['eticheta']), 'eticheta' => $bucati[$i]['eticheta'] ?? $bucati[$i]['titlu'], 'scorAcum' => $scorAcum[$i] ?? 0];
 	$total += $t;
 	// butoanele de sub raspuns: locurile exacte au prioritate fata de paginile intregi;
 	// doar cele chiar potrivite (la „cand e deschis?” raspunsul vine din program, nu dintr-o pagina)
@@ -392,7 +459,7 @@ if (!$exista && $topAlt) {
 // niciun buton (altfel „curte” aducea albumul curtii, desi raspunsul era „nu l-am gasit”)
 // (doar cuvintele de cel putin 5 litere: „you”, „une” nu sunt obiecte)
 // (doar daca nu s-a potrivit niciun obiect din inventar sau scanare 3D: „Sfântul Nicolae” are „Sf Nicolae” pe site)
-$necunoscut = $exista && !$grupe && !array_filter($surse, static fn ($s) => str_contains($s['titlu'], mi_t('Scanări 3D'))) && array_filter($q, static fn ($w) => strlen($w) >= 5 && !array_filter($docs, static fn ($d) => isset($d[$w])) && !in_array($w, ['exist', 'aveti', 'muzeu', 'colec'], true));
+$necunoscut = $exista && !$grupe && !array_filter($surse, static fn ($s) => str_contains($s['titlu'], mi_t('Scanări 3D'))) && array_filter($q, static fn ($w) => strlen($w) >= 5 && !array_filter($docs, static fn ($d) => isset($d[$w])) && !in_array($w, ['exist', 'aveti', 'gases', 'muzeu', 'colec'], true));
 // si: obiectul intrebat e primul cuvant important dupa „exista / aveti”; daca el nu apare nicaieri pe site,
 // nu-l avem, chiar daca se potrivesc alte cuvinte („trasura regala” gasea „Titlu de proprietate_Regalitate”)
 $obiect = '';
@@ -456,7 +523,8 @@ if ($proba === 2) {
 
 $m    = $date['muzeu'];
 $tz   = new DateTimeZone('Europe/Bucharest');
-$azi  = new DateTime('now', $tz);
+// (MUZEU_AZI: doar pentru teste, ca model.php; un vizitator nu poate pune variabile de mediu)
+$azi  = new DateTime(getenv('MUZEU_AZI') ?: 'now', $tz);
 $zile = ['duminică', 'luni', 'marți', 'miercuri', 'joi', 'vineri', 'sâmbătă'];
 $luni = ['', 'ianuarie', 'februarie', 'martie', 'aprilie', 'mai', 'iunie', 'iulie', 'august', 'septembrie', 'octombrie', 'noiembrie', 'decembrie'];
 $orar = implode('; ', array_map(static fn ($z) => $z['zi'] . ': ' . ($z['deschis'] ? $z['deschis'] . '–' . $z['inchis'] : 'închis'), $m['orar']));
@@ -511,42 +579,49 @@ if ($proba === 3) {
   vizitatorul primeste totusi ce se poate spune sigur, din setarile site-ului
   (program, adresa, telefon, preturi, grupuri), plus butoanele spre paginile potrivite.
 */
-$faraModel = static function () use ($qNorm, $program, $telefon, $params, $surse, $rezerva): string {
-	$are   = static fn (string $re): bool => (bool) preg_match('/ (' . $re . ')\w*/', $qNorm);
-	$parti = [];
-	if ($program && $are('progr|orar|deschi|inchi|ora|ore|open|hour|ouvert|horair|geoffn|offnung|horario|abiert')) {
-		$parti[] = mi_t('Programul muzeului') . ': ' . $program . '.';
-	}
-	if (($adr = trim(mi_param($params, 'adresa'))) && $are('adres|unde|address|where|adresse|ou|wo|direcc|donde')) {
-		$parti[] = mi_t('Adresa') . ': ' . $adr . '.';
-	}
-	if (($pret = trim(mi_param($params, 'preturi'))) && $are('pret|cost|bilet|tarif|intrar|price|ticket|prix|billet|preis|eintritt|precio|entrada')) {
-		$parti[] = mi_t('Prețurile biletelor') . ': ' . rtrim((string) preg_replace('/\R+/u', '; ', $pret), '. ') . '.';
-	}
-	if (($grup = trim(mi_param($params, 'grupuri'))) && $are('grup|clas|elev|group|class|school|groupe|gruppe|grupo')) {
-		$parti[] = $grup;
-	}
-	if ($telefon && ($parti || $are('telef|numar|contact|sun|phone|call|appel|anruf|llam|mail'))) {
-		$parti[] = mi_t('Telefon') . ': ' . $telefon . '.';
-	}
-	if ($parti) {
-		return implode(' ', $parti);
-	}
+$faraModel = static function () use ($date, $qNorm, $q, $cuvinte, $telefon, $program, $surse, $alesB, $grupe, $exista, $topAlt, $continuare, $anterior, $azi, $reparat): array {
+	$norm = static fn (string $x): string => strtolower((string) preg_replace('/[^a-z0-9]+/i', ' ', class_exists('Normalizer') ? (string) preg_replace('/\p{Mn}+/u', '', (string) Normalizer::normalize(mb_strtolower($x), Normalizer::FORM_D)) : $x)) . ' ';
+	// la „unde e casa taraneasca?” inventarul („Camasa taraneasca”) nu e ce s-a cerut (la fel ca la butoane)
+	$cuInventar = $exista || !$topAlt;
+	$bucati     = array_values(array_filter($alesB, static fn ($x) => $x['scorAcum'] > 0 && ($cuInventar || !str_starts_with($x['titlu'], 'Inventarul colecției'))));
 
-	return $surse
-		? mi_t('Acum nu pot formula un răspuns complet, dar locurile de pe site care se potrivesc cu întrebarea sunt mai jos.')
-		: $rezerva;
+	return (require dirname(__DIR__, 3) . '/partials/raspuns-fara-model.php')([
+		't'          => 'mi_t',
+		'qNorm'      => $qNorm,
+		'qCtx'       => $qNorm . ($continuare ? $norm($anterior) : ''),
+		'q'          => $q,
+		'cuvinte'    => $cuvinte,
+		'muzeu'      => $date['muzeu'],
+		'telefon'    => $telefon,
+		'program'    => $program,
+		'evenimente' => $date['evenimente'],
+		'surse'      => array_map(static fn ($x) => ['titlu' => $x['titlu'], 'loc' => $x['loc']], array_values($surse)),
+		'bucati'     => $bucati,
+		'grupe'      => $cuInventar ? $grupe : [],
+		'exista'     => $exista,
+		'azi'        => $azi,
+		'reparat'    => $reparat,
+		'continuare' => $continuare && $anterior !== '',
+	]);
 };
 
 /* ---- raspunsul modelului, trimis mai departe pe masura ce vine ---- */
 
 // butoanele pleaca inainte de raspuns: browserul stie de la inceput daca are unde duce vizitatorul
 // (fara butoane, fraza „Te pot duce acolo…” nu apare deloc, nici macar o clipa)
-$trimite(['surse' => array_map(static fn ($u, $s) => ['titlu' => $s['titlu'], 'adresa' => $u, 'loc' => $s['loc']], array_keys($surse), array_values($surse))]);
+$butoane = array_map(static fn ($u, $s) => ['titlu' => $s['titlu'], 'adresa' => $u, 'loc' => $s['loc']], array_keys($surse), array_values($surse));
+// „Fara model” (setarile temei, tabul Asistent): raspunsul se alcatuieste pe loc din ce s-a gasit pe site.
+// La „buna ziua”, „multumesc” sau cand nu s-a gasit nimic, raspunsul vine fara butoane.
+if ($faraModelMereu) {
+	$r = $faraModel();
+	$trimite(['surse' => $r['butoane'] ? $butoane : []]);
+	$gata($r['text']);
+}
+$trimite(['surse' => $butoane]);
 
 // modelul a cazut de curand de mai multe ori: raspunsul de rezerva imediat, fara asteptare
 if (!$model->disponibil()) {
-	$gata($faraModel());
+	$gata($faraModel()['text']);
 }
 
 /*
@@ -602,7 +677,7 @@ if ($scurs) {
 }
 if (!$rez['ok']) {
 	// nimic de la model (oprit, prea ocupat, a cazut pe drum): ce se poate spune sigur, fara model
-	$gata($faraModel());
+	$gata($faraModel()['text']);
 }
 $trimite(['semn' => $semn($rez['text'])]);
 $gata();

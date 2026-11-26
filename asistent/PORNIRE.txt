@@ -7,6 +7,34 @@ model de inteligență artificială gratuit, Gemma 4 E4B (licență Apache 2.0),
 care rulează pe calculatorul sau serverul muzeului, fără niciun serviciu extern
 și fără costuri. Ce se adaugă din Panoul muzeului știe imediat.
 
+ASISTENTUL FĂRĂ MODEL (răspuns pe loc)
+-------------------------------------
+Asistentul poate răspunde și fără modelul de inteligență artificială. Site-ul caută
+oricum singur în paginile lui ce se potrivește cu întrebarea; în acest mod răspunsul
+se alcătuiește direct din ce s-a găsit:
+  - program, o zi anume („lunea e deschis?”, „azi?”, „mâine?”), adresă, telefon,
+    e-mail, bilete, grupuri, evenimente: din setările site-ului, mereu la zi;
+  - „există / aveți …?”: obiectele potrivite din inventar, numărate și enumerate;
+  - o clădire, un tur, un album, o scanare 3D: descrierea lor și butonul spre ele;
+  - orice altceva: propozițiile potrivite din pagina găsită, citate ca atare;
+  - un cuvânt scris greșit („stregar”) e îndreptat și spune ce a căutat;
+  - când nu găsește, spune sincer și dă telefonul muzeului.
+Nu inventează nimic, răspunde în mai puțin de o secundă și nu are nevoie de niciun
+program pornit, de placă video sau de antrenare. Ce se adaugă din Panoul muzeului
+știe imediat.
+
+Pornire: Sistem > Stiluri șabloane > Muzeul Ianca > tabul Asistent >
+  „Cum răspunde” = Fără model, „Asistentul răspunde” = Da > Salvează.
+Fereastra neagră a modelului nu mai trebuie pentru asistent (rămâne necesară doar
+pentru traducerile automate ale site-ului, vezi mai jos).
+
+Testul (62 de întrebări, cu timpul pe răspuns), fără Joomla și fără model:
+  node asistent/test-fara-model/construieste-date.js http://localhost/joomla
+  node asistent/test-fara-model/test-fara-model.js --php=C:\xampp\php\php.exe --arata
+Codul: muzeulianca/partials/raspuns-fara-model.php
+
+ASISTENTUL CU MODEL (Gemma)
+---------------------------
 Ce trebuie să existe pe calculator
 ----------------------------------
 C:\muzeu-ai\llama\   programul llama.cpp (llama-server.exe), varianta Vulkan
