@@ -90,6 +90,7 @@
 				<field name="ascundeGoogle" type="radio" default="0" label="Ascunde site-ul de Google" description="Da: toate paginile primesc noindex (pentru o copie de test). La lansarea pe domeniul oficial trebuie să fie Nu." layout="joomla.form.field.radio.switcher"><option value="0">JNO</option><option value="1">JYES</option></field>
 				<field name="heroSub" type="text" default="Câmpia Brăilei · din 1999" label="Rândul de sub titlu" />
 				<field name="heroWhy" type="textarea" rows="2" default="Aviație, școala de altădată, o casă țărănească strămutată și căruțe pictate: povestea Câmpiei Brăilei, adunată de oamenii locului într-o singură curte." label="De ce merită drumul" description="O propoziție sub numele muzeului, pe prima pagină: ce vezi aici și nicăieri altundeva. Goală, nu apare." />
+				<field name="fondBarbuceanu" type="textarea" rows="2" filter="string" default="" label="Fondul Bărbuceanu" description="O propoziție sub „Despre muzeu”, pe prima pagină, scrisă și aprobată de muzeu. Goală, nu apare. Model: La temelia muzeului stă (denumirea exactă a fondului), (ce cuprinde), adunat de prof. Ion M. Bărbuceanu." />
 				<field name="heroCta1Text" type="text" default="Planifică vizita" label="Buton 1: text" />
 				<field name="heroCta1Url" type="text" default="#vizita" label="Buton 1: link" />
 				<field name="heroCta2Text" type="text" default="Tur virtual" label="Buton 2: text" />

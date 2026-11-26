@@ -425,6 +425,20 @@ if ($obiect) :
 					<p class="hand-note"><?php echo mi_t('adunat cu răbdare, casă cu casă'); ?></p>
 					<div class="stitch-sm" aria-hidden="true"></div>
 					<p class="lead reveal" style="--d:1"><?php echo mi_t('Deschis la 1 decembrie 1999 de prof. Ion M. Bărbuceanu, muzeul păstrează obiecte de uz casnic, unelte, costume populare, documente de istorie locală și o colecție de istoria aviației.'); ?></p>
+					<?php
+					/*
+					  Locul pentru „Fondul Bărbuceanu” (DECIZII-FABLE, punctul 8): ascuns pana il
+					  completeaza muzeul. Nu apare nimic cat timp campul temei „Fondul Bărbuceanu”
+					  (Pagina de acasă) e gol sau mai contine „[DE COMPLETAT”. Textul propus, de
+					  completat de director:
+					    La temelia muzeului stă [denumirea exactă a fondului], [ce cuprinde, în
+					    câteva cuvinte], adunat de prof. Ion M. Bărbuceanu.
+					  Intrebarile pentru director: FINAL/continut/stiri/INTREBARI-DIRECTOR.md.
+					*/
+					$fond = trim(mi_param($params, 'fondBarbuceanu'));
+					if ($fond !== '' && !str_contains($fond, '[DE COMPLETAT')) : ?>
+						<p class="reveal" style="--d:1"><?php echo $e($fond); ?></p>
+					<?php endif; ?>
 					<dl class="about-figs">
 						<div class="figure reveal" style="--d:2"><dt><?php echo mi_t('ani de activitate'); ?></dt><dd data-count="<?php echo $aniActivitate; ?>"><?php echo $aniActivitate; ?></dd></div>
 						<div class="figure reveal" style="--d:3"><dt><?php echo mi_t('corpuri de clădire'); ?></dt><dd data-count="4">4</dd></div>
