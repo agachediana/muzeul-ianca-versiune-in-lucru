@@ -107,6 +107,9 @@ $orarJs = array_map(static fn ($z) => ['zi' => $z['nume'], 'de' => $z['deschis']
 		</div>
 	</section>
 
+	<?php // sectiunea Bilete (#bilete): preturile si conditiile de vanzare, inainte de butonul spre Booktes (partials/bilete.php) ?>
+	<?php require dirname(__DIR__, 3) . '/partials/bilete.php'; ?>
+
 	<?php
 	/*
 	  Traseul vizitei: cele 4 cladiri, in ordinea in care le vezi (A -> D), legate de o

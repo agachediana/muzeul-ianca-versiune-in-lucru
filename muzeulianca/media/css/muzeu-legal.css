@@ -1,0 +1,21 @@
+/* Muzeul Ianca · paginile legale (confidențialitate, accesibilitate, termeni) și secțiunea Bilete de pe Vizită și bilete.
+   Folosește culorile temei (variabilele din template.css), deci merge și cu contrastul ridicat. */
+.mi-legal-nota{margin:0 0 1.5rem;padding:.75rem 1rem;border-left:4px solid var(--accent);background:var(--surface-alt);color:var(--ink)}
+.mi-legal-limba{margin:0 0 1rem;padding:.75rem 1rem;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);color:var(--ink)}
+.mi-legal h2{margin-top:2rem;scroll-margin-top:7rem}
+.mi-tabel{overflow-x:auto;margin:1rem 0 1.5rem;-webkit-overflow-scrolling:touch}
+.mi-tabel table,.mi-bilete__preturi{border-collapse:collapse;width:100%;background:var(--surface);color:var(--ink);font-size:.95rem;line-height:1.45}
+.mi-tabel table{min-width:760px}
+.mi-tabel caption,.mi-bilete__preturi caption{caption-side:top;text-align:left;font-weight:600;padding:0 0 .5rem;color:var(--ink)}
+.mi-tabel th,.mi-tabel td,.mi-bilete__preturi th,.mi-bilete__preturi td{border:1px solid var(--line-strong);padding:.55rem .65rem;text-align:left;vertical-align:top}
+.mi-tabel thead th{background:var(--surface-alt)}
+.mi-bilete{padding:3rem 0;scroll-margin-top:7rem}
+.mi-bilete__card{max-width:780px;padding:1.5rem;border:1px solid var(--line-strong);border-radius:12px;background:var(--surface);color:var(--ink)}
+.mi-bilete__card h2{margin-top:0}
+.mi-bilete__preturi{margin:0 0 1rem;font-size:1.05rem}
+.mi-bilete__preturi th{width:45%}
+.mi-bilete__card p{margin:.6rem 0}
+.mi-bilete__cta{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.5rem;margin-top:1.25rem !important}
+.a11y-panel__foot .mi-a11y-decl{display:inline-block;margin-top:.5rem;color:var(--accent)}
+/* legăturile din text se văd și fără culoare (WCAG 1.4.1) */
+.mi-legal p a,.mi-legal li a,.mi-legal td a,.mi-bilete__card p a:not(.btn){text-decoration:underline;text-underline-offset:.15em}

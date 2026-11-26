@@ -1,0 +1,21 @@
+Textele legale ale site-ului (proiecte, de aprobat de muzeu). Un singur text pentru ambele variante:
+  - copia statica: lane-tools/pasi/10-legal.cjs le pune in paginile .html
+  - Joomla: php unelte/continut-legal.php C:\xampp\htdocs\joomla  (creeaza sau actualizeaza articolele)
+
+Fisiere:
+  confidentialitate.html   Politica de confidentialitate (alias confidentialitate)
+  accesibilitate.html      Declaratie de accesibilitate (alias accesibilitate)
+  termeni-utilizare.html   Termeni de utilizare (alias termeni-utilizare)
+  (sectiunea Bilete de pe Vizita si bilete sta in tema: muzeulianca/partials/bilete-text.html)
+
+Marcaje:
+  data-muzeu                      elementul e o intrebare pentru muzeu ([DE COMPLETAT DE MUZEU: ...]);
+                                  NU apare pe site. Cand muzeul raspunde: scrieti raspunsul in text si
+                                  stergeti atributul data-muzeu (si parantezele).
+  <!--doar-joomla--> ... <!--/doar-joomla-->   text doar pentru site-ul Joomla
+  <!--doar-static--> ... <!--/doar-static-->   text doar pentru copia statica
+  {{link:alias}}                  legatura spre o pagina a site-ului (contact, vizita, confidentialitate,
+                                  accesibilitate, termeni-utilizare)
+
+Dupa aprobare: stergeti paragraful „Proiect de text, în curs de aprobare de către muzeu.” din fiecare fisier
+si rulati din nou scriptul (Joomla) sau constructia (copia statica).

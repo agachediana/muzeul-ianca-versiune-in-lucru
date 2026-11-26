@@ -324,30 +324,57 @@ $footerLink = static function (string $alias) use ($menu) {
 $despreLinks = [
 	'Asociația'            => $footerLink('asociatia'),
 	'Istoricul'            => $footerLink('istoric'),
+	'Muzeul pe scurt'      => $footerLink('muzeul-pe-scurt'),
 	'Amplasamentul'        => $footerLink('amplasament'),
 	'Colecția'             => $footerLink('corpurile-muzeului'),
 	'Oamenii muzeului'     => $footerLink('oamenii-muzeului'),
 	'Susține Muzeul Ianca' => $footerLink('sustine-muzeul'),
 	'Scrie-ne'             => $footerLink('contact'),
 ];
-$publicLinks = [
+/*
+  Textele legale (noiembrie 2026, unelte/continut-legal.php face paginile): etichetele noi au traducerea aici,
+  ca sa nu depinda de dictionarul comun. Paginile apar in subsol doar daca exista in meniu.
+*/
+$lg = static function (string $ro) {
+	$t = [
+		'Declarație de accesibilitate' => ['en' => 'Accessibility statement', 'fr' => 'Déclaration d’accessibilité', 'de' => 'Erklärung zur Barrierefreiheit', 'es' => 'Declaración de accesibilidad'],
+		'Termeni de utilizare'         => ['en' => 'Terms of use', 'fr' => 'Conditions d’utilisation', 'de' => 'Nutzungsbedingungen', 'es' => 'Condiciones de uso'],
+		'Sediu: '                      => ['en' => 'Registered office: ', 'fr' => 'Siège : ', 'de' => 'Sitz: ', 'es' => 'Sede: '],
+		'Nr. în Registrul asociațiilor și fundațiilor: ' => ['en' => 'No. in the Register of Associations and Foundations: ', 'fr' => 'N° au Registre des associations et fondations : ', 'de' => 'Nr. im Register der Vereine und Stiftungen: ', 'es' => 'N.º en el Registro de asociaciones y fundaciones: '],
+	];
+
+	return $t[$ro][mi_limba()] ?? $ro;
+};
+$publicLinks = array_filter([
 	'Politica de confidențialitate (GDPR)' => $footerLink('confidentialitate'),
+	$lg('Declarație de accesibilitate') => $footerLink('accesibilitate'),
+	$lg('Termeni de utilizare')         => $footerLink('termeni-utilizare'),
 	'A.N.P.C. – Protecția Consumatorilor'  => 'https://anpc.ro/',
-	'Soluționarea alternativă a litigiilor (ANPC SAL)' => 'https://reclamatiisal.anpc.ro',
 	'Acreditarea acordată de Ministerul Culturii: O.M.C.C.P.N. nr. 2465/03.11.2009' => $footerLink('acreditare'),
-];
-// pictograma oficiala ANPC SAL (250 x 50 px, de pe anpc.ro); apare cand fisierul e pus in media/.../images
+], static fn ($url, $text) => $url !== '' || str_starts_with($text, 'Acreditarea') || str_starts_with($text, 'Politica'), ARRAY_FILTER_USE_BOTH);
+// pictograma oficiala ANPC SAL (201 x 50 px, fisierul nemodificat de pe anpc.ro/sal, „PICTOGRAMA SAL ONLINE”);
+// leaga spre reclamatiisal.anpc.ro, legatura „Ce este SAL?” a ANPC. Fara fisier, ramane legatura de text.
+$salUrl = 'https://reclamatiisal.anpc.ro/';
 $salImg = is_file(JPATH_ROOT . '/media/templates/site/muzeulianca/images/anpc-sal.png')
 	? Uri::root(true) . '/media/templates/site/muzeulianca/images/anpc-sal.png' : '';
+if (!$salImg) {
+	$publicLinks['Soluționarea alternativă a litigiilor (ANPC SAL)'] = $salUrl;
+}
+// stilul tabelelor din paginile legale (antetul paginii se scrie la sfarsit, deci stilul ajunge in el)
+if ($active && in_array($active->alias, ['confidentialitate', 'accesibilitate', 'termeni-utilizare'], true)) {
+	$this->getWebAssetManager()->registerAndUseStyle('template.muzeulianca.legal', 'media/templates/site/muzeulianca/css/muzeu-legal.css');
+}
+// platforma europeana SOL nu se mai pune: Comisia Europeana a inchis-o la 20 iulie 2025 (Regulamentul (UE) 2024/3228)
 
-// datele de identificare ale asociatiei (Legea 365/2002), doar cele completate in setarile temei
-$email = trim((string) $params->get('email', ''));
+// datele de identificare ale asociatiei (Legea 365/2002): denumirea, sediul, CIF si nr. din Registru (doar cand sunt
+// completate in setarile temei), e-mailul. Sediul implicit e cel din contract.
+$email = trim((string) $params->get('email', '')) ?: 'iancamuzeul@yahoo.ro';
 $identitate = array_filter([
 	trim(mi_param($params, 'denumireOficiala')),
-	($s = trim(mi_param($params, 'sediu'))) ? 'Sediul: ' . $s : '',
-	$email ? 'E-mail: ' . $email : '',
-	($r = trim((string) $params->get('registru', ''))) ? mi_t('Nr. Registrul asociațiilor și fundațiilor: ') . $r : '',
+	$lg('Sediu: ') . (trim((string) $params->get('sediu', '')) ?: 'orașul Ianca, str. Gării nr. 9, județul Brăila'),
 	($c = trim((string) $params->get('cif', ''))) ? 'CIF: ' . $c : '',
+	($r = trim((string) $params->get('registru', ''))) ? $lg('Nr. în Registrul asociațiilor și fundațiilor: ') . $r : '',
+	$email,
 ]);
 $linkList = static function (array $links) use ($e) {
 	foreach ($links as $text => $url) {
@@ -387,7 +414,7 @@ $linkList = static function (array $links) use ($e) {
 					<h2 class="footer__h"><?php echo mi_t('De interes public'); ?></h2>
 					<ul><?php $linkList($publicLinks); ?></ul>
 					<?php if ($salImg) : ?>
-						<a class="footer__sal" href="https://reclamatiisal.anpc.ro" target="_blank" rel="noopener"><img src="<?php echo $e($salImg); ?>" width="250" height="50" alt="<?php echo mi_t('ANPC – Soluționarea alternativă a litigiilor'); ?>"></a>
+						<a class="footer__sal" href="<?php echo $e($salUrl); ?>" target="_blank" rel="noopener"><img src="<?php echo $e($salImg); ?>" width="201" height="50" style="width:201px" loading="lazy" decoding="async" alt="<?php echo $e(mi_t('Soluționarea alternativă a litigiilor (ANPC SAL)')); ?>"></a>
 					<?php endif; ?>
 				</div>
 			<?php endif; ?>
@@ -451,7 +478,7 @@ $linkList = static function (array $links) use ($e) {
 	</div>
 
 	<div class="a11y-panel__foot">
-		<button type="button" class="link-arrow" data-a11y="reset"><svg aria-hidden="true"><use href="#i-reset"/></svg><?php echo mi_t('Resetează tot'); ?></button>	</div>
+		<button type="button" class="link-arrow" data-a11y="reset"><svg aria-hidden="true"><use href="#i-reset"/></svg><?php echo mi_t('Resetează tot'); ?></button><?php if ($declUrl = $footerLink('accesibilitate')) : ?><a class="mi-a11y-decl" href="<?php echo $e($declUrl); ?>"><?php echo $e($lg('Declarație de accesibilitate')); ?></a><?php endif; ?>	</div>
 </div>
 <div class="reading-guide" aria-hidden="true"></div>
 
