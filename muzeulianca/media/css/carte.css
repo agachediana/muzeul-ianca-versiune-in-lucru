@@ -1,0 +1,93 @@
+/*
+  Muzeul pe scurt: 12 file intr-o carte (vezi js/carte.js).
+  Fara JavaScript, cu „Oprește animațiile” sau cu miscare redusa in sistem,
+  filele stau una sub alta, ca o pagina obisnuita. Cu JavaScript, carte.js pune
+  clasa is-carte si filele se intorc pe orizontala (scroll-snap, efect doar din CSS).
+  La tiparire (si pentru PDF): A4, o fila pe pagina, prima fila e coperta.
+*/
+.carte { margin: 0 auto; max-width: 860px; }
+.carte__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 20px; }
+.carte__pdf { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--accent); }
+.carte__cuprins { margin: 0 0 28px; padding: 16px 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.carte .carte__cuprins h2 { margin: 0 0 8px; font: 600 1em/1.3 var(--font-body); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
+.carte__cuprins ol { margin: 0; padding-left: 1.4em; columns: 2 220px; column-gap: 28px; }
+.carte__cuprins li { margin: 0 0 4px; break-inside: avoid; }
+.carte__cuprins a { color: var(--accent); }
+.carte__nav { display: none; }
+
+.carte__file { display: block; }
+.carte__fila { position: relative; margin: 0 0 28px; padding: clamp(20px, 5vw, 44px); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 1px 0 var(--line), 0 18px 40px -30px rgba(61, 11, 20, .55); color: var(--ink); }
+.carte .carte__fila h2 { margin: 0 0 16px; font: italic 700 calc(clamp(1.45rem, 4.5vw, 2rem) * var(--fs-scale, 1))/1.2 var(--font-title); color: var(--burgundy-800, #4f0f1b); }
+.carte__fila p, .carte__fila li { line-height: 1.6; }
+.carte__fila p { margin: 0 0 12px; }
+.carte__fila ul, .carte__fila dl { margin: 0 0 12px; padding-left: 1.2em; }
+.carte__fila dl { padding: 0; display: grid; grid-template-columns: minmax(84px, max-content) 1fr; gap: 6px 16px; }
+.carte__fila dt { font-weight: 600; }
+.carte__fila dd { margin: 0; }
+.carte__fila figure { margin: 0 0 16px; }
+.carte__fila img { display: block; width: 100%; height: auto; max-height: 340px; object-fit: cover; border-radius: var(--radius); background: var(--surface-alt); }
+.carte__fila figcaption { margin-top: 6px; font-size: .85em; color: var(--ink-muted); }
+.carte__fila blockquote { margin: 0 0 12px; padding: 0 0 0 16px; border-left: 3px solid var(--burgundy-300, #c78a94); }
+.carte__fila .carte__sursa { font-size: .9em; color: var(--ink-muted); }
+.carte__fila .carte__mai { margin-top: 16px; }
+.carte__fila .carte__mai a { color: var(--accent); font-weight: 600; }
+.carte__ani { list-style: none; padding: 0 !important; }
+.carte__ani li { display: grid; grid-template-columns: 4.2em 1fr; gap: 12px; padding: 6px 0; border-bottom: 1px dashed var(--line); }
+.carte__ani b { font-family: var(--font-title); color: var(--accent); }
+.carte__nr { position: absolute; right: 16px; bottom: 10px; margin: 0 !important; font: italic .85em/1 var(--font-title); color: var(--ink-muted); }
+.carte__fila--coperta { text-align: center; background: var(--burgundy-900, #3d0b14); color: var(--cream-50, #fbf8f2); }
+.carte .carte__fila--coperta h2 { color: var(--cream-50, #fbf8f2); font-size: calc(clamp(1.8rem, 6vw, 2.8rem) * var(--fs-scale, 1)); }
+.carte__fila--coperta p { font-size: 1.15em; }
+.carte__fila--coperta img { max-height: 380px; filter: grayscale(.35); }
+.carte__fila--coperta .carte__nr { color: var(--cream-300, #e3d5bc); }
+.carte__print { display: none; }
+
+/* cartea propriu-zisa: doar cu JavaScript si cand animatiile sunt permise */
+.carte.is-carte .carte__nav { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 0 0 14px; }
+.carte.is-carte .carte__nav .btn { margin: 0; padding: 12px 18px; }
+.carte.is-carte .carte__nav .btn[disabled] { opacity: .45; cursor: default; }
+.carte__nav .btn svg { width: 18px; height: 18px; }
+.carte__nav .btn--back svg { transform: rotate(180deg); }
+.carte__pag { min-width: 6.5em; margin: 0; text-align: center; font: 600 1em/1 var(--font-body); color: var(--ink-soft); }
+.carte.is-carte .carte__file { display: flex; align-items: flex-start; gap: 0; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-behavior: smooth; overscroll-behavior-x: contain; scrollbar-width: none; transition: height var(--dur, .45s) var(--ease-out, ease); border-radius: var(--radius); }
+.carte.is-carte .carte__file::-webkit-scrollbar { display: none; }
+.carte.is-carte .carte__file:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.carte.is-carte .carte__fila { flex: 0 0 100%; margin: 0; scroll-snap-align: center; scroll-snap-stop: always; }
+@supports (animation-timeline: view()) {
+	/* fila care se intoarce se umbreste spre cotor; fara transform pe fila insasi
+	   (un transform pe elementul de snap il face pe Chrome sa sara o fila in plus) */
+	.carte.is-carte .carte__fila { animation: carte-fila linear both; animation-timeline: view(inline); }
+	.carte.is-carte .carte__fila::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; background: linear-gradient(90deg, rgba(42, 29, 25, .28), rgba(42, 29, 25, 0) 30%, rgba(42, 29, 25, 0) 70%, rgba(42, 29, 25, .28)); animation: carte-umbra linear both; animation-timeline: view(inline); }
+	@keyframes carte-fila { 0%, 100% { opacity: .45; } 40%, 60% { opacity: 1; } }
+	@keyframes carte-umbra { 0%, 100% { opacity: 1; } 40%, 60% { opacity: 0; } }
+}
+html[data-motion=reduce] .carte .carte__fila { animation: none !important; }
+
+@media (max-width: 480px) {
+	.carte__fila dl { grid-template-columns: 1fr; gap: 2px; }
+	.carte__fila dd { margin-bottom: 8px; }
+	.carte__ani li { grid-template-columns: 3.6em 1fr; }
+	.carte.is-carte .carte__nav .btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+
+@media print {
+	@page { size: A4 portrait; margin: 16mm 16mm 18mm; }
+	/* doar cartea: tot ce nu e carte si nu o contine dispare */
+	body > *:not(main):not(:has(.carte)), main :not(:has(.carte)):not(.carte):not(.carte *), .carte__bar, .carte__cuprins, .carte__nav { display: none !important; }
+	body, main, main :has(.carte), .carte { margin: 0 !important; padding: 0 !important; max-width: none !important; width: auto !important; border: 0 !important; background: #fff !important; }
+	.carte .carte__file { display: block !important; height: auto !important; overflow: visible !important; }
+	.carte .carte__fila { display: block; margin: 0 !important; padding: 0 0 10mm !important; border: 0 !important; border-radius: 0 !important; background: #fff !important; color: #000 !important; break-after: page; page-break-after: always; animation: none !important; transform: none !important; opacity: 1 !important; min-height: 0; }
+	.carte .carte__fila:last-child { break-after: auto; page-break-after: auto; }
+	.carte .carte__fila h2 { font-size: 22pt; color: #4f0f1b !important; break-after: avoid; }
+	.carte__fila p, .carte__fila li, .carte__fila dd, .carte__fila dt { font-size: 12.5pt; line-height: 1.5; }
+	.carte__fila img { max-height: 110mm; }
+	.carte__fila a { color: #4f0f1b !important; text-decoration: none; }
+	.carte__fila a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 9pt; color: #333; word-break: break-all; }
+	.carte__nr { position: static; display: block; margin-top: 8mm; text-align: right; color: #555 !important; }
+	.carte .carte__fila--coperta { display: flex !important; flex-direction: column; justify-content: center; min-height: 255mm; text-align: center; background: #3d0b14 !important; color: #fbf8f2 !important; padding: 18mm 14mm !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+	.carte .carte__fila--coperta h2 { color: #fbf8f2 !important; font-size: 34pt; }
+	.carte__fila--coperta p { font-size: 15pt; }
+	.carte__fila--coperta img { max-height: 120mm; filter: none; }
+	.carte__fila--coperta .carte__nr { color: #e3d5bc !important; text-align: center; }
+	.carte__print { display: block; margin-top: 8mm; font-size: 9.5pt; color: #444; }
+}

@@ -46,6 +46,10 @@ if (!trim((string) $item->metadesc)) {
 			<?php if ($parti['intrebari']) : ?>
 				<div class="evp-head__meta">
 					<p class="evp-head__range"><?php echo count($parti['intrebari']); ?> <?php echo mi_t('de repere ·'); ?> <?php echo $e($parti['intrebari'][0]['q']); ?> – <?php echo $e(end($parti['intrebari'])['q']); ?></p>
+					<?php // legatura spre cartea muzeului (unelte/continut-carte.php), doar daca e in meniu ?>
+					<?php if ($carte = $app->getMenu()->getItems('alias', 'muzeul-pe-scurt', true)) : ?>
+						<p class="carte-link"><a class="link-arrow" href="<?php echo $e(\Joomla\CMS\Router\Route::_('index.php?Itemid=' . $carte->id)); ?>" hreflang="ro" lang="ro">Muzeul pe scurt: 12 file, cu PDF de descărcat<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+					<?php endif; ?>
 				</div>
 			<?php endif; ?>
 		</div>
