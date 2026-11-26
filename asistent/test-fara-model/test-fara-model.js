@@ -60,6 +60,64 @@ T.push(
   { q: 'Unde cumpăr bilete online?', da: [], nu: ['model-', 'cauta='], spune: ['online'], nuSpune: ['http', 'www.'] },
 );
 
+/*
+  Setul 3 (DECIZII-FABLE 12): 40 de intrebari despre paginile noi si despre ce site-ul NU stie.
+  Cunostintele: date.json, cu paginile noi adaugate de pagini-noi.js (legale, Muzeul pe scurt,
+  sectiunea Bilete). La ce nu scrie pe site, singurul raspuns bun este „nu am gasit” + telefonul.
+*/
+const NU_STIE = { da: [], nu: ['/'], spune: ['nu am gasit', '0723 609 033'] };
+T.push(
+  // biletele (sectiunea Bilete de pe Vizită și bilete)
+  { q: 'Cât costă biletul pentru adulți?', da: ['vizita'], nu: ['model-', 'cauta='], spune: ['adulti: 4,4 lei'] },
+  { q: 'Cât costă biletul pentru elevi?', da: ['vizita'], nu: ['model-', 'cauta='], spune: ['elevi si studenti: 2,2 lei'] },
+  { q: 'Cât timp este valabil biletul?', da: ['vizita'], nu: ['model-', 'cauta='], spune: ['valabil o luna'] },
+  { q: 'Pot returna biletul?', da: ['vizita'], nu: ['model-', 'cauta='], spune: ['retur', 'dreptul de retragere'], nuSpune: ['banii inapoi', '4,4 lei'] },
+  { q: 'Cine vinde biletele?', da: ['vizita'], nu: ['model-', 'cauta='], spune: ['asociatia cultural-istorica', 'garii nr. 9'] },
+  { q: 'Unde fac o reclamație pentru bilet?', da: ['vizita'], nu: ['model-', 'cauta='], spune: ['iancamuzeul@yahoo.ro', '0723 609 033', '30 de zile'] },
+  // ce site-ul nu stie: niciun raspuns inventat
+  { q: 'Cine intră gratuit?', ...NU_STIE, nuSpune: ['4,4 lei'] },
+  { q: 'Pot plăti cu cardul la intrare?', ...NU_STIE, nuSpune: ['4,4 lei'] },
+  { q: 'Aveți parcare?', ...NU_STIE, nuSpune: ['colectiile'] },
+  { q: 'Aveți toaletă?', ...NU_STIE, nuSpune: ['colectiile'] },
+  { q: 'Se poate intra cu căruciorul?', ...NU_STIE },
+  { q: 'Pot veni cu câinele?', ...NU_STIE },
+  { q: 'Am voie să fac poze în muzeu?', ...NU_STIE },
+  { q: 'Este deschis de sărbători legale?', ...NU_STIE, nuSpune: ['este deschis intre'] },
+  // date personale si cookie-uri (Politica de confidențialitate)
+  { q: 'Folosiți cookie-uri?', da: ['confidentialitate'], nu: ['cauta='], spune: ['cookie-uri de urmarire'] },
+  { q: 'Ce faceți cu mesajul meu?', da: ['confidentialitate'], nu: ['cauta='], spune: ['12 luni', 'se sterg'] },
+  { q: 'Cum îmi șterg datele?', da: ['confidentialitate'], nu: ['cauta='], spune: ['drepturi'], nuSpune: ['stergar'] },
+  { q: 'Cine vede ce întreb?', da: ['confidentialitate'], nu: ['cauta='], spune: ['asistentul'] },
+  // accesibilitate (Declarație de accesibilitate)
+  { q: 'Aveți mod pentru dislexie?', da: ['accesibilitate'], nu: ['cauta='], spune: ['mod dislexie'], nuSpune: ['nu am gasit'] },
+  { q: 'Pot mări contrastul pe site?', da: ['accesibilitate'], nu: ['cauta='], spune: ['contrast ridicat'] },
+  { q: 'Filmele au subtitrări?', da: ['accesibilitate'], nu: ['cauta='], spune: ['nu au inca subtitrari'] },
+  { q: 'Cui scriu dacă nu pot folosi site-ul?', da: ['accesibilitate'], nu: ['cauta='], spune: ['cui scrieti'] },
+  // paginile pe corpuri
+  { q: 'Ce pot vedea în Corpul A?', da: ['corp-a'], nu: ['cauta=', 'corp-b'], spune: ['corpul a', 'arta'] },
+  { q: 'Ce este în clădirea B?', da: ['corp-b'], nu: ['cauta=', 'corp-a'], spune: ['corpul b'] },
+  { q: 'Unde este casa țărănească?', da: ['corp-c'], nu: ['cauta='], spune: ['corpul c', 'oprisenesti'] },
+  { q: 'Ce e în Corpul D?', da: ['corp-d'], nu: ['cauta=', 'corp-a'], spune: ['corpul d', 'depozitul de unelte'] },
+  // interviuri si filme
+  { q: 'Cine este intervievat în poveștile locului?', da: ['povesti-ale-locului'], nu: ['cauta='], spune: ['brindusa ilie', 'dorin ilie', 'col. gaju', 'preotul paroh'] },
+  { q: 'Cât durează interviul cu Dorin Ilie?', da: ['interviu-comandor-dorin-ilie'], nu: ['cauta='], spune: ['10:37'] },
+  { q: 'Interviurile au subtitrări?', da: [], nu: ['cauta='], spune: ['nu au inca subtitrari'] },
+  { q: 'Unde găsesc transcrierea interviului?', ...NU_STIE },
+  // stiri, comunicate, brosura
+  { q: 'Aveți comunicate de presă?', da: ['comunicate-de-presa'], nu: ['cauta='], spune: ['comunicate de presa'] },
+  { q: 'Aveți o broșură despre muzeu?', da: ['muzeul-pe-scurt'], nu: ['cauta='], spune: ['muzeul pe scurt', 'pdf'] },
+  { q: 'Ce e nou la muzeu?', da: ['stiri'], nu: ['cauta='], spune: ['stirile muzeului'] },
+  // asociatia si sprijinul
+  { q: 'Cine administrează muzeul?', da: ['asociatia'], nu: ['cauta=', 'model-'], spune: ['asociatia cultural-istorica'] },
+  { q: 'Cum pot redirecționa 3,5% pentru muzeu?', da: ['sustine-muzeul'], nu: ['cauta=', 'model-'], spune: ['3,5%', 'formularul 230'] },
+  { q: 'Muzeul are statut de utilitate publică?', da: ['asociatia'], nu: ['cauta='], spune: ['utilitate publica'] },
+  // robustete: fara diacritice, greseala, doua intrebari intr-una, alt subiect
+  { q: 'cat costa biletul pentru copii', da: ['vizita'], nu: ['model-', 'cauta='], spune: ['2,2 lei'] },
+  { q: 'Cât costă bilietul?', da: ['vizita'], nu: ['model-', 'cauta='], spune: ['4,4 lei'] },
+  { q: 'Cât costă biletul și la ce oră deschideți sâmbăta?', da: ['vizita'], nu: ['model-', 'cauta='], spune: ['sambata', '10:00', '14:00', '4,4 lei'] },
+  { q: 'Cum e vremea azi la Ianca?', ...NU_STIE, nuSpune: ['deschis', 'istoric'] },
+);
+
 const fara = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 let ok = 0;
 const timpi = [];

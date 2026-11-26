@@ -91,11 +91,41 @@ return static function ($params): array {
 		['oamenii-muzeului', 'Oamenii muzeului', 'Oamenii muzeului: cei care au întemeiat și îngrijesc muzeul.'],
 		['asociatia', 'Asociația „Muzeul” Ianca', 'Asociația cultural-istorică „Muzeul” Ianca, organizația care administrează muzeul.'],
 		['sustine-muzeul', 'Susține muzeul', 'Susține muzeul: cum puteți ajuta muzeul (donații, obiecte, voluntariat).'],
+		// paginile noi (DECIZII-FABLE 1, 2, 4, 5); apar doar daca pagina exista in meniu
+		// (acelasi text ca in asistent/test-fara-model/pagini-noi.js)
+		['confidentialitate', 'Politica de confidențialitate', 'Politica de confidențialitate: ce date personale prelucrează site-ul și de ce, cookie-urile, mesajele trimise din formular, asistentul, cât timp se păstrează datele și drepturile dumneavoastră.'],
+		['accesibilitate', 'Declarație de accesibilitate', 'Declarația de accesibilitate: cât de accesibil este site-ul, panoul Accesibilitate (mărimea textului, contrast ridicat, mod dislexie și altele), ce nu merge încă și cui scrieți dacă nu puteți folosi site-ul.'],
+		['comunicate-de-presa', 'Comunicate de presă', 'Comunicate de presă: textele oficiale ale muzeului pentru jurnaliști.'],
+		['muzeul-pe-scurt', 'Muzeul pe scurt', 'Muzeul pe scurt: broșura muzeului, o carte de 12 file despre muzeu, de citit pe site sau de descărcat ca PDF.'],
 	];
 	foreach ($pagini as [$alias, $nume, $text]) {
 		if ($u = $link($alias)) {
 			$out[] = ['tip' => 'loc', 'titlu' => 'Pagina ' . $nume, 'adresa' => $u, 'eticheta' => mi_t('Pagina') . ' · ' . mi_titlu($nume), 'text' => $dublu($text)];
 		}
+	}
+
+	/*
+	  sectiunea Bilete de pe Vizită și bilete (#bilete), din aceeasi sursa ca pagina
+	  (partials/bilete-text.html): retur, cine vinde, nemulțumiri. Fara intrebarile pentru muzeu
+	  (data-muzeu), care nu apar nici pe site. (la fel in asistent/test-fara-model/pagini-noi.js)
+	*/
+	$fb = __DIR__ . '/bilete-text.html';
+	if (is_file($fb) && ($u = $link('vizita', '#bilete'))) {
+		$linii = array_filter(array_map('trim', preg_split('/\R/u', (string) $params->get('preturi', ''))), static fn ($x) => str_contains($x, ':'));
+		$h = (string) preg_replace('/<!--[\s\S]*?-->/', '', (string) file_get_contents($fb));
+		$h = str_replace('{{PRETURI}}', implode('', array_map(static fn ($x) => '<p>' . $x . '</p>', $linii)), $h);
+		$h = (string) preg_replace('/<(\w+)\b[^>]*\sdata-muzeu\b[^>]*>[\s\S]*?<\/\1>/', '', $h);
+		$h = (string) preg_replace('/\{\{[^}]*\}\}/', '', $h);
+		$h = (string) preg_replace('/<\/(td|th)>/', '; ', $h);
+		$h = (string) preg_replace('/<[^>]+>/', ' ', (string) preg_replace('/<\/(p|li|tr|h[1-6]|caption|dt|dd)>/', "\u{1}", $h));
+		$h = html_entity_decode($h, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+		$h = (string) preg_replace('/\s+/u', ' ', $h);
+		$h = (string) preg_replace('/\s*;\s*\x{1}/u', "\u{1}", $h);
+		$h = (string) preg_replace('/([^.!?:…\s])\s*\x{1}/u', '$1. ', $h);
+		$h = (string) preg_replace('/\s*\x{1}/u', ' ', $h);
+		$h = trim((string) preg_replace('/ ([.,;:])/', '$1', (string) preg_replace('/\s+/u', ' ', $h)));
+		$h = (string) preg_replace('/^Proiect de text, în curs de aprobare de către muzeu\.\s*/u', '', $h);
+		$out[] = ['tip' => 'loc', 'titlu' => 'Vizită și bilete · Bilete', 'adresa' => $u, 'eticheta' => mi_t('Vizită și bilete') . ' · ' . mi_t('Bilete'), 'text' => $dublu('Biletele muzeului. ' . $h)];
 	}
 
 	// cladirile si tururile lor

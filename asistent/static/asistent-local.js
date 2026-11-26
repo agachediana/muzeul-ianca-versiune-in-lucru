@@ -17,7 +17,7 @@
     'quoi', 'quand', 'quel', 'quelle', 'comment', 'est', 'les', 'des', 'une', 'pour', 'dans', 'avec', 'musee', 'vous', 'que', 'qui',
     'was', 'wann', 'welche', 'wie', 'ist', 'die', 'der', 'das', 'und', 'mit', 'fur', 'museum', 'sie', 'kann', 'gibt', 'eine', 'einen',
     'que', 'cuando', 'donde', 'como', 'cual', 'los', 'las', 'una', 'para', 'con', 'museo', 'hay', 'del', 'por',
-    'care', 'este', 'sunt', 'pentru', 'cand', 'unde', 'cum', 'cat', 'cate', 'ce', 'din', 'despre', 'sau', 'iar', 'mai', 'foarte', 'acest', 'aceasta', 'acesta', 'aceste', 'fost', 'fiind', 'avea', 'are', 'putem', 'poate', 'pot', 'vreau', 'imi', 'mie', 'voi', 'noi', 'dumneavoastra', 'muzeu', 'muzeul', 'muzeului', 'ianca', 'the', 'and', 'what', 'when', 'where'];
+    'care', 'este', 'sunt', 'pentru', 'cand', 'unde', 'cum', 'cat', 'cate', 'ce', 'din', 'despre', 'sau', 'iar', 'mai', 'foarte', 'acest', 'aceasta', 'acesta', 'aceste', 'fost', 'fiind', 'avea', 'are', 'putem', 'poate', 'pot', 'vreau', 'imi', 'mie', 'voi', 'noi', 'dumneavoastra', 'muzeu', 'muzeul', 'muzeului', 'ianca', 'the', 'and', 'what', 'when', 'where', 'faceti', 'scriu'];
   var STOPSET = {};
   STOP.forEach(function (w) { STOPSET[w] = 1; });
 
@@ -30,6 +30,8 @@
     s = faraSemne(String(s).toLowerCase());
     s = s.replace(/ß/g, 'ss').replace(/æ/g, 'ae').replace(/œ/g, 'oe');
     s = s.replace(/\b(corp(?:ul|ului)?|cladire[a]?|cladirii|building|batiment|gebaude|edificio|pabellon)\s+([a-d])\b/g, '$1 corp$2');
+    // „3,5%”, „4,4 lei”: un singur numar („35”), nu „3” si „5” (altfel „3,5%” gasea banca „pentru 3 elevi”)
+    s = s.replace(/(\d),(\d)/g, '$1$2');
     var r = [];
     s.split(/[^a-z0-9]+/).forEach(function (w) {
       if (!w) return;
@@ -51,11 +53,63 @@
     Motorul. date = { date: {muzeu, evenimente, pagini}, locuri: [...] }  (asistent-date.json)
     t = functia de traducere a frazelor fixe (romana = la fel)
   */
+  /*
+    Paginile legale (confidențialitate, accesibilitate, termeni) intra in cautare doar la
+    intrebarile despre ele (cookie-uri, date personale, mesaje, accesibilitate, subtitrari):
+    altfel textele lor lungi, cu telefon, bilete si Google Maps, ar raspunde la orice.
+  */
+  var LEGALA = / (cookie\w*|date personal\w*|datele|datelor|gdpr|confidential\w*|privacy|personal data|tracking|urmari\w*|mesaj\w*|cine vede|cine citeste|ce intreb\w*|intrebarile mele|accesib\w*|dislex\w*|contrast\w*|cititor\w* de ecran|nevazator\w*|subtitr\w*|transcri\w*|nu pot folosi|termeni\w*|conditii de utilizare|donnees|datenschutz|privacidad|datos personales|subtitle\w*|sous titr\w*|untertitel\w*|subtitul\w*) /;
+  var ePaginaLegala = function (adresa) { return /(confidentialitate|accesibilitate|termeni-utilizare)/.test(adresa); };
+  /*
+    Ce site-ul NU spune (gratuitate, plata cu cardul, parcare, toaleta, acces cu caruciorul,
+    animale, fotografiat, sarbatori, vremea): raspunsul sincer „nu am gasit” + telefonul, in loc
+    de un raspuns care pare potrivit (la „cine intra gratuit?” ieseau preturile). Fiecare rand:
+    [intrebarea, ce ar trebui sa scrie pe site ca sa stim raspunsul, (o a doua conditie)].
+    Cand muzeul publica informatia (de exemplu „intrarea este gratuită pentru…”), randul
+    nu mai opreste nimic si asistentul raspunde din pagina.
+  */
+  var NECUNOSCUTE = [
+    [' (gratuit\\w*|gratis|free|gratuite|kostenlos|umsonst|gratuito|gratuita) ', ' (intrare\\w* (este |e )?gratuit\\w*|intra\\w* gratuit\\w*|gratuitate\\w*|gratuit pentru|gratuit la intrare) '],
+    [' (card|cardul|cardului|carduri|pos|numerar|cash|carte bancaire|carte bleue|kreditkarte|bankkarte|ec karte|kartenzahlung|tarjeta|efectivo) ', ' (cu cardul|card bancar|numerar|cash) '],
+    [' (parcar\\w*|parca|parchez\\w*|parcam|parking|car park|carpark|parken|parkplatz\\w*|stationner|stationnement|aparcar|aparcamiento\\w*) ', ' (parcar\\w*|parking) '],
+    [' (toalet\\w*|wc|grup\\w* sanitar\\w*|baie|toilet\\w*|restroom\\w*|bathroom\\w*|toilettes|aseo\\w*|bano|banos) ', ' (toalet\\w*|grup sanitar|wc) '],
+    [' (carucior\\w*|scaun\\w* cu rotile|rotile|wheelchair\\w*|pushchair|stroller|pram|fauteuil roulant|poussette|rollstuhl\\w*|kinderwagen|silla de ruedas|carrito|rampa\\w*|rampe\\w*|lift|liftul|ascensor\\w*|elevator) ', ' (carucior\\w*|scaun\\w* cu rotile|rampa\\w*|lift\\w*|ascensor\\w*) '],
+    [' (caine|cainele|caini|catel\\w*|catei|pisic\\w*|animal\\w* de companie|animalut\\w*|dog|dogs|pet|pets|chien\\w*|hund|hunde|hunden|haustier\\w*|perro\\w*|mascota\\w*) ', ' (animal\\w* de companie|cu caine\\w*|cu catel\\w*|cu animal\\w*) '],
+    [' (fac|face|facem|faci) (poze|fotografii|filmar\\w*|un film|filme) | (fotografia|fotografiez\\w*|fotografiem|filma|filmez\\w*|filmam) | voie (sa|de) (fac|fotograf\\w*|film\\w*) | take (photos|pictures) | (photo|photos|photograph\\w*) allowed | prendre des photos | photographier | fotografieren | (fotos|bilder) machen | (hacer|sacar|tomar) fotos ', ' (fotografiat\\w*|fotografierea|filmatul|interzis sa|permis sa|voie sa) '],
+    [' (sarbator\\w*|zile libere|zi libera|zilele libere|craciun\\w*|paste|pastele|pasti|revelion\\w*|anul nou|holiday\\w*|christmas|easter|new year|feri\\w*|noel|paques|feiertag\\w*|weihnacht\\w*|ostern|festivo\\w*|navidad|semana santa|nochevieja) ', ' (sarbator\\w* legal\\w*|zile\\w* libere|zi libera) ',
+      ' (deschis\\w*|inchis\\w*|program\\w*|orar\\w*|lucrati|lucreaza|open\\w*|closed|ouvert\\w*|ferme\\w*|geoffnet|offen|geschlossen|abierto\\w*|cerrado\\w*) '],
+    [' (vreme|vremea|meteo|prognoz\\w*|ploua|ninge|temperatur\\w*|weather|forecast|wetter|clima) ', ''],
+  ];
+
+  // [intrebarea, tulpinile cuvintelor de pe site care raspund la ea]
+  var EXTINDE = [
+    [' (cine vede|cine citeste|ce intreb\\w*|intrebarile mele) ', ['asist', 'intre', 'pastr']],
+    [' (mesajul meu|mesajele mele|mesajul trimis|mesajul pe care|ce faceti cu) ', ['mesaj', 'sterg', 'pastr']],
+    [' (nu pot folosi|nu pot citi|nu merge site\\w*|cui (sa )?(scriu|ma adresez)) ', ['spune', 'folos', 'infor']],
+    [' (ce e nou|ce este nou|ce mai e nou|noutat\\w*|ultimele stiri|what s new|whats new|quoi de neuf|was gibt es neues|que hay de nuevo) ', ['stiri', 'nouta']],
+  ];
+
   function Asistent(date, t) {
     this.t = t || function (s) { return s; };
+    this.date = date;
+    this.muzeu = date.date.muzeu;
+    this.evenimente = date.date.evenimente;
+    this.ix = {};
+    this.foloseste(false);
+  }
+
+  // cautarea cu sau fara paginile legale (vezi LEGALA); fiecare se face o singura data
+  Asistent.prototype.foloseste = function (cuLegale) {
+    var k = cuLegale ? 1 : 0;
+    if (!this.ix[k]) this.ix[k] = this.index(this.date, cuLegale);
+    var ix = this.ix[k];
+    for (var c in ix) this[c] = ix[c];
+  };
+
+  Asistent.prototype.index = function (date, cuLegale) {
     var bucati = [];
     date.date.pagini.forEach(function (p) {
-      if (p.adresa.indexOf('confidentialitate') >= 0) return;
+      if (!cuLegale && ePaginaLegala(p.adresa)) return;
       var prop = p.text.split(/(?<=[.!?])\s+/u);
       var cur = '';
       prop.forEach(function (s) {
@@ -68,26 +122,33 @@
       var stare = { viitor: 'urmează', acum: 'în desfășurare', trecut: 'a avut loc' }[ev.stare] || ev.stare;
       bucati.push({ titlu: ev.titlu, adresa: ev.adresa, text: 'Eveniment: ' + ev.titlu + ', ' + ev.data_text + ' (' + stare + ').' });
     });
-    this.baza = bucati.concat(date.locuri);
-    this.muzeu = date.date.muzeu;
-    this.evenimente = date.date.evenimente;
-    this.docs = this.baza.map(function (b) { return numara(cuvinte(b.text)); });
-    this.tit = this.baza.map(function (b) { var o = {}; cuvinte(b.titlu).forEach(function (w) { o[w] = 1; }); return o; });
+    var ix = {};
+    ix.baza = bucati.concat(date.locuri.filter(function (l) { return cuLegale || !ePaginaLegala(l.adresa); }));
+    ix.docs = ix.baza.map(function (b) { return numara(cuvinte(b.text)); });
+    ix.tit = ix.baza.map(function (b) { var o = {}; cuvinte(b.titlu).forEach(function (w) { o[w] = 1; }); return o; });
     var tot = 0;
-    this.docs.forEach(function (d) { for (var k in d) tot += d[k]; });
-    this.N = Math.max(1, this.docs.length);
-    this.med = tot / this.N || 1;
+    ix.docs.forEach(function (d) { for (var k in d) tot += d[k]; });
+    ix.N = Math.max(1, ix.docs.length);
+    ix.med = tot / ix.N || 1;
     // cuvintele site-ului fara diacritice => cum sunt scrise (pentru cuvintele scrise gresit)
     var vocab = {};
-    this.baza.forEach(function (b) {
+    ix.baza.forEach(function (b) {
       (b.titlu + ' ' + b.text).toLowerCase().split(/[^\p{L}\p{N}]+/u).forEach(function (scris) {
         if (!scris) return;
         var v = normFara(scris).trim();
         if (v.length >= 5 && v.indexOf(' ') < 0) { if (!vocab[v]) vocab[v] = { scris: scris, n: 0 }; vocab[v].n++; }
       });
     });
-    this.vocab = vocab;
-  }
+    ix.vocab = vocab;
+    // tot textul site-ului, fara diacritice (pentru NECUNOSCUTE: scrie sau nu pe site?)
+    var m = date.date.muzeu;
+    ix.fan = norm(ix.baza.map(function (b) { return b.titlu + ' ' + b.text; }).join(' ') + ' ' + [m.program, m.preturi, m.grupuri].join(' '));
+    // sectiunea Bilete de pe Vizită și bilete (retur, cine vinde, nemulțumiri), daca exista
+    ix.cuLegale = cuLegale;
+    ix.bileteText = '';
+    ix.baza.forEach(function (b) { if (b.titlu === 'Vizită și bilete · Bilete' && !ix.bileteText) ix.bileteText = b.text; });
+    return ix;
+  };
 
   Asistent.prototype.areCuv = function (w) { return this.docs.some(function (d) { return d[w] !== undefined; }); };
 
@@ -131,6 +192,13 @@
       return { text: t('Pot răspunde doar la întrebări despre muzeu: program, bilete, colecții, evenimente și istoria locului.'), surse: [] };
     }
 
+    this.foloseste(LEGALA.test(qNorm));
+    var nuStim = t('Nu am găsit pe site un răspuns la această întrebare. Muzeul vă răspunde la telefon') + (telefon ? ' ' + telefon : '') + (program ? ' (' + program + ')' : '') + '.';
+    for (var n0 = 0; n0 < NECUNOSCUTE.length; n0++) {
+      var nc = NECUNOSCUTE[n0];
+      if (new RegExp(nc[0]).test(qNorm) && (!nc[2] || new RegExp(nc[2]).test(qNorm)) && !(nc[1] && new RegExp(nc[1]).test(this.fan))) return { text: nuStim, surse: [] };
+    }
+
     var bucati = this.baza.slice();
     var docs = this.docs.slice(), tit = this.tit.slice();
     var q = uniq(cuvinte(intrebare));
@@ -162,6 +230,9 @@
       }
     });
 
+    // cateva intrebari au cuvintele lor pe site scrise altfel: le adaugam pe ale site-ului
+    EXTINDE.forEach(function (e) { if (new RegExp(e[0]).test(qNorm)) q = uniq(q.concat(e[1])); });
+
     var scorAcum = this.bm25(q);
     var scor = Object.assign({}, scorAcum);
     if (qIst.length) {
@@ -171,7 +242,8 @@
 
     // inventarul, strans pe colectii
     var topInv = 0;
-    for (var i1 in scorAcum) if (bucati[i1].tip === 'inventar') topInv = Math.max(topInv, scorAcum[i1]);
+    // (la intrebarile despre date, cookie-uri, accesibilitate nu se cauta obiecte: „șterg datele” nu e „ștergar”)
+    if (!this.cuLegale) for (var i1 in scorAcum) if (bucati[i1].tip === 'inventar') topInv = Math.max(topInv, scorAcum[i1]);
     var grupe = {}, ordGrupe = [];
     sortat(scor).forEach(function (p) {
       var i = p[0];
@@ -265,7 +337,7 @@
       t: t, qNorm: qNorm, qCtx: qNorm + (continuare ? normFara(anterior) + ' ' : ''), q: q, cuvinte: cuvinte, muzeu: m,
       telefon: telefon, program: program, evenimente: this.evenimente, surse: surse, bucati: bucatiR,
       grupe: cuInventar ? grupe : {}, ordGrupe: cuInventar ? ordGrupe : [], exista: exista, azi: azi || new Date(), reparat: reparat,
-      continuare: continuare && anterior !== '',
+      continuare: continuare && anterior !== '', bilete: this.bileteText,
     });
     return { text: r.text, surse: r.butoane ? surse.map(function (x) { return { titlu: x.titlu, adresa: x.adresa, loc: x.loc }; }) : [] };
   };
@@ -295,6 +367,19 @@
     var areGrupe = c.ordGrupe.length > 0;
     var despreObiect = exista && (areGrupe || are('obiect|scana|vechi|objet|objekt|objeto|old', qNorm));
     var parti = [], cuPagina = false, cuTel = false;
+    // un anume lucru despre bilete (retur, nemulțumiri, cine vinde, ce include): propozitia din sectiunea Bilete
+    if (!despreObiect && c.bilete) {
+      var ASPECTE = [['retur|ramburs|banii inapoi|bani inapoi|refund|money back|rembours|erstatt|reembols|devoluc|devolver', 'retur'],
+        ['reclama|plang|nemultum|complain|plainte|beschwer|reklam|queja', 'nemul'], ['vinde|vanzat|vanzator|sells|seller|vend|verkauf', 'vinde'], ['include|inclus|inclu|enthalt', 'inclu']];
+      for (var a0 = 0; a0 < ASPECTE.length; a0++) {
+        // „cine vinde” si „ce include” doar cand e vorba de bilete („ce include turul?” nu)
+        if (!are(ASPECTE[a0][0]) || (a0 >= 2 && !are('bilet|ticket|billet|karte|entrada|eintritt|intrar'))) continue;
+        var st0 = ASPECTE[a0][1];
+        var gasit = String(c.bilete).replace(/\b(str|nr|art|lit|jud|prof|dr)\.\s+/giu, '$1.\u001F').split(/(?<=[.!?])\s+(?=\p{Lu})/u)
+          .map(function (p) { return p.replace(/\u001F/g, ' '); }).filter(function (p) { return cuvinte(p).indexOf(st0) >= 0; });
+        if (gasit.length) return R(t('Din pagina') + ' „' + t('Vizită și bilete') + '”: ' + punct(gasit.slice(0, 2).join(' ')) + buton(primaPagina), true);
+      }
+    }
     if (!despreObiect) {
       var zile = [['lun(i|ea)|monday|lundi|montag|lunes', 0], ['mart(i|ea)|tuesday|mardi|dienstag|martes', 1], ['miercur(i|ea)|wednesday|mercredi|mittwoch|miercoles', 2],
         ['jo(i|ia)|thursday|jeudi|donnerstag|jueves', 3], ['viner(i|ea)|friday|vendredi|freitag|viernes', 4], ['sambat(a|ta)|saturday|samedi|samstag|sabado', 5], ['duminic(a|ii)|sunday|dimanche|sonntag|domingo', 6]];
@@ -326,13 +411,13 @@
         cuTel = true;
       }
       var mail = String(m.email || '').trim();
-      if (mail && are('mail|email')) parti.push(t('E-mail') + ': ' + mail + '.');
+      if (mail && are('mail|email|correo|courriel')) parti.push(t('E-mail') + ': ' + mail + '.');
       if (are('eveniment|urmeaz|event|upcoming|evenement|veranstalt|evento')) {
         var urm = c.evenimente.filter(function (e) { return e.stare !== 'trecut'; }).slice(0, 5);
         parti.push(urm.length ? t('Evenimente care urmează') + ': ' + urm.map(function (e) { return e.titlu + ' (' + e.data_text + ')'; }).join('; ') + '.' : t('Acum nu sunt anunțate evenimente viitoare. Cele de până acum sunt pe pagina Evenimente.'));
         cuPagina = true;
       }
-      if (telefon && (cuTel || are('telef|numar|contact|sun|phone|call|appel|anruf|llam'))) parti.push(t('Telefon') + ': ' + telefon + '.');
+      if (telefon && (cuTel || are('telef|teleph|numar|contact|sun|phone|call|appel|anruf|llam'))) parti.push(t('Telefon') + ': ' + telefon + '.');
     }
     if (parti.length) return R(parti.join(' ') + (cuPagina ? buton(primaPagina) : ''), true);
 
@@ -354,6 +439,8 @@
     var citat = function (text, cate, lung) {
       text = String(text).replace(/\b(prof|dr|ing|col|gen|lt|cpt|mr|pr|nr|str|jud|sf|av|arh|ec|conf|lect|univ|dl|dna|etc|cca|art|pag|vol|ed|sc|st|com|loc|mun|bd|tel)\.\s+/giu, '$1.\u001F');
       text = text.replace(/\b(\p{Lu})\.\s+(?=\p{Lu})/gu, '$1.\u001F');
+      // dupa punct urmeaza litera mica: nu e sfarsit de propozitie („un O.N.G. de utilitate publică”)
+      text = text.replace(/\.\s+(?=\p{Ll})/gu, '.\u001F');
       var prop = text.trim().split(/(?<=[.!?…])\s+/u).filter(Boolean).map(function (x) { return x.replace(/\u001F/g, ' '); });
       var sc = prop.map(function (p, i) { var cw = cuvinte(p); return [i, q.filter(function (x) { return cw.indexOf(x) >= 0; }).length]; });
       var alese = sc.filter(function (a) { return a[1] > 0; }).sort(function (a, b) { return b[1] - a[1] || a[0] - b[0]; }).slice(0, cate).map(function (a) { return a[0]; });
@@ -380,6 +467,22 @@
       var cwP = cuvinte(prima.titlu + ' ' + prima.text);
       var gasite = uniq(qSens).filter(function (x) { return cwP.indexOf(x) >= 0; }).length;
       var text = gasite >= 2 || (qSens.length && gasite / qSens.length >= 0.6) ? citat(prima.text, 3, 460) : '';
+      // prima pagina nu e despre intrebare (la „interviurile au subtitrări?” iese un interviu, din titlu):
+      // o alta pagina gasita, care chiar are cuvintele intrebarii (aici Declarația de accesibilitate)
+      // (aici cuvintele se compara pe 6 litere: „transcrierea” nu e „transportul”, „interviu” nu e „interiorul”)
+      var sase = function (s) { return uniq(normFara(s).split(/ +/).filter(function (w) { return w.length >= 5 && !STOPSET[w]; }).map(function (w) { return w.slice(0, 6); })); };
+      var q6 = sase(c.qNorm);
+      if (text === '' && q6.length >= 2) {
+        for (var b4 = 0; b4 < bucati.length; b4++) {
+          var bx = bucati[b4];
+          if (bx.loc || bx === prima) continue;
+          var cwX = sase(bx.titlu + ' ' + bx.text);
+          if (q6.filter(function (x) { return cwX.indexOf(x) >= 0; }).length >= 2) {
+            var btX = surse.filter(function (s) { return s.titlu === bx.titlu; })[0] || null;
+            return R(t('Din pagina') + ' „' + bx.titlu + '”: ' + punct(citat(bx.text, 2, 460)) + nota + buton(btX), !!btX);
+          }
+        }
+      }
       if (text === '') surse = [];
       if (text !== '') {
         var r = t('Din pagina') + ' „' + prima.titlu + '”: ' + punct(text);

@@ -79,6 +79,26 @@ return static function (array $c): array {
 	$despreObiect = $exista && ($grupe || $are('obiect|scana|vechi|objet|objekt|objeto|old', $qNorm));
 	$parti        = [];
 	$cuPagina     = false;
+	// un anume lucru despre bilete (retur, nemulțumiri, cine vinde, ce include): propozitia din sectiunea Bilete
+	if (!$despreObiect && !empty($c['bilete'])) {
+		$aspecte = [
+			['retur|ramburs|banii inapoi|bani inapoi|refund|money back|rembours|erstatt|reembols|devoluc|devolver', 'retur'],
+			['reclama|plang|nemultum|complain|plainte|beschwer|reklam|queja', 'nemul'],
+			['vinde|vanzat|vanzator|sells|seller|vend|verkauf', 'vinde'],
+			['include|inclus|inclu|enthalt', 'inclu'],
+		];
+		foreach ($aspecte as $k => [$re, $st]) {
+			// „cine vinde” si „ce include” doar cand e vorba de bilete („ce include turul?” nu)
+			if (!$are($re) || ($k >= 2 && !$are('bilet|ticket|billet|karte|entrada|eintritt|intrar'))) {
+				continue;
+			}
+			$text  = (string) preg_replace('/\b(str|nr|art|lit|jud|prof|dr)\.\s+/iu', "$1.\u{1F}", (string) $c['bilete']);
+			$gasit = array_values(array_filter(array_map(static fn ($p) => str_replace("\u{1F}", ' ', $p), preg_split('/(?<=[.!?])\s+(?=\p{Lu})/u', $text) ?: []), static fn ($p) => in_array($st, $cuvinte($p), true)));
+			if ($gasit) {
+				return ['text' => $t('Din pagina') . ' „' . $t('Vizită și bilete') . '”: ' . $punct(implode(' ', array_slice($gasit, 0, 2))) . $buton($primaPagina), 'butoane' => true];
+			}
+		}
+	}
 	if (!$despreObiect) {
 		// o zi anume: „lunea e deschis?”, „si duminica?”, „azi e deschis?”
 		$zile = [
@@ -138,7 +158,7 @@ return static function (array $c): array {
 			$parti[] = $grup !== '' ? $punct($grup) : $t('Pentru grupuri și clase de elevi, sunați înainte la muzeu: stabilim împreună ziua și ora.');
 			$cuTel   = true;
 		}
-		if (($mail = trim((string) ($m['email'] ?? ''))) && $are('mail|email')) {
+		if (($mail = trim((string) ($m['email'] ?? ''))) && $are('mail|email|correo|courriel')) {
 			$parti[] = $t('E-mail') . ': ' . $mail . '.';
 		}
 		if ($are('eveniment|urmeaz|event|upcoming|evenement|veranstalt|evento')) {
@@ -148,7 +168,7 @@ return static function (array $c): array {
 				: $t('Acum nu sunt anunțate evenimente viitoare. Cele de până acum sunt pe pagina Evenimente.');
 			$cuPagina = true;
 		}
-		if ($telefon && (!empty($cuTel) || $are('telef|numar|contact|sun|phone|call|appel|anruf|llam'))) {
+		if ($telefon && (!empty($cuTel) || $are('telef|teleph|numar|contact|sun|phone|call|appel|anruf|llam'))) {
 			$parti[] = $t('Telefon') . ': ' . $telefon . '.';
 		}
 	}
@@ -190,6 +210,8 @@ return static function (array $c): array {
 		// „prof. Ion M. Bărbuceanu” nu e sfarsit de propozitie: prescurtarile si initialele raman lipite
 		$text = (string) preg_replace('/\b(prof|dr|ing|col|gen|lt|cpt|mr|pr|nr|str|jud|sf|av|arh|ec|conf|lect|univ|dl|dna|etc|cca|art|pag|vol|ed|sc|st|com|loc|mun|bd|tel)\.\s+/iu', "$1.\u{1F}", $text);
 		$text = (string) preg_replace('/\b(\p{Lu})\.\s+(?=\p{Lu})/u', "$1.\u{1F}", $text);
+		// dupa punct urmeaza litera mica: nu e sfarsit de propozitie („un O.N.G. de utilitate publică”)
+		$text = (string) preg_replace('/\.\s+(?=\p{Ll})/u', ".\u{1F}", $text);
 		$prop = array_map(static fn ($x) => str_replace("\u{1F}", ' ', $x), preg_split('/(?<=[.!?…])\s+/u', trim($text), -1, PREG_SPLIT_NO_EMPTY) ?: []);
 		$scor = [];
 		foreach ($prop as $i => $p) {
@@ -251,6 +273,40 @@ return static function (array $c): array {
 		$qSens  = array_values(array_diff($q, ['cine', 'spune', 'zice', 'arata', 'poves', 'stii', 'stiti', 'afla', 'vedea', 'vad', 'vezi', 'exist', 'aveti', 'gases', 'cauta', 'who', 'tell', 'show', 'see']));
 		$gasite = count(array_intersect($qSens, $cuvinte($prima['titlu'] . ' ' . $prima['text'])));
 		$text   = $gasite >= 2 || ($qSens && $gasite / count($qSens) >= 0.6) ? $citat($prima['text'], 3, 460) : '';
+		// prima pagina nu e despre intrebare (la „interviurile au subtitrări?” iese un interviu, din titlu):
+		// o alta pagina gasita, care chiar are cuvintele intrebarii (aici Declarația de accesibilitate)
+		// (cuvintele se compara pe 6 litere: „transcrierea” nu e „transportul”, „interviu” nu e „interiorul”)
+		$stopCuvinte = $cuvinte('', true);
+		$sase = static function (string $s) use ($stopCuvinte): array {
+			$n = trim(strtolower((string) preg_replace('/[^a-z0-9]+/i', ' ', class_exists('Normalizer') ? (string) preg_replace('/\p{Mn}+/u', '', (string) Normalizer::normalize(mb_strtolower($s), Normalizer::FORM_D)) : $s)));
+			$r = [];
+			foreach (preg_split('/ +/', $n, -1, PREG_SPLIT_NO_EMPTY) as $w) {
+				if (strlen($w) >= 5 && !in_array($w, $stopCuvinte, true)) {
+					$r[] = substr($w, 0, 6);
+				}
+			}
+
+			return array_values(array_unique($r));
+		};
+		$q6 = $sase($qNorm);
+		if ($text === '' && count($q6) >= 2) {
+			foreach ($bucati as $bx) {
+				if (!empty($bx['loc']) || $bx === $prima) {
+					continue;
+				}
+				if (count(array_intersect($q6, $sase($bx['titlu'] . ' ' . $bx['text']))) >= 2) {
+					$btX = null;
+					foreach ($surse as $s) {
+						if ($s['titlu'] === $bx['titlu']) {
+							$btX = $s;
+							break;
+						}
+					}
+
+					return ['text' => $t('Din pagina') . ' „' . $bx['titlu'] . '”: ' . $punct($citat($bx['text'], 2, 460)) . $nota . $buton($btX), 'butoane' => $btX !== null];
+				}
+			}
+		}
 		if ($text === '') {
 			$surse = [];
 		}

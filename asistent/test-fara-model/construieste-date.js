@@ -94,6 +94,8 @@ const site = process.argv[2];
       `Obiect scanat 3D, care se poate roti pe toate părțile pe pagina Galerii foto: ${txt(m[2])}.`);
   }
 
+  // paginile noi (legale, Muzeul pe scurt, sectiunea Bilete), din sursele lor din repo: vezi pagini-noi.js
+  require('./pagini-noi.js').adauga({ date: cun, locuri }, path.join(aici, '..', '..'), 'joomla');
   fs.writeFileSync(path.join(aici, 'date.json'), JSON.stringify({ date: cun, locuri }, null, 1));
   const n = (t) => locuri.filter((l) => l.tip === t).length;
   console.log(`date.json: ${cun.pagini.length} pagini, ${cun.evenimente.length} evenimente, ${n('loc')} locuri, ${n('inventar')} obiecte de inventar`);

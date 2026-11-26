@@ -206,19 +206,25 @@ if (preg_match('/ (ignor\w*|uita\w*|forget|disregard|oublie\w*|vergiss\w*|olvida
 $date = (require dirname(__DIR__, 3) . '/partials/cunostinte-date.php')($params);
 
 // cuvintele unui text: fara diacritice/accente, litere mici, primele 5 litere (o tulpina simpla, merge si in celelalte limbi)
-$cuvinte = static function (string $s): array {
+$cuvinte = static function (string $s, bool $lista = false): array {
 	static $stop = [
 		// engleza, franceza, germana, spaniola (cuvinte de legatura, care nu ajuta la cautare)
 		'what', 'when', 'where', 'which', 'who', 'how', 'does', 'have', 'this', 'that', 'there', 'with', 'from', 'about', 'museum', 'your', 'can', 'are', 'for',
 		'quoi', 'quand', 'quel', 'quelle', 'comment', 'est', 'les', 'des', 'une', 'pour', 'dans', 'avec', 'musee', 'vous', 'que', 'qui',
 		'was', 'wann', 'welche', 'wie', 'ist', 'die', 'der', 'das', 'und', 'mit', 'fur', 'museum', 'sie', 'kann', 'gibt', 'eine', 'einen',
 		'que', 'cuando', 'donde', 'como', 'cual', 'los', 'las', 'una', 'para', 'con', 'museo', 'hay', 'del', 'por',
-		'care', 'este', 'sunt', 'pentru', 'cand', 'unde', 'cum', 'cat', 'cate', 'ce', 'din', 'despre', 'sau', 'iar', 'mai', 'foarte', 'acest', 'aceasta', 'acesta', 'aceste', 'fost', 'fiind', 'avea', 'are', 'putem', 'poate', 'pot', 'vreau', 'imi', 'mie', 'voi', 'noi', 'dumneavoastra', 'muzeu', 'muzeul', 'muzeului', 'ianca', 'the', 'and', 'what', 'when', 'where'];
+		'care', 'este', 'sunt', 'pentru', 'cand', 'unde', 'cum', 'cat', 'cate', 'ce', 'din', 'despre', 'sau', 'iar', 'mai', 'foarte', 'acest', 'aceasta', 'acesta', 'aceste', 'fost', 'fiind', 'avea', 'are', 'putem', 'poate', 'pot', 'vreau', 'imi', 'mie', 'voi', 'noi', 'dumneavoastra', 'muzeu', 'muzeul', 'muzeului', 'ianca', 'the', 'and', 'what', 'when', 'where', 'faceti', 'scriu'];
+	// $cuvinte('', true): lista cuvintelor de legatura (pentru raspunsul fara model)
+	if ($lista) {
+		return $stop;
+	}
 	$s = mb_strtolower($s);
 	$s = class_exists('Normalizer') ? preg_replace('/\p{Mn}+/u', '', Normalizer::normalize($s, Normalizer::FORM_D)) : strtr($s, ['ă' => 'a', 'â' => 'a', 'î' => 'i', 'ș' => 's', 'ş' => 's', 'ț' => 't', 'ţ' => 't']);
 	$s = strtr($s, ['ß' => 'ss', 'æ' => 'ae', 'œ' => 'oe']);
 	// „corpul B”, „cladirea B”, „building B”...: litera singura s-ar pierde, asa ca devine si cuvantul „corpb”
 	$s = (string) preg_replace('/\b(corp(?:ul|ului)?|cladire[a]?|cladirii|building|batiment|gebaude|edificio|pabellon)\s+([a-d])\b/', '$1 corp$2', $s);
+	// „3,5%”, „4,4 lei”: un singur numar („35”), nu „3” si „5” (altfel „3,5%” gasea banca „pentru 3 elevi”)
+	$s = (string) preg_replace('/(\d),(\d)/', '$1$2', $s);
 	$r = [];
 	foreach (preg_split('/[^a-z0-9]+/', $s, -1, PREG_SPLIT_NO_EMPTY) as $w) {
 		if ((strlen($w) >= 3 || ctype_digit($w)) && !in_array($w, $stop, true)) {
@@ -230,10 +236,17 @@ $cuvinte = static function (string $s): array {
 };
 
 // bucatile de text: fiecare pagina taiata in bucati de ~700 de caractere, la capat de propozitie
+/*
+  Paginile legale (confidențialitate, accesibilitate, termeni) intra in cautare doar la
+  intrebarile despre ele (cookie-uri, date personale, mesaje, accesibilitate, subtitrari):
+  altfel textele lor lungi, cu telefon, bilete si Google Maps, ar raspunde la orice.
+  (la fel in asistent/static/asistent-local.js: LEGALA)
+*/
+$legala = (bool) preg_match('/ (cookie\w*|date personal\w*|datele|datelor|gdpr|confidential\w*|privacy|personal data|tracking|urmari\w*|mesaj\w*|cine vede|cine citeste|ce intreb\w*|intrebarile mele|accesib\w*|dislex\w*|contrast\w*|cititor\w* de ecran|nevazator\w*|subtitr\w*|transcri\w*|nu pot folosi|termeni\w*|conditii de utilizare|donnees|datenschutz|privacidad|datos personales|subtitle\w*|sous titr\w*|untertitel\w*|subtitul\w*) /', $qNorm);
+$ePaginaLegala = static fn (string $adresa): bool => (bool) preg_match('/(confidentialitate|accesibilitate|termeni-utilizare)/', $adresa);
 $bucati = [];
 foreach ($date['pagini'] as $p) {
-	// pagina de confidentialitate nu ajuta la intrebarile vizitatorilor
-	if (str_contains($p['adresa'], 'confidentialitate')) {
+	if (!$legala && $ePaginaLegala($p['adresa'])) {
 		continue;
 	}
 	$prop = preg_split('/(?<=[.!?])\s+/u', $p['text']);
@@ -255,7 +268,49 @@ foreach ($date['evenimente'] as $ev) {
 }
 
 // locurile exacte: cladirile, tururile pe cladiri, albumele, inventarul si scanarile 3D (partials/asistent-locuri.php)
-$bucati = array_merge($bucati, (require dirname(__DIR__, 3) . '/partials/asistent-locuri.php')($params));
+$bucati = array_merge($bucati, array_values(array_filter((require dirname(__DIR__, 3) . '/partials/asistent-locuri.php')($params), static fn ($l) => $legala || !$ePaginaLegala((string) $l['adresa']))));
+
+/*
+  Ce site-ul NU spune (gratuitate, plata cu cardul, parcare, toaleta, acces cu caruciorul,
+  animale, fotografiat, sarbatori, vremea): raspunsul sincer „nu am gasit” + telefonul, in loc
+  de un raspuns care pare potrivit (la „cine intra gratuit?” ieseau preturile). Fiecare rand:
+  [intrebarea, ce ar trebui sa scrie pe site ca sa stim raspunsul, (o a doua conditie)].
+  Cand muzeul publica informatia (de exemplu „intrarea este gratuită pentru…”), randul nu mai
+  opreste nimic si asistentul raspunde din pagina. (la fel in asistent-local.js: NECUNOSCUTE)
+*/
+$necunoscute = [
+	[' (gratuit\w*|gratis|free|gratuite|kostenlos|umsonst|gratuito|gratuita) ', ' (intrare\w* (este |e )?gratuit\w*|intra\w* gratuit\w*|gratuitate\w*|gratuit pentru|gratuit la intrare) '],
+	[' (card|cardul|cardului|carduri|pos|numerar|cash|carte bancaire|carte bleue|kreditkarte|bankkarte|ec karte|kartenzahlung|tarjeta|efectivo) ', ' (cu cardul|card bancar|numerar|cash) '],
+	[' (parcar\w*|parca|parchez\w*|parcam|parking|car park|carpark|parken|parkplatz\w*|stationner|stationnement|aparcar|aparcamiento\w*) ', ' (parcar\w*|parking) '],
+	[' (toalet\w*|wc|grup\w* sanitar\w*|baie|toilet\w*|restroom\w*|bathroom\w*|toilettes|aseo\w*|bano|banos) ', ' (toalet\w*|grup sanitar|wc) '],
+	[' (carucior\w*|scaun\w* cu rotile|rotile|wheelchair\w*|pushchair|stroller|pram|fauteuil roulant|poussette|rollstuhl\w*|kinderwagen|silla de ruedas|carrito|rampa\w*|rampe\w*|lift|liftul|ascensor\w*|elevator) ', ' (carucior\w*|scaun\w* cu rotile|rampa\w*|lift\w*|ascensor\w*) '],
+	[' (caine|cainele|caini|catel\w*|catei|pisic\w*|animal\w* de companie|animalut\w*|dog|dogs|pet|pets|chien\w*|hund|hunde|hunden|haustier\w*|perro\w*|mascota\w*) ', ' (animal\w* de companie|cu caine\w*|cu catel\w*|cu animal\w*) '],
+	[' (fac|face|facem|faci) (poze|fotografii|filmar\w*|un film|filme) | (fotografia|fotografiez\w*|fotografiem|filma|filmez\w*|filmam) | voie (sa|de) (fac|fotograf\w*|film\w*) | take (photos|pictures) | (photo|photos|photograph\w*) allowed | prendre des photos | photographier | fotografieren | (fotos|bilder) machen | (hacer|sacar|tomar) fotos ', ' (fotografiat\w*|fotografierea|filmatul|interzis sa|permis sa|voie sa) '],
+	[' (sarbator\w*|zile libere|zi libera|zilele libere|craciun\w*|paste|pastele|pasti|revelion\w*|anul nou|holiday\w*|christmas|easter|new year|feri\w*|noel|paques|feiertag\w*|weihnacht\w*|ostern|festivo\w*|navidad|semana santa|nochevieja) ', ' (sarbator\w* legal\w*|zile\w* libere|zi libera) ',
+		' (deschis\w*|inchis\w*|program\w*|orar\w*|lucrati|lucreaza|open\w*|closed|ouvert\w*|ferme\w*|geoffnet|offen|geschlossen|abierto\w*|cerrado\w*) '],
+	[' (vreme|vremea|meteo|prognoz\w*|ploua|ninge|temperatur\w*|weather|forecast|wetter|clima) ', ''],
+];
+$normTot = static fn (string $x): string => ' ' . strtolower((string) preg_replace('/[^a-z0-9]+/i', ' ', class_exists('Normalizer') ? (string) preg_replace('/\p{Mn}+/u', '', (string) Normalizer::normalize(mb_strtolower($x), Normalizer::FORM_D)) : $x)) . ' ';
+$fan = null;
+foreach ($necunoscute as $nc) {
+	if (!preg_match('/' . $nc[0] . '/', $qNorm) || (!empty($nc[2]) && !preg_match('/' . $nc[2] . '/', $qNorm))) {
+		continue;
+	}
+	// tot textul site-ului, fara diacritice: scrie sau nu pe site?
+	$fan ??= $normTot(implode(' ', array_map(static fn ($b) => $b['titlu'] . ' ' . $b['text'], $bucati)) . ' ' . implode(' ', [$date['muzeu']['program'] ?? '', $date['muzeu']['preturi'] ?? '', $date['muzeu']['grupuri'] ?? '']));
+	if ($nc[1] === '' || !preg_match('/' . $nc[1] . '/', $fan)) {
+		$trimite(['surse' => []]);
+		$gata(mi_t('Nu am găsit pe site un răspuns la această întrebare. Muzeul vă răspunde la telefon') . ($telefon ? ' ' . $telefon : '') . ($program ? ' (' . $program . ')' : '') . '.');
+	}
+}
+// sectiunea Bilete de pe Vizită și bilete (retur, cine vinde, nemulțumiri), daca exista
+$bileteText = '';
+foreach ($bucati as $b) {
+	if ($b['titlu'] === 'Vizită și bilete · Bilete') {
+		$bileteText = $b['text'];
+		break;
+	}
+}
 
 // scor BM25 (cuvintele rare din intrebare conteaza mai mult), cu bonus cand cuvantul e in titlu
 /*
@@ -349,6 +404,17 @@ $bm25  = static function (array $q) use ($docs, $tit, $N, $med): array {
 
 	return $scor;
 };
+// cateva intrebari au cuvintele lor pe site scrise altfel: le adaugam pe ale site-ului (la fel: EXTINDE in asistent-local.js)
+foreach ([
+	[' (cine vede|cine citeste|ce intreb\w*|intrebarile mele) ', ['asist', 'intre', 'pastr']],
+	[' (mesajul meu|mesajele mele|mesajul trimis|mesajul pe care|ce faceti cu) ', ['mesaj', 'sterg', 'pastr']],
+	[' (nu pot folosi|nu pot citi|nu merge site\w*|cui (sa )?(scriu|ma adresez)) ', ['spune', 'folos', 'infor']],
+	[' (ce e nou|ce este nou|ce mai e nou|noutat\w*|ultimele stiri|what s new|whats new|quoi de neuf|was gibt es neues|que hay de nuevo) ', ['stiri', 'nouta']],
+] as [$re, $tulpini]) {
+	if (preg_match('/' . $re . '/', $qNorm)) {
+		$q = array_values(array_unique(array_merge($q, $tulpini)));
+	}
+}
 $scorAcum = $bm25($q);
 $scor = $scorAcum;
 foreach ($qIst ? $bm25($qIst) : [] as $i => $s) {
@@ -364,7 +430,8 @@ arsort($scorAcum);
 */
 // (doar dupa intrebarea de acum: obiectele cautate mai devreme nu mai apar)
 $topInv = 0;
-foreach ($scorAcum as $i => $s) {
+// (la intrebarile despre date, cookie-uri, accesibilitate nu se cauta obiecte: „șterg datele” nu e „ștergar”)
+foreach ($legala ? [] : $scorAcum as $i => $s) {
 	if (($bucati[$i]['tip'] ?? '') === 'inventar') {
 		$topInv = max($topInv, $s);
 	}
@@ -579,7 +646,7 @@ if ($proba === 3) {
   vizitatorul primeste totusi ce se poate spune sigur, din setarile site-ului
   (program, adresa, telefon, preturi, grupuri), plus butoanele spre paginile potrivite.
 */
-$faraModel = static function () use ($date, $qNorm, $q, $cuvinte, $telefon, $program, $surse, $alesB, $grupe, $exista, $topAlt, $continuare, $anterior, $azi, $reparat): array {
+$faraModel = static function () use ($date, $qNorm, $q, $cuvinte, $telefon, $program, $surse, $alesB, $grupe, $exista, $topAlt, $continuare, $anterior, $azi, $reparat, $bileteText): array {
 	$norm = static fn (string $x): string => strtolower((string) preg_replace('/[^a-z0-9]+/i', ' ', class_exists('Normalizer') ? (string) preg_replace('/\p{Mn}+/u', '', (string) Normalizer::normalize(mb_strtolower($x), Normalizer::FORM_D)) : $x)) . ' ';
 	// la „unde e casa taraneasca?” inventarul („Camasa taraneasca”) nu e ce s-a cerut (la fel ca la butoane)
 	$cuInventar = $exista || !$topAlt;
@@ -602,6 +669,7 @@ $faraModel = static function () use ($date, $qNorm, $q, $cuvinte, $telefon, $pro
 		'azi'        => $azi,
 		'reparat'    => $reparat,
 		'continuare' => $continuare && $anterior !== '',
+		'bilete'     => $bileteText,
 	]);
 };
 
