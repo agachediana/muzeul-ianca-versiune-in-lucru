@@ -12,9 +12,12 @@
 
 defined('_JEXEC') or die;
 
+require_once JPATH_THEMES . '/muzeulianca/partials/limba.php';
+
 use Joomla\CMS\Factory;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Router\Route;
+use Joomla\CMS\Session\Session;
 use Joomla\CMS\Uri\Uri;
 
 /** @var Joomla\CMS\Document\HtmlDocument $this */
@@ -26,6 +29,12 @@ $active = $menu->getActive();
 $isHome = $active && (int) $active->home === 1;
 
 $this->getWebAssetManager()->usePreset('template.muzeulianca');
+// scriptul de baza Joomla nu trebuie sa opreasca desenarea paginii: se incarca dupa (viteza pe telefon)
+foreach (['core', 'messages'] as $script) {
+	if ($this->getWebAssetManager()->assetExists('script', $script)) {
+		$this->getWebAssetManager()->getAsset('script', $script)->setAttribute('defer', true);
+	}
+}
 $this->setMetaData('viewport', 'width=device-width, initial-scale=1');
 
 // iconitele site-ului (logo-ul Mi pe fundal crem), din media/templates/site/muzeulianca/images
@@ -39,9 +48,9 @@ $e = static fn ($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
 
 $siteName = $app->get('sitename');
 $museumName = trim((string) $params->get('heroName', 'Muzeul Ianca')) ?: 'Muzeul Ianca';
-$homeUrl  = Uri::base(true) . '/';
+$homeUrl  = mi_acasa();
 $logo     = $params->get('logo') ? HTMLHelper::_('cleanImageURL', $params->get('logo'))->url : '';
-$tagline  = $params->get('siteTagline', 'Câmpia Brăilei · din 1999');
+$tagline  = mi_param($params, 'siteTagline', 'Câmpia Brăilei · din 1999');
 $telefon  = $params->get('telefon', '0723 609 033');
 $telLink  = 'tel:+4' . preg_replace('/\D/', '', $telefon);
 $bilete   = $params->get('bileteUrl', 'https://muzeul-ianca.booktes.com/');
@@ -53,13 +62,124 @@ if ($isHome) {
 	$this->setTitle($museumName . ' · ' . $tagline);
 }
 
-// tot textul site-ului e in romana, dar Joomla are instalata doar engleza,
-// asa ca pagina se declara in romana ca s-o citeasca corect cititoarele de ecran
-$htmlLang = str_starts_with((string) $this->language, 'en') ? 'ro-RO' : $this->language;
+// titlul din bara browserului ("Știri - Muzeul Ianca") in limba paginii, daca pagina nu l-a tradus singura
+if (!$isHome && mi_limba() !== 'ro') {
+	$titluDoc = (string) $this->getTitle();
+	$this->setTitle(preg_match('/^(.*?)( [-–] )([^-–]*)$/u', $titluDoc, $tm) ? mi_titlu($tm[1]) . $tm[2] . $tm[3] : mi_titlu($titluDoc));
+}
+
+/*
+  In celelalte limbi, la sfarsit (dupa ce Joomla a pus in pagina si continutul):
+    - numele muzeului devine cel din limba paginii (Ianca Museum, Musée de Ianca...),
+      oriunde ar aparea: antet, banner, titluri, subsol, texte inca netraduse;
+    - orice legatura interna fara limba in adresa primeste /en/, /fr/... ca
+      vizitatorul sa ramana in limba aleasa (de exemplu legaturile scrise in articole).
+*/
+if (mi_limba() !== 'ro') {
+	$app->getDispatcher()->addListener('onAfterRender', static function () use ($app) {
+		$html = (string) $app->getBody();
+		$nume = mi_t('Muzeul Ianca');
+		$html = str_replace(['Muzeul Ianca', 'MUZEUL IANCA', 'Muzeului Ianca', 'Muzeul „Ianca”', 'Muzeul “Ianca”'], [$nume, mb_strtoupper($nume), $nume, $nume, $nume], $html);
+		// titlurile legaturilor RSS puse de Joomla („Știri - ...”)
+		$html = preg_replace_callback('#(<link\b[^>]*rel="alternate"[^>]*title=")([^"]*?)( [-–] [^"]*)?"#u', static fn ($m) => $m[1] . htmlspecialchars(mi_titlu(html_entity_decode($m[2])), ENT_QUOTES, 'UTF-8') . ($m[3] ?? '') . '"', $html);
+		$l    = mi_limba();
+		$baza = preg_quote(Uri::base(true), '#');
+		$host = preg_quote(rtrim(Uri::root(), '/'), '#');
+		$html = preg_replace_callback('#(<a\b[^>]*?\shref=")((?:' . $host . ')?' . $baza . '/(?:index\.php)?)(/?)([^"]*)"(?=([^>]*)>)#i', static function ($m) use ($l) {
+			// schimbatorul de limba (hreflang poate fi si dupa href) si legaturile spre fisiere raman cum sunt
+			if (str_contains($m[0] . ($m[5] ?? ''), 'hreflang=') || preg_match('#^(images|media|administrator|panou|templates)/#', $m[4])
+				|| preg_match('#^(en|fr|de|es|ro)(/|$|\?|\#)#', $m[4]) || ($m[2] !== '' && !str_ends_with($m[2], 'index.php') && $m[4] !== '' && $m[4][0] !== '#' && $m[4][0] !== '?')) {
+				return $m[0];
+			}
+			$baza = str_ends_with($m[2], 'index.php') ? $m[2] : $m[2] . 'index.php';
+
+			return $m[1] . $baza . '/' . $l . '/' . ltrim($m[4], '/') . '"';
+		}, $html);
+		$app->setBody($html);
+	});
+}
+
+// limba paginii (ro-RO, en-GB, fr-FR, de-DE, es-ES), ca s-o citeasca corect cititoarele de ecran
+$htmlLang = mi_limbi()[mi_limba()]['tag'];
+
+/*
+  Cand cineva trimite linkul pe WhatsApp sau Facebook, apare cu titlu, descriere si o poza:
+  prima fotografie din continutul paginii, iar daca pagina n-are, fotografia din banner.
+  Adresa pozei trebuie sa fie completa (cu http...), altfel retelele nu o gasesc.
+*/
+$ogImg = '';
+if (!$isHome && preg_match_all('#<img[^>]+src="([^"]+\.(?:jpe?g|png|webp))[^"]*"#i', (string) $this->getBuffer('component'), $m)) {
+	$ogImg = $m[1][0];
+}
+if ($ogImg === '') {
+	$ogImg = HTMLHelper::_('cleanImageURL', $params->get('heroImage', 'images/muzeu/hero-muzeu.jpg'))->url;
+}
+if (!preg_match('#^https?://#', $ogImg)) {
+	$root  = Uri::root();
+	$ogImg = rtrim($root, '/') . '/' . ltrim(preg_replace('#^' . preg_quote(Uri::root(true), '#') . '/#', '', $ogImg), '/');
+}
+// copie de test: din setarile temei ("Ascunde site-ul de Google"), toate paginile primesc noindex
+if ($params->get('ascundeGoogle', 0)) {
+	$this->setMetaData('robots', 'noindex, nofollow');
+}
+$this->setMetaData('og:type', $isHome ? 'website' : 'article', 'property');
+$this->setMetaData('og:site_name', $museumName, 'property');
+$this->setMetaData('og:locale', mi_limbi()[mi_limba()]['locale'], 'property');
+$this->setMetaData('og:title', $this->getTitle(), 'property');
+if ($this->getDescription()) {
+	$this->setMetaData('og:description', $this->getDescription(), 'property');
+}
+$this->setMetaData('og:url', Uri::current(), 'property');
+$this->setMetaData('og:image', $ogImg, 'property');
+$this->setMetaData('twitter:card', 'summary_large_image');
+
+// pe Acasa, datele muzeului pentru Google (tipul Museum): adresa, program, telefon
+if ($isHome) {
+	$museum = [
+		'@context'   => 'https://schema.org',
+		'@type'      => 'Museum',
+		'name'       => $museumName,
+		'url'        => Uri::root(),
+		'image'      => $ogImg,
+		'telephone'  => '+4' . preg_replace('/\D/', '', $telefon),
+		'email'      => trim((string) $params->get('email', '')) ?: null,
+		'address'    => [
+			'@type'           => 'PostalAddress',
+			'streetAddress'   => 'Str. Gării nr. 9',
+			'addressLocality' => 'Ianca',
+			'addressRegion'   => 'Brăila',
+			'addressCountry'  => 'RO',
+		],
+		'openingHoursSpecification' => array_values(array_filter(array_map(static function ($z) {
+			$zile = ['Luni' => 'Monday', 'Marți' => 'Tuesday', 'Miercuri' => 'Wednesday', 'Joi' => 'Thursday', 'Vineri' => 'Friday', 'Sâmbătă' => 'Saturday', 'Duminică' => 'Sunday'];
+
+			return $z['deschis'] && isset($zile[$z['zi']])
+				? ['@type' => 'OpeningHoursSpecification', 'dayOfWeek' => $zile[$z['zi']], 'opens' => $z['deschis'], 'closes' => $z['inchis']]
+				: null;
+		}, (require __DIR__ . '/partials/orar.php')($params)))),
+		'sameAs' => array_values(array_filter([$params->get('facebook'), $params->get('youtube')])),
+	];
+	$this->addCustomTag('<script type="application/ld+json">' . json_encode(array_filter($museum), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . '</script>');
+}
 
 // paginile de evenimente si paginile obisnuite isi pun singure titlul (vezi html/com_content)
 // componenta ruleaza inaintea acestui fisier, deci aici stim deja daca au facut-o
 $ownHead = !$isHome && $app->get('muzeulianca.ownHead', false);
+
+/*
+  Paginile Panoului muzeului (intrarea, panoul, formularele de articol) sunt o
+  aplicatie separata: au aspectul lor, fara meniul si subsolul site-ului.
+*/
+$input   = $app->getInput();
+$isPanel = in_array($active->alias ?? '', ['panou', 'panou-intrare'], true)
+	|| str_starts_with((string) ($active->alias ?? ''), 'adauga-')
+	|| ($input->getCmd('option') === 'com_content' && $input->getCmd('view') === 'form')
+	|| $input->getCmd('option') === 'com_users';
+if ($isPanel) {
+	require __DIR__ . '/partials/panou-app.php';
+
+	return;
+}
 ?>
 <!DOCTYPE html>
 <html lang="<?php echo $e($htmlLang); ?>" dir="<?php echo $this->direction; ?>" class="no-js">
@@ -67,6 +187,10 @@ $ownHead = !$isHome && $app->get('muzeulianca.ownHead', false);
 	<script>if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }</script>
 	<?php // alegerile de accesibilitate se pun inainte sa se deseneze pagina, ca sa nu clipeasca ?>
 	<script>try { ['contrast', 'links', 'readable', 'spacing', 'motion', 'cursor', 'guide', 'focus', 'gray'].forEach(function (k) { var v = localStorage.getItem('mi-' + k); if (v) document.documentElement.setAttribute('data-' + k, v); }); var f = localStorage.getItem('mi-fs'); if (f) document.documentElement.style.setProperty('--fs-scale', f); } catch (e) {}</script>
+	<?php // textele din template.js in limba paginii (vezi T() in script si limbi/xx-js.php) ?>
+	<?php if (mi_limba() !== 'ro' && is_file(__DIR__ . '/limbi/' . mi_limba() . '-js.php')) : ?>
+		<script>window.MI_T = <?php echo json_encode(require __DIR__ . '/limbi/' . mi_limba() . '-js.php', JSON_UNESCAPED_UNICODE | JSON_HEX_TAG); ?>;</script>
+	<?php endif; ?>
 	<jdoc:include type="metas" />
 	<jdoc:include type="styles" />
 	<jdoc:include type="scripts" />
@@ -75,32 +199,40 @@ $ownHead = !$isHome && $app->get('muzeulianca.ownHead', false);
 
 <?php require __DIR__ . '/partials/icons.php'; ?>
 
-<a class="skip-link" href="#main">Sari la conținut</a>
+<a class="skip-link" href="#main"><?php echo mi_t('Sari la conținut'); ?></a>
 
 <!-- bara cu programul, adresa si telefonul ramane sus impreuna cu antetul, pe orice pagina -->
 <div class="site-top">
-<div class="topbar">
+<aside class="topbar" aria-label="<?php echo mi_t('Informații rapide'); ?>">
 	<div class="wrap">
-		<div class="topbar__info" aria-label="Program, adresă și telefon">
-			<span><svg><use href="#i-clock"/></svg><?php echo $e($params->get('program')); ?></span>
-			<span><svg><use href="#i-pin"/></svg><?php echo $e($params->get('adresa')); ?></span>
+		<div class="topbar__info">
+			<span><svg><use href="#i-clock"/></svg><?php echo $e(mi_param($params, 'program')); ?></span>
+			<span><svg><use href="#i-pin"/></svg><?php echo $e(mi_param($params, 'adresa')); ?></span>
 			<span><svg><use href="#i-phone"/></svg><a href="<?php echo $e($telLink); ?>"><?php echo $e($telefon); ?></a></span>
 		</div>
 		<div class="topbar__actions">
 			<div class="a11y">
-				<button type="button" class="a11y__open" aria-expanded="false" aria-controls="a11y-panel" data-a11y-open><svg aria-hidden="true"><use href="#i-a11y"/></svg><span>Accesibilitate</span></button>
-				<button type="button" class="a11y__open" data-radio-start><svg aria-hidden="true"><use href="#i-sound"/></svg><span>Ascultă</span></button>
+				<button type="button" class="a11y__open" data-radio-start aria-label="<?php echo mi_t('Ascultă pagina'); ?>"><svg aria-hidden="true"><use href="#i-sound"/></svg><span aria-hidden="true"><?php echo mi_t('Ascultă'); ?></span></button>
 			</div>
+			<?php // limba site-ului: aceeasi pagina in alta limba (vezi partials/limba.php) ?>
+			<details class="langs" data-langs>
+				<summary class="a11y__open" aria-label="<?php echo mi_t('Limba site-ului'); ?>: <?php echo $e(mi_limbi()[mi_limba()]['nume']); ?>"><svg aria-hidden="true"><use href="#i-globe"/></svg><span aria-hidden="true"><?php echo strtoupper(mi_limba()); ?></span></summary>
+				<ul class="langs__list">
+					<?php foreach (mi_limbi() as $cod => $l) : ?>
+						<li><a href="<?php echo $e(mi_url($cod)); ?>" hreflang="<?php echo $cod; ?>" lang="<?php echo $cod; ?>"<?php echo $cod === mi_limba() ? ' aria-current="true"' : ''; ?>><span class="langs__code" aria-hidden="true"><?php echo strtoupper($cod); ?></span><?php echo $e($l['nume']); ?></a></li>
+					<?php endforeach; ?>
+				</ul>
+			</details>
 			<?php if ($bilete) : ?>
-				<a class="topbar__tickets" href="<?php echo $e($bilete); ?>" target="_blank" rel="noopener">Bilete online</a>
+				<a class="topbar__tickets" href="<?php echo $e($bilete); ?>" target="_blank" rel="noopener"><?php echo mi_t('Bilete online'); ?></a>
 			<?php endif; ?>
 		</div>
 	</div>
-</div>
+</aside>
 
 <header class="header">
 	<div class="wrap">
-		<a class="brand" href="<?php echo $e($homeUrl); ?>" aria-label="<?php echo $e($museumName); ?> — Acasă">
+		<a class="brand" href="<?php echo $e($homeUrl); ?>" aria-label="<?php echo $e($museumName . ' — ' . mi_t('Acasă')); ?>">
 			<span class="brand__mark">
 				<?php if ($logo) : ?><img src="<?php echo $e($logo); ?>" alt=""><?php else : ?><?php require __DIR__ . '/partials/logo.php'; ?><?php endif; ?>
 			</span>
@@ -108,11 +240,12 @@ $ownHead = !$isHome && $app->get('muzeulianca.ownHead', false);
 		</a>
 
 		<?php if ($this->countModules('menu')) : ?>
-			<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Deschide meniul"><span></span></button>
-			<nav class="nav" id="nav" aria-label="Meniu principal">
+			<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="<?php echo mi_t('Deschide meniul'); ?>"><span></span></button>
+			<nav class="nav" id="nav" aria-label="<?php echo mi_t('Meniu principal'); ?>">
 				<jdoc:include type="modules" name="menu" style="none" />
 			</nav>
 			<div class="nav-scrim"></div>
+			<?php // (lupa de cautare din antet a fost scoasa: asistentul raspunde la intrebari; pagina Căutare ramane la index.php/cautare) ?>
 		<?php endif; ?>
 	</div>
 </header>
@@ -130,17 +263,17 @@ $ownHead = !$isHome && $app->get('muzeulianca.ownHead', false);
 	if (!$isHome) :
 		$crumbs = array_values(array_filter($app->getPathway()->getPathway(), static fn ($c) => trim((string) $c->name) !== ''));
 		?>
-		<nav class="crumbs" aria-label="Ești aici">
+		<nav class="crumbs" aria-label="<?php echo mi_t('Ești aici'); ?>">
 			<div class="wrap">
 				<ol itemscope itemtype="https://schema.org/BreadcrumbList">
-					<li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="<?php echo $e($homeUrl); ?>"><span itemprop="name">Acasă</span></a><meta itemprop="position" content="1"></li>
+					<li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="<?php echo $e($homeUrl); ?>"><span itemprop="name"><?php echo mi_t('Acasă'); ?></span></a><meta itemprop="position" content="1"></li>
 					<?php foreach ($crumbs as $k => $c) : ?>
 						<?php $last = $k === count($crumbs) - 1; ?>
 						<li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"<?php echo $last ? ' aria-current="page"' : ''; ?>>
 							<?php if (!$last && $c->link) : ?>
-								<a itemprop="item" href="<?php echo $e(Route::_($c->link)); ?>"><span itemprop="name"><?php echo $e($c->name); ?></span></a>
+								<a itemprop="item" href="<?php echo $e(Route::_($c->link)); ?>"><span itemprop="name"><?php echo $e(mi_titlu($c->name)); ?></span></a>
 							<?php else : ?>
-								<span itemprop="name"><?php echo $e($c->name); ?></span>
+								<span itemprop="name"><?php echo $e(mi_titlu($c->name)); ?></span>
 							<?php endif; ?>
 							<meta itemprop="position" content="<?php echo $k + 2; ?>">
 						</li>
@@ -160,7 +293,7 @@ $ownHead = !$isHome && $app->get('muzeulianca.ownHead', false);
 	<?php else : ?>
 		<div class="page-head">
 			<div class="wrap">
-				<h1 class="reveal"><?php echo $e($active ? $active->title : $this->getTitle()); ?></h1>
+				<h1 class="reveal"><?php echo $e(mi_titlu($active ? $active->title : $this->getTitle())); ?></h1>
 			</div>
 		</div>
 		<div class="content">
@@ -171,6 +304,10 @@ $ownHead = !$isHome && $app->get('muzeulianca.ownHead', false);
 				<?php endif; ?>
 			</div>
 		</div>
+	<?php endif; ?>
+	<?php // sub un articol tradus automat: nota si legatura spre textul romanesc ?>
+	<?php if (mi_corp_tradus()) : ?>
+		<div class="wrap"><?php echo mi_nota_traducere(); ?></div>
 	<?php endif; ?>
 </main>
 
@@ -203,15 +340,15 @@ $salImg = is_file(JPATH_ROOT . '/media/templates/site/muzeulianca/images/anpc-sa
 // datele de identificare ale asociatiei (Legea 365/2002), doar cele completate in setarile temei
 $email = trim((string) $params->get('email', ''));
 $identitate = array_filter([
-	trim((string) $params->get('denumireOficiala', '')),
-	($s = trim((string) $params->get('sediu', ''))) ? 'Sediul: ' . $s : '',
+	trim(mi_param($params, 'denumireOficiala')),
+	($s = trim(mi_param($params, 'sediu'))) ? 'Sediul: ' . $s : '',
 	$email ? 'E-mail: ' . $email : '',
-	($r = trim((string) $params->get('registru', ''))) ? 'Nr. Registrul asociațiilor și fundațiilor: ' . $r : '',
+	($r = trim((string) $params->get('registru', ''))) ? mi_t('Nr. Registrul asociațiilor și fundațiilor: ') . $r : '',
 	($c = trim((string) $params->get('cif', ''))) ? 'CIF: ' . $c : '',
 ]);
 $linkList = static function (array $links) use ($e) {
 	foreach ($links as $text => $url) {
-		echo '<li>' . ($url ? '<a href="' . $e($url) . '"' . (str_starts_with($url, 'http') ? ' target="_blank" rel="noopener"' : '') . '>' . $e($text) . '</a>' : '<span>' . $e($text) . '</span>') . '</li>';
+		echo '<li>' . ($url ? '<a href="' . $e($url) . '"' . (str_starts_with($url, 'http') ? ' target="_blank" rel="noopener"' : '') . '>' . $e(mi_t($text)) . '</a>' : '<span>' . $e(mi_t($text)) . '</span>') . '</li>';
 	}
 };
 ?>
@@ -219,16 +356,16 @@ $linkList = static function (array $links) use ($e) {
 	<div class="wrap">
 		<div class="footer__grid">
 			<div class="footer__brand">
-				<a class="brand" href="<?php echo $e($homeUrl); ?>" aria-label="<?php echo $e($museumName); ?> — Acasă"><span class="brand__mark"><?php require __DIR__ . '/partials/logo.php'; ?></span><span class="brand__name"><?php echo $e($museumName); ?></span></a>
-				<h4>Vizitează <?php echo $e($museumName); ?></h4>
+				<a class="brand" href="<?php echo $e($homeUrl); ?>" aria-label="<?php echo $e($museumName . ' — ' . mi_t('Acasă')); ?>"><span class="brand__mark"><?php require __DIR__ . '/partials/logo.php'; ?></span><span class="brand__name"><?php echo $e($museumName); ?></span></a>
+				<h2 class="footer__h"><?php echo mi_t('Vizitează'); ?> <?php echo $e($museumName); ?></h2>
 				<dl class="footer__visit">
-					<div><dt>Adresă</dt><dd><?php echo $e($params->get('adresa')); ?></dd></div>
-					<div><dt>Program</dt><dd><?php echo $e($params->get('program')); ?></dd></div>
-					<div><dt>Telefon</dt><dd><a href="<?php echo $e($telLink); ?>"><?php echo $e($telefon); ?></a></dd></div>
+					<div><dt><?php echo mi_t('Adresă'); ?></dt><dd><?php echo $e(mi_param($params, 'adresa')); ?></dd></div>
+					<div><dt><?php echo mi_t('Program'); ?></dt><dd><?php echo $e(mi_param($params, 'program')); ?></dd></div>
+					<div><dt><?php echo mi_t('Telefon'); ?></dt><dd><a href="<?php echo $e($telLink); ?>"><?php echo $e($telefon); ?></a></dd></div>
 					<?php if ($email) : ?><div><dt>E-mail</dt><dd><a href="mailto:<?php echo $e($email); ?>"><?php echo $e($email); ?></a></dd></div><?php endif; ?>
 				</dl>
 				<div class="footer__social">
-					<?php if ($params->get('facebook')) : ?><a href="<?php echo $e($params->get('facebook')); ?>" aria-label="Facebook"><svg><use href="#i-fb"/></svg></a><?php endif; ?>
+					<?php if ($params->get('facebook')) : ?><a href="<?php echo $e($params->get('facebook')); ?>" aria-label="<?php echo mi_t('Facebook'); ?>"><svg><use href="#i-fb"/></svg></a><?php endif; ?>
 					<?php if ($params->get('youtube')) : ?><a href="<?php echo $e($params->get('youtube')); ?>" aria-label="YouTube"><svg><use href="#i-yt"/></svg></a><?php endif; ?>
 				</div>
 			</div>
@@ -236,7 +373,7 @@ $linkList = static function (array $links) use ($e) {
 				<div><jdoc:include type="modules" name="footer-1" style="none" headerLevel="4" /></div>
 			<?php else : ?>
 				<div>
-					<h4>Despre muzeu</h4>
+					<h2 class="footer__h"><?php echo mi_t('Despre muzeu'); ?></h2>
 					<ul><?php $linkList($despreLinks); ?></ul>
 				</div>
 			<?php endif; ?>
@@ -244,10 +381,10 @@ $linkList = static function (array $links) use ($e) {
 				<div><jdoc:include type="modules" name="footer-2" style="none" headerLevel="4" /></div>
 			<?php else : ?>
 				<div>
-					<h4>De interes public</h4>
+					<h2 class="footer__h"><?php echo mi_t('De interes public'); ?></h2>
 					<ul><?php $linkList($publicLinks); ?></ul>
 					<?php if ($salImg) : ?>
-						<a class="footer__sal" href="https://reclamatiisal.anpc.ro" target="_blank" rel="noopener"><img src="<?php echo $e($salImg); ?>" width="250" height="50" alt="ANPC – Soluționarea alternativă a litigiilor"></a>
+						<a class="footer__sal" href="https://reclamatiisal.anpc.ro" target="_blank" rel="noopener"><img src="<?php echo $e($salImg); ?>" width="250" height="50" alt="<?php echo mi_t('ANPC – Soluționarea alternativă a litigiilor'); ?>"></a>
 					<?php endif; ?>
 				</div>
 			<?php endif; ?>
@@ -255,17 +392,18 @@ $linkList = static function (array $links) use ($e) {
 				<div><jdoc:include type="modules" name="footer-3" style="none" headerLevel="4" /></div>
 			<?php else : ?>
 				<div class="footer__afcn">
-					<p><strong>Proiect cultural co-finanțat de Administrația Fondului Cultural Național.</strong></p>
-					<p>Proiectul nu reprezintă în mod necesar poziția Administrației Fondului Cultural Național. AFCN nu este responsabilă de conținutul proiectului sau de modul în care rezultatele proiectului pot fi folosite. Acestea sunt în întregime responsabilitatea beneficiarului finanțării.</p>
+					<p><strong><?php echo mi_t('Proiect cultural co-finanțat de Administrația Fondului Cultural Național.'); ?></strong></p>
+					<p><?php echo mi_t('Proiectul nu reprezintă în mod necesar poziția Administrației Fondului Cultural Național. AFCN nu este responsabilă de conținutul proiectului sau de modul în care rezultatele proiectului pot fi folosite. Acestea sunt în întregime responsabilitatea beneficiarului finanțării.'); ?></p>
 				</div>
 			<?php endif; ?>
 		</div>
 		<div class="footer__bottom">
 			<?php if ($identitate) : ?><p class="footer__id"><?php echo $e(implode(' · ', $identitate)); ?></p><?php endif; ?>
-			<span>© <?php echo date('Y'); ?> Toate drepturile rezervate | <?php echo $e($museumName); ?></span>
+			<span>© <?php echo date('Y'); ?> <?php echo mi_t('Toate drepturile rezervate |'); ?> <?php echo $e($museumName); ?></span>
 		</div>
 	</div>
-	<p class="footer__wordmark" aria-hidden="true"><?php echo $e($museumName); ?></p>
+	<?php // numele mare doar ca decor: scris din CSS (::before), ca sa nu fie text de citit sau de verificat la contrast ?>
+	<p class="footer__wordmark" aria-hidden="true" data-text="<?php echo $e($museumName); ?>"></p>
 </footer>
 
 <!--
@@ -274,72 +412,116 @@ $linkList = static function (array $links) use ($e) {
   marirea textului (1.4.4), contrastul (1.4.3), spatierea textului (1.4.12),
   oprirea animatiilor (2.2.2), focusul vizibil (2.4.7). Alegerile raman in browser.
 -->
+<?php // butonul fix de pe marginea stanga a ecranului; panoul se deschide langa el, ca o fereastra laterala ?>
+<button type="button" class="a11y-tab" aria-expanded="false" aria-controls="a11y-panel" data-a11y-open aria-label="<?php echo mi_t('Accesibilitate'); ?>"><svg aria-hidden="true"><use href="#i-a11y"/></svg><span class="a11y-tab__txt" aria-hidden="true"><?php echo mi_t('Accesibilitate'); ?></span></button>
 <div class="a11y-panel" id="a11y-panel" role="dialog" aria-modal="false" aria-labelledby="a11y-title" hidden>
 	<div class="a11y-panel__head">
-		<h2 id="a11y-title">Accesibilitate</h2>
-		<button type="button" class="a11y-panel__close" data-a11y-close aria-label="Închide panoul de accesibilitate"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+		<h2 id="a11y-title"><?php echo mi_t('Accesibilitate'); ?></h2>
+		<button type="button" class="a11y-panel__close" data-a11y-close aria-label="<?php echo mi_t('Închide panoul de accesibilitate'); ?>"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
 	</div>
-	<p class="a11y-panel__intro">Alegerile se păstrează în acest browser, pe toate paginile.</p>
+	<p class="a11y-panel__intro"><?php echo mi_t('Alegerile se păstrează în acest browser, pe toate paginile.'); ?></p>
 
 	<div class="a11y-size">
-		<span id="a11y-size-label">Mărimea textului</span>
+		<span id="a11y-size-label"><?php echo mi_t('Mărimea textului'); ?></span>
 		<div class="a11y-size__btns" role="group" aria-labelledby="a11y-size-label">
-			<button type="button" data-a11y="dec" aria-label="Micșorează textul">A−</button>
+			<button type="button" data-a11y="dec" aria-label="<?php echo mi_t('Micșorează textul'); ?>">A−</button>
 			<span class="a11y__size" data-a11y-size aria-live="polite">100%</span>
-			<button type="button" data-a11y="inc" aria-label="Mărește textul">A+</button>
+			<button type="button" data-a11y="inc" aria-label="<?php echo mi_t('Mărește textul'); ?>">A+</button>
 		</div>
 	</div>
 
 	<div class="a11y-grid">
-		<button type="button" class="a11y-opt" data-a11y="contrast" aria-pressed="false"><svg aria-hidden="true"><use href="#i-contrast"/></svg>Contrast ridicat</button>
-		<button type="button" class="a11y-opt" data-a11y="links" aria-pressed="false"><svg aria-hidden="true"><use href="#i-link"/></svg>Subliniază linkurile</button>
-		<button type="button" class="a11y-opt" data-a11y="readable" aria-pressed="false"><span class="a11y-opt__ic" aria-hidden="true">Aa</span>Font ușor de citit</button>
-		<button type="button" class="a11y-opt" data-a11y="spacing" aria-pressed="false"><span class="a11y-opt__ic" aria-hidden="true">↕</span>Spațiere mărită</button>
-		<button type="button" class="a11y-opt" data-a11y="motion" aria-pressed="false"><svg aria-hidden="true"><use href="#i-pause"/></svg>Oprește animațiile</button>
-		<button type="button" class="a11y-opt" data-a11y="cursor" aria-pressed="false"><span class="a11y-opt__ic" aria-hidden="true">➤</span>Cursor mare</button>
-		<button type="button" class="a11y-opt" data-a11y="guide" aria-pressed="false"><span class="a11y-opt__ic" aria-hidden="true">▭</span>Ghid de citire</button>
-		<button type="button" class="a11y-opt" data-a11y="focus" aria-pressed="false"><span class="a11y-opt__ic" aria-hidden="true">◎</span>Evidențiază elementul activ</button>
-		<button type="button" class="a11y-opt" data-a11y="gray" aria-pressed="false"><span class="a11y-opt__ic" aria-hidden="true">◐</span>Tonuri de gri</button>
+		<button type="button" class="a11y-opt" data-a11y="contrast" aria-pressed="false"><svg aria-hidden="true"><use href="#i-contrast"/></svg><?php echo mi_t('Contrast ridicat'); ?></button>
+		<button type="button" class="a11y-opt" data-a11y="links" aria-pressed="false"><svg aria-hidden="true"><use href="#i-link"/></svg><?php echo mi_t('Subliniază linkurile'); ?></button>
+		<button type="button" class="a11y-opt" data-a11y="readable" aria-pressed="false"><span class="a11y-opt__ic" aria-hidden="true"><?php echo mi_t('Aa'); ?></span><?php echo mi_t('Font ușor de citit'); ?></button>
+		<button type="button" class="a11y-opt" data-a11y="spacing" aria-pressed="false"><span class="a11y-opt__ic" aria-hidden="true">↕</span><?php echo mi_t('Spațiere mărită'); ?></button>
+		<button type="button" class="a11y-opt" data-a11y="motion" aria-pressed="false"><svg aria-hidden="true"><use href="#i-pause"/></svg><?php echo mi_t('Oprește animațiile'); ?></button>
+		<button type="button" class="a11y-opt" data-a11y="cursor" aria-pressed="false"><span class="a11y-opt__ic" aria-hidden="true">➤</span><?php echo mi_t('Cursor mare'); ?></button>
+		<button type="button" class="a11y-opt" data-a11y="guide" aria-pressed="false"><span class="a11y-opt__ic" aria-hidden="true">▭</span><?php echo mi_t('Ghid de citire'); ?></button>
+		<button type="button" class="a11y-opt" data-a11y="focus" aria-pressed="false"><span class="a11y-opt__ic" aria-hidden="true">◎</span><?php echo mi_t('Evidențiază elementul activ'); ?></button>
+		<button type="button" class="a11y-opt" data-a11y="gray" aria-pressed="false"><span class="a11y-opt__ic" aria-hidden="true">◐</span><?php echo mi_t('Tonuri de gri'); ?></button>
 	</div>
 
 	<div class="a11y-audio">
-		<button type="button" class="btn a11y-audio__play" data-radio-start><svg aria-hidden="true"><use href="#i-sound"/></svg>Citește pagina cu voce tare</button>
-		<button type="button" class="a11y-opt a11y-opt--wide" data-a11y="autoread" aria-pressed="true">Ghidul pornește singur după 30 de secunde fără activitate</button>
+		<button type="button" class="btn a11y-audio__play" data-radio-start><svg aria-hidden="true"><use href="#i-sound"/></svg><?php echo mi_t('Citește pagina cu voce tare'); ?></button>
+		<button type="button" class="a11y-opt a11y-opt--wide" data-a11y="autoread" aria-pressed="false"><?php echo mi_t('Pornește ghidul singur după 30 de secunde fără activitate (oprit, dacă nu îl alegi)'); ?></button>
 	</div>
 
 	<div class="a11y-panel__foot">
-		<button type="button" class="link-arrow" data-a11y="reset"><svg aria-hidden="true"><use href="#i-reset"/></svg>Resetează tot</button>	</div>
+		<button type="button" class="link-arrow" data-a11y="reset"><svg aria-hidden="true"><use href="#i-reset"/></svg><?php echo mi_t('Resetează tot'); ?></button>	</div>
 </div>
 <div class="reading-guide" aria-hidden="true"></div>
 
 <!--
   Ghidul audio, ca un radio de epoca: citeste pagina in romana cu vocea
   browserului (fara servicii externe). Acul arata cat s-a citit.
-  Porneste singur dupa 30 de secunde fara activitate (vezi initRadio).
+  Porneste doar la apasare; pornirea singura dupa 30 de secunde fara activitate e o optiune din panou, oprita de la inceput (vezi initRadio).
   Sagetile sar la bucata de dinainte sau la cea care urmeaza.
 -->
-<div class="radio" data-radio hidden role="region" aria-label="Ghid audio">
+<div class="radio" data-radio hidden role="region" aria-label="<?php echo mi_t('Ghid audio'); ?>">
 	<span class="radio__grille" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
 	<div class="radio__info">
-		<p class="radio__title">Povestea paginii</p>
+		<p class="radio__title"><?php echo mi_t('Povestea paginii'); ?></p>
 		<p class="radio__now" data-radio-now aria-live="polite"></p>
 		<div class="radio__dial" aria-hidden="true"><span class="radio__scale"></span><span class="radio__needle"></span></div>
 	</div>
 	<div class="radio__btns">
-		<button type="button" class="radio__btn radio__btn--step" data-radio-prev aria-label="Citește ce e înainte"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
-		<button type="button" class="radio__btn" data-radio-toggle aria-label="Pauză"><svg aria-hidden="true"><use href="#i-pause2"/></svg></button>
-		<button type="button" class="radio__btn radio__btn--step" data-radio-next aria-label="Citește ce urmează"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
-		<button type="button" class="radio__btn" data-radio-stop aria-label="Oprește și închide ghidul"><svg aria-hidden="true"><use href="#i-stop"/></svg></button>
+		<button type="button" class="radio__btn radio__btn--step" data-radio-prev aria-label="<?php echo mi_t('Citește ce e înainte'); ?>"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+		<button type="button" class="radio__btn" data-radio-toggle aria-label="<?php echo mi_t('Pauză'); ?>"><svg aria-hidden="true"><use href="#i-pause2"/></svg></button>
+		<button type="button" class="radio__btn radio__btn--speed" data-radio-speed aria-label="<?php echo mi_t('Viteza vocii: normală'); ?>">1×</button>
+		<button type="button" class="radio__btn radio__btn--step" data-radio-next aria-label="<?php echo mi_t('Citește ce urmează'); ?>"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+		<button type="button" class="radio__btn" data-radio-stop aria-label="<?php echo mi_t('Oprește și închide ghidul'); ?>"><svg aria-hidden="true"><use href="#i-stop"/></svg></button>
 	</div>
 </div>
 
-<button class="ai-fab" type="button" aria-expanded="false" aria-controls="ai-panel"><svg><use href="#i-chat"/></svg>Întreabă muzeul</button>
+<?php // butonul "Inapoi sus", apare dupa ce derulezi mai mult de un ecran (vezi initToTop) ?>
+<a class="to-top" href="#top" data-to-top aria-label="<?php echo mi_t('Înapoi sus'); ?>" hidden><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+
+<?php
+/*
+  Asistentul „Întreabă muzeul”: butonul rotund din dreapta jos si fereastra de
+  conversatie (antet cu semnul muzeului, mesajele ca bule, sugestii de intrebari,
+  butoanele „du-ma acolo” sub raspuns, campul de intrebare). Vezi initAi din template.js.
+*/
+$aiItem = $params->get('asistentActiv', 0) ? $menu->getItems('alias', 'asistent', true) : null;
+?>
+<button class="ai-fab" type="button" aria-expanded="false" aria-controls="ai-panel">
+	<span class="ai-fab__ic" aria-hidden="true"><svg class="ai-fab__chat"><use href="#i-chat"/></svg><svg class="ai-fab__x"><use href="#i-x"/></svg></span>
+	<span class="ai-fab__txt"><?php echo mi_t('Întreabă muzeul'); ?></span>
+</button>
 <div class="ai-panel" id="ai-panel" role="dialog" aria-labelledby="ai-title">
-	<button class="ai-panel__close" type="button" aria-label="Închide"><svg><use href="#i-x"/></svg></button>
-	<h3 id="ai-title">Asistentul muzeului</h3>
-	<p>Întreabă orice despre Muzeul Ianca: colecții, program, istorie.</p>
-	<div class="ai-panel__msg" aria-live="polite">Bună ziua! Cu ce vă pot ajuta?</div>
-	<form><label class="sr-only" for="ai-q">Întrebarea ta</label><input id="ai-q" type="text" placeholder="Când a fost înființat muzeul?"><button class="btn" type="submit">Trimite</button></form>
+	<div class="ai-head">
+		<span class="ai-head__mark" aria-hidden="true"><?php require __DIR__ . '/partials/logo.php'; ?></span>
+		<div class="ai-head__txt">
+			<h3 id="ai-title"><?php echo mi_t('Asistentul muzeului'); ?></h3>
+			<p class="ai-head__sub"><span class="ai-head__dot<?php echo $aiItem ? '' : ' is-off'; ?>" aria-hidden="true"></span><?php echo $aiItem ? mi_t('Asistent AI · răspunde din informațiile site-ului') : mi_t('în lucru'); ?></p>
+		</div>
+		<button class="ai-panel__close" type="button" aria-label="<?php echo mi_t('Închide'); ?>"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+	</div>
+	<?php if ($aiItem) : ?>
+		<?php // asistentul raspunde din informatiile site-ului (vezi html/com_content/featured/asistent.php si initAi) ?>
+		<div class="ai-panel__log" data-ai-log aria-live="polite">
+			<div class="ai-msg ai-msg--bot"><div class="ai-msg__bubble"><?php echo mi_t('Bună! Sunt asistentul virtual al muzeului, un program de inteligență artificială. Răspund din informațiile de pe acest site: program, bilete, colecții, evenimente, istoria locului.'); ?></div></div>
+			<div class="ai-chips" data-ai-chips>
+				<?php foreach (['Când e deschis muzeul?', 'Există ștergare în colecție?', 'Vreau turul virtual al zonei de artă', 'Cât costă biletul?'] as $sugestie) : ?>
+					<button type="button" class="ai-chip" data-ai-chip><?php echo mi_t($sugestie); ?></button>
+				<?php endforeach; ?>
+			</div>
+		</div>
+		<form class="ai-form" data-ai-form action="<?php echo $e(Route::_('index.php?Itemid=' . $aiItem->id)); ?>" method="post">
+			<label class="sr-only" for="ai-q"><?php echo mi_t('Întrebarea ta'); ?></label>
+			<input id="ai-q" name="intrebare" type="text" maxlength="400" placeholder="<?php echo mi_t('Scrie o întrebare…'); ?>" autocomplete="off" required>
+			<input type="hidden" name="<?php echo Session::getFormToken(); ?>" value="1">
+			<button class="ai-send" type="submit" aria-label="<?php echo mi_t('Trimite'); ?>"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+		</form>
+		<p class="ai-panel__note"><?php echo mi_t('Răspunsurile pot conține greșeli. Pentru siguranță, sunați la'); ?> <a href="<?php echo $e($telLink); ?>"><?php echo $e($telefon); ?></a>.</p>
+	<?php else : ?>
+		<?php // asistentul nu raspunde inca: spunem asta deschis, iar campul ramane oprit pana e gata ?>
+		<div class="ai-panel__log">
+			<div class="ai-msg ai-msg--bot"><div class="ai-msg__bubble"><?php echo mi_t('Asistentul virtual al muzeului este în lucru momentan și încă nu poate răspunde la întrebări. Până atunci, ne găsiți la'); ?> <a href="<?php echo $e($telLink); ?>"><?php echo $e($telefon); ?></a><?php if ($email = trim((string) $params->get('email', ''))) : ?> <?php echo mi_t('sau la'); ?> <a href="mailto:<?php echo $e($email); ?>"><?php echo $e($email); ?></a><?php endif; ?>.</div></div>
+		</div>
+		<form class="ai-form" aria-disabled="true"><label class="sr-only" for="ai-q"><?php echo mi_t('Întrebarea ta (indisponibil momentan)'); ?></label><input id="ai-q" type="text" placeholder="<?php echo mi_t('În curând puteți întreba aici'); ?>" disabled><button class="ai-send" type="submit" disabled aria-label="<?php echo mi_t('Trimite'); ?>"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button></form>
+	<?php endif; ?>
 </div>
 
 <jdoc:include type="modules" name="debug" style="none" />

@@ -10,6 +10,8 @@
   'use strict';
 
   var root = document.documentElement;
+  // textele scriptului in limba paginii (dictionarul vine din index.php, window.MI_T); fara el raman in romana
+  var T = function (s) { return (window.MI_T && window.MI_T[s]) || s; };
   root.classList.remove('no-js');
 
   // la refresh pagina revine sus, ca animatiile (titlul scris, aparitiile)
@@ -70,7 +72,7 @@
         document.querySelectorAll('[data-a11y="' + k + '"]').forEach(function (b) { b.setAttribute('aria-pressed', v ? 'true' : 'false'); });
       });
       // ghidul audio porneste singur, daca nu a fost oprit din panou
-      document.querySelectorAll('[data-a11y="autoread"]').forEach(function (b) { b.setAttribute('aria-pressed', store.get('autoread') === 'off' ? 'false' : 'true'); });
+      document.querySelectorAll('[data-a11y="autoread"]').forEach(function (b) { b.setAttribute('aria-pressed', store.get('autoread') === 'on' ? 'true' : 'false'); });
     };
     apply();
 
@@ -94,11 +96,11 @@
       var act = btn.getAttribute('data-a11y');
       if (act === 'inc') step = Math.min(SIZES.length - 1, step + 1);
       else if (act === 'dec') step = Math.max(0, step - 1);
-      else if (act === 'autoread') store.set('autoread', store.get('autoread') === 'off' ? 'on' : 'off');
+      else if (act === 'autoread') store.set('autoread', store.get('autoread') === 'on' ? 'off' : 'on');
       else if (act === 'reset') {
         step = SIZES.indexOf(1);
         Object.keys(OPTIONS).forEach(function (k) { store.set(k, ''); });
-        store.set('autoread', 'on');
+        store.set('autoread', 'off');
       } else if (OPTIONS[act]) store.set(act, store.get(act) ? '' : OPTIONS[act]);
       store.set('fs', SIZES[step]);
       apply();
@@ -147,6 +149,8 @@
     var info = bar && bar.querySelector('.topbar__info');
     if (!bar) return;
     var root = document.documentElement;
+  // textele scriptului in limba paginii (dictionarul vine din index.php, window.MI_T); fara el raman in romana
+  var T = function (s) { return (window.MI_T && window.MI_T[s]) || s; };
     var items = info ? [].slice.call(info.children) : [];
     var cur = 0, timer = null, paused = false;
 
@@ -473,7 +477,7 @@
     title.classList.add('is-writing');
     var gsap = window.gsap;
     if (!gsap) return;
-    gsap.from('.hero__sub, .hero__ctas > *', { autoAlpha: 0, duration: 0.9, stagger: 0.12, ease: 'power1.out', delay: 1.5 });
+    gsap.from('.hero__sub, .hero__why, .hero__ctas > *', { autoAlpha: 0, duration: 0.9, stagger: 0.12, ease: 'power1.out', delay: 1.5 });
   }
 
   /*
@@ -511,8 +515,8 @@
     var start = plain ? end - 60 : 0;
     var dur = 2400, t0 = null;
     // numaratoarea nu misca nimic pe ecran, asa ca se opreste doar din butonul "Opreste animatiile"
-    if (root.getAttribute('data-motion') === 'reduce') { el.textContent = plain ? end : end.toLocaleString('ro-RO'); return; }
-    var fmt = function (n) { return plain ? String(n) : n.toLocaleString('ro-RO'); };
+    if (root.getAttribute('data-motion') === 'reduce') { el.textContent = plain ? end : end.toLocaleString(root.getAttribute('lang') || 'ro-RO'); return; }
+    var fmt = function (n) { return plain ? String(n) : n.toLocaleString(root.getAttribute('lang') || 'ro-RO'); };
     var step = function (t) {
       if (!t0) t0 = t;
       var p = Math.min(1, (t - t0) / dur);
@@ -659,7 +663,7 @@
       var f = btn.getAttribute('data-filter');
       btns.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
       movePill(btn);
-      if (note) note.textContent = 'Se afișează: ' + btn.textContent.replace(/(\d+)$/, ' ($1)');
+      if (note) note.textContent = T('Se afișează: ') + btn.textContent.replace(/(\d+)$/, ' ($1)');
 
       var leaving = groups.filter(function (g) { return !g.hidden && !shows(g, f); });
       var entering = groups.filter(function (g) { return g.hidden && shows(g, f); });
@@ -769,14 +773,14 @@
         var deschis = azi && azi.de && t.min >= minute(azi.de) && t.min < minute(azi.la);
         var mesaj;
         if (deschis) {
-          mesaj = 'Deschis acum · până la ' + azi.la;
+          mesaj = T('Deschis acum · până la ') + azi.la;
         } else if (azi && azi.de && t.min < minute(azi.de)) {
-          mesaj = 'Închis acum · deschidem azi la ' + azi.de;
+          mesaj = T('Închis acum · deschidem azi la ') + azi.de;
         } else {
           // urmatoarea zi cu program
           for (var k = 1; k <= 7; k++) {
             var z = orar[(t.zi + k) % 7];
-            if (z && z.de) { mesaj = 'Închis acum · deschidem ' + (k === 1 ? 'mâine' : z.zi.toLowerCase()) + ' la ' + z.de; break; }
+            if (z && z.de) { mesaj = T('Închis acum · deschidem ') + (k === 1 ? T('mâine') : z.zi.toLowerCase()) + T(' la ') + z.de; break; }
           }
         }
         if (mesaj) text.textContent = mesaj;
@@ -824,7 +828,6 @@
       var drag = null;
 
       view.addEventListener('pointermove', function (e) {
-        if (view.classList.contains('is-loaded')) return;
         var r = view.getBoundingClientRect();
         if (drag) {
           set(drag.x - (e.clientX - drag.sx) / r.width * 2, drag.y - (e.clientY - drag.sy) / r.height * 2);
@@ -835,7 +838,7 @@
       view.addEventListener('pointerleave', function () { if (!drag) set(0, 0); });
       // tras cu degetul sau cu mouse-ul apasat
       view.addEventListener('pointerdown', function (e) {
-        if (e.target.closest('button, a') || view.classList.contains('is-loaded')) return;
+        if (e.target.closest('button, a')) return;
         drag = {
           sx: e.clientX, sy: e.clientY,
           x: parseFloat(view.style.getPropertyValue('--px')) || 0,
@@ -891,7 +894,9 @@
   var viewer = null;
   // cand e setata, inchiderea ferestrei te duce inapoi pe pagina de unde ai venit (Acasa)
   var viewerBack = null;
-  function openViewer(src, title, from, opener) {
+  // credit: elementul cu data-credit (autor), data-credit-url (sursa), data-credit-lic (licenta);
+  // apare mic, jos in coltul ferestrei (scanarile 3D au licenta CC BY, care cere autorul)
+  function openViewer(src, title, from, opener, credit) {
     if (!window.HTMLDialogElement) { window.open(src, '_blank', 'noopener'); return; }
     var gsap = window.gsap;
     if (!viewer) {
@@ -899,9 +904,9 @@
       viewer.className = 'viewer';
       viewer.setAttribute('aria-labelledby', 'viewer-title');
       viewer.innerHTML = '<div class="viewer__bar"><p class="viewer__title" id="viewer-title"></p>'
-        + '<span class="viewer__hint">Trage cu mouse-ul sau cu degetul ca să te uiți în jur</span>'
-        + '<button type="button" class="viewer__close" aria-label="Închide și întoarce-te la pagină"><span>Închide</span><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>'
-        + '<div class="viewer__stage"><p class="viewer__load"><span class="viewer__spin" aria-hidden="true"></span>Se încarcă…</p></div>';
+        + '<span class="viewer__hint">' + T('Trage cu mouse-ul sau cu degetul ca să te uiți în jur') + '</span>'
+        + '<button type="button" class="viewer__close" aria-label="' + T('Închide și întoarce-te la pagină') + '"><span>' + T('Închide') + '</span><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>'
+        + '<div class="viewer__stage"><p class="viewer__load"><span class="viewer__spin" aria-hidden="true"></span>' + T('Se încarcă…') + '</p></div>';
       document.body.appendChild(viewer);
       viewer.querySelector('.viewer__close').addEventListener('click', closeViewer);
       // Esc: inchidem tot noi, cu animatie
@@ -912,12 +917,12 @@
     if (old) old.remove();
     viewer.classList.remove('is-loaded');
     viewer.querySelector('.viewer__title').textContent = title || '';
-    viewer.querySelector('.viewer__close span').textContent = viewerBack ? 'Înapoi la Acasă' : 'Închide';
+    viewer.querySelector('.viewer__close span').textContent = viewerBack ? T('Înapoi la Acasă') : T('Închide');
     viewer._from = from;
     viewer._opener = opener || from;
 
     var frame = document.createElement('iframe');
-    frame.title = title || 'Fereastră mare';
+    frame.title = title || T('Fereastră mare');
     frame.setAttribute('allowfullscreen', '');
     frame.setAttribute('allow', 'autoplay; fullscreen; xr-spatial-tracking; gyroscope; accelerometer');
     var loaded = function () { viewer.classList.add('is-loaded'); };
@@ -925,6 +930,29 @@
     setTimeout(loaded, 9000);
     frame.src = src;
     stage.appendChild(frame);
+
+    var oldCredit = stage.querySelector('.viewer__credit');
+    if (oldCredit) oldCredit.remove();
+    if (credit) {
+      var c = document.createElement('p');
+      c.className = 'viewer__credit';
+      var a = document.createElement('a');
+      a.href = credit.dataset.creditUrl;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.textContent = T('Scanare 3D') + ': ' + credit.dataset.credit;
+      c.appendChild(a);
+      if (credit.dataset.creditLic) {
+        c.appendChild(document.createTextNode(' · '));
+        var l = document.createElement('a');
+        l.href = 'https://creativecommons.org/licenses/by/4.0/';
+        l.target = '_blank';
+        l.rel = 'noopener license';
+        l.textContent = credit.dataset.creditLic;
+        c.appendChild(l);
+      }
+      stage.appendChild(c);
+    }
 
     document.documentElement.classList.add('has-viewer');
     viewer.showModal();
@@ -956,6 +984,15 @@
       });
     };
     var small = window.matchMedia('(max-width: 760px)').matches;
+    // venit de la asistent (#model-5): obiectul e adus in fata si scos in evidenta;
+    // modelul de pe Sketchfab porneste tot doar la clic (nimic de pe alt site fara acordul vizitatorului)
+    var tinta = /^#model-\d+$/.test(location.hash) && document.querySelector(location.hash);
+    if (tinta) {
+      setTimeout(function () {
+        tinta.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'center' });
+        tinta.classList.add('is-target');
+      }, 300);
+    }
     cards.forEach(function (card) {
       card.addEventListener('pointerenter', preconnect);
       card.addEventListener('focus', preconnect);
@@ -964,7 +1001,7 @@
         var url = 'https://sketchfab.com/models/' + card.getAttribute('data-model') + '/embed'
           + '?autostart=1&dnt=1&ui_theme=dark&ui_infos=0&ui_watermark_link=0&ui_hint=2&ui_help=0&ui_settings=0&ui_vr=0'
           + '&max_texture_size=' + (small ? 1024 : 2048);
-        openViewer(url, card.getAttribute('data-model-title') + ' · scanare 3D', card.querySelector('.gal-3d__img') || card, card);
+        openViewer(url, card.getAttribute('data-model-title') + ' · ' + T('scanare 3D'), card.querySelector('.gal-3d__img') || card, card, card.dataset.credit ? card : null);
       });
     });
   }
@@ -1041,30 +1078,6 @@
             onEnter: function (els) { return gsap.fromTo(els, { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: 'power3.out' }); }
           });
         }
-      });
-    });
-  }
-
-  /*
-     Continut de pe alte site-uri (colectia 3D, de exemplu) care se incarca doar la clic,
-     la fel ca harta: pana atunci nu pleaca nicio cerere
-  */
-  function initEmbeds() {
-    document.querySelectorAll('[data-embed]').forEach(function (box) {
-      var btn = box.querySelector('[data-embed-load]');
-      if (!btn) return;
-      btn.addEventListener('click', function () {
-        var label = btn.querySelector('[data-embed-label]');
-        var frame = document.createElement('iframe');
-        if (label) label.textContent = 'Se încarcă…';
-        btn.disabled = true;
-        frame.title = 'Colecția de scanări 3D a muzeului';
-        frame.setAttribute('allowfullscreen', '');
-        frame.setAttribute('allow', 'fullscreen; xr-spatial-tracking; gyroscope; accelerometer');
-        frame.addEventListener('load', function () { box.classList.add('is-loaded'); });
-        setTimeout(function () { box.classList.add('is-loaded'); }, 7000);
-        frame.src = box.getAttribute('data-embed');
-        box.appendChild(frame);
       });
     });
   }
@@ -1178,9 +1191,10 @@
      citeste in romana textul din continutul paginii (titluri, paragrafe, liste),
      cu vocea romaneasca a browserului, fara servicii externe. Fragmentul citit
      se evidentiaza, iar acul radioului arata cat s-a citit.
-     Porneste singur dupa 30 de secunde fara activitate (se poate opri din
-     panoul de accesibilitate), dar doar dupa ce vizitatorul a apasat macar
-     o data ceva pe pagina, pentru ca browserele nu lasa sunetul sa porneasca altfel.
+     Porneste doar cand vizitatorul apasa "Asculta" (cerinta WCAG: nimic nu
+     porneste singur). Pornirea singura dupa 30 de secunde fara activitate e o
+     optiune din panoul de accesibilitate, oprita de la inceput; si atunci merge
+     doar dupa ce vizitatorul a apasat macar o data ceva pe pagina.
   */
   function initRadio() {
     var radio = document.querySelector('[data-radio]');
@@ -1197,7 +1211,9 @@
 
     var pickVoice = function () {
       var vs = synth.getVoices();
-      voice = vs.filter(function (v) { return /^ro/i.test(v.lang); }).sort(function (a, b) { return /natural|online/i.test(b.name) - /natural|online/i.test(a.name); })[0] || null;
+      // vocea limbii paginii (ro, en, fr, de, es), de preferat una naturala/online
+      var limba = (root.getAttribute('lang') || 'ro').slice(0, 2).toLowerCase();
+      voice = vs.filter(function (v) { return v.lang.slice(0, 2).toLowerCase() === limba; }).sort(function (a, b) { return /natural|online/i.test(b.name) - /natural|online/i.test(a.name); })[0] || null;
     };
     pickVoice();
     if (synth.addEventListener) synth.addEventListener('voiceschanged', pickVoice);
@@ -1260,20 +1276,22 @@
     var setPlaying = function (on) {
       playing = on;
       radio.classList.toggle('is-playing', on && !paused);
-      toggle.setAttribute('aria-label', on && !paused ? 'Pauză' : 'Continuă');
+      toggle.setAttribute('aria-label', on && !paused ? T('Pauză') : T('Continuă'));
       toggle.querySelector('use').setAttribute('href', on && !paused ? '#i-pause2' : '#i-play');
     };
 
     var speakNext = function () {
       if (!playing || paused) return;
-      if (pos >= queue.length) { stop(false); now.textContent = 'Am terminat de citit pagina.'; return; }
+      if (pos >= queue.length) { stop(false); now.textContent = T('Am terminat de citit pagina.'); return; }
       var bit = queue[pos];
       var u = new SpeechSynthesisUtterance(bit.text);
       // fiecare rostire are numarul ei, ca una oprita de sageti sa nu mute locul
       var id = ++said;
-      u.lang = 'ro-RO';
-      if (voice) u.voice = voice;
-      u.rate = 0.95;
+      // fiecare bucata se citeste in limba ei (atributul lang cel mai apropiat), cu vocea aleasa daca e limba paginii
+      var lg = (bit.el.closest('[lang]') || root).getAttribute('lang') || 'ro-RO';
+      u.lang = lg;
+      if (voice && lg.slice(0, 2).toLowerCase() === voice.lang.slice(0, 2).toLowerCase()) u.voice = voice;
+      u.rate = 0.95 * (SPEEDS ? SPEEDS[speed][0] : 1);
       u.onend = function () { if (id === said && playing && !paused) { pos++; setNeedle(); speakNext(); } };
       u.onerror = function (ev) { if (id === said && ev.error !== 'interrupted' && ev.error !== 'canceled') { pos++; speakNext(); } };
       mark(bit.el);
@@ -1295,7 +1313,7 @@
       paused = false;
       setPlaying(true);
       setNeedle();
-      if (!voice) now.textContent = 'Browserul nu are o voce românească instalată; citesc cu vocea lui implicită.';
+      if (!voice) now.textContent = T('Browserul nu are o voce românească instalată; citesc cu vocea lui implicită.');
       speakNext();
     };
     var stop = function (hide) {
@@ -1346,6 +1364,46 @@
       setNeedle();
       speakNext();
     };
+    /*
+       Viteza vocii: un buton care trece prin normal, mai rar si mai repede.
+       Alegerea ramane in browser, pe toate paginile.
+    */
+    var speedBtn = radio.querySelector('[data-radio-speed]');
+    var SPEEDS = [[1, T('normală'), '1×'], [0.8, T('mai rar'), '0,8×'], [1.25, T('mai repede'), '1,25×']];
+    var speed = Math.max(0, SPEEDS.map(function (s) { return String(s[0]); }).indexOf(store.get('voice-speed') || '1'));
+    var showSpeed = function () {
+      speedBtn.textContent = SPEEDS[speed][2];
+      speedBtn.setAttribute('aria-label', T('Viteza vocii: ') + SPEEDS[speed][1]);
+    };
+    showSpeed();
+    speedBtn.addEventListener('click', function () {
+      speed = (speed + 1) % SPEEDS.length;
+      store.set('voice-speed', String(SPEEDS[speed][0]));
+      showSpeed();
+      // bucata de acum se reia cu viteza noua
+      if (playing && !paused) { synth.cancel(); speakNext(); }
+    });
+
+    /*
+       Cat timp ghidul e deschis, un clic pe un paragraf (nu pe un link sau buton)
+       il citeste de acolo inainte
+    */
+    document.getElementById('main').addEventListener('click', function (e) {
+      if (radio.hidden || e.target.closest('a, button, input, select, textarea, label, summary, [data-lightbox]')) return;
+      if (!queue.length) queue = collect();
+      for (var i = 0; i < queue.length; i++) {
+        if (queue[i].el === e.target || queue[i].el.contains(e.target)) {
+          pos = i;
+          synth.cancel();
+          paused = false;
+          setPlaying(true);
+          setNeedle();
+          speakNext();
+          return;
+        }
+      }
+    });
+
     radio.querySelector('[data-radio-prev]').addEventListener('click', function () { jump(-1); });
     radio.querySelector('[data-radio-next]').addEventListener('click', function () { jump(1); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && playing) stop(false); });
@@ -1360,10 +1418,63 @@
       window.addEventListener(t, activity, { passive: true });
     });
     setInterval(function () {
-      if (autoDone || playing || !activated || document.hidden || store.get('autoread') === 'off') return;
+      if (autoDone || playing || !activated || document.hidden || store.get('autoread') !== 'on') return;
       if (document.querySelector('dialog[open]') || !document.getElementById('a11y-panel').hidden) return;
       if (Date.now() - last >= IDLE) { autoDone = true; start(true); }
     }, 1000);
+  }
+
+  /*
+     Butonul "Inapoi sus": apare dupa ce ai derulat mai mult de un ecran
+     si duce sus, cu focusul pe linkul "Sari la continut" / inceputul paginii
+  */
+  function initToTop() {
+    var btn = document.querySelector('[data-to-top]');
+    if (!btn) return;
+    var check = function () { btn.hidden = window.scrollY < window.innerHeight * 1.2; };
+    window.addEventListener('scroll', check, { passive: true });
+    check();
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: reduceMotion() ? 'auto' : 'smooth' });
+      var main = document.getElementById('main');
+      if (main) { main.setAttribute('tabindex', '-1'); main.focus({ preventScroll: true }); }
+    });
+  }
+
+  /*
+     Inventarul colectiei (Etnografie, Artă): un camp de cautare care lasa
+     vizibile doar obiectele care contin ce scrii (fara sa conteze diacriticele)
+  */
+  function initInventar() {
+    var input = document.querySelector('[data-inv-search]');
+    if (!input) return;
+    var items = [].slice.call(document.querySelectorAll('.gal-inv__list li'));
+    var count = document.querySelector('[data-inv-count]');
+    var fara = function (s) { return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); };
+    var texte = items.map(function (li) { return fara(li.textContent); });
+    input.addEventListener('input', function () {
+      var q = fara(input.value.trim());
+      var n = 0;
+      items.forEach(function (li, k) {
+        var ok = !q || texte[k].indexOf(q) !== -1;
+        li.hidden = !ok;
+        if (ok) { n++; li.classList.add('is-in'); }
+      });
+      count.textContent = q ? (n === 1 ? T('1 obiect găsit') : n + T(' obiecte găsite')) : '';
+    });
+    // venit de la asistent (?cauta=ștergar#inventar): cautarea e deja facuta si lista e in fata
+    var cauta = new URLSearchParams(location.search).get('cauta');
+    if (cauta) {
+      input.value = cauta;
+      input.dispatchEvent(new Event('input'));
+      var sec = document.getElementById('inventar');
+      // de doua ori: acum si dupa ce s-au incarcat pozele de deasupra (care imping lista mai jos)
+      var du = function () { if (sec) sec.scrollIntoView({ behavior: 'auto', block: 'start' }); };
+      setTimeout(du, 300);
+      if (document.readyState === 'complete') setTimeout(du, 900);
+      else window.addEventListener('load', function () { setTimeout(du, 200); });
+    }
   }
 
   /*
@@ -1372,6 +1483,198 @@
      Pe pagina unei povesti, linkul "Vezi interviul" devine player chiar acolo,
      cu poza articolului drept coperta. Videoclipul se incarca abia la clic.
   */
+  /*
+     Sala de proiectie de la Povesti ale locului: ecranul mare arata inregistrarea
+     aleasa din lista. Clic in lista (sau sagetile) schimba ce e pe ecran; clic pe
+     ecran porneste videoclipul chiar acolo. La sfarsit apare „Urmeaza: …”.
+     Videoclipul se incarca abia la clic, nu odata cu pagina.
+  */
+  function initCinema() {
+    var box = document.querySelector('[data-cinema]');
+    if (!box) return;
+    var items = [].slice.call(box.querySelectorAll('[data-cinema-item]'));
+    if (!items.length) return;
+    var screen = box.querySelector('.pv-stage__screen');
+    var poster = box.querySelector('.pv-stage__play');
+    var info = box.querySelector('.pv-stage__info');
+    var q = function (s) { return box.querySelector(s); };
+    var cur = 0;
+    var video = null;
+
+    var stop = function () {
+      if (!video) return;
+      video.pause();
+      video.remove();
+      video = null;
+      screen.classList.remove('is-playing');
+    };
+    var urmator = function () { return (cur + 1) % items.length; };
+    var arata = function (i, focus) {
+      stop();
+      cur = (i + items.length) % items.length;
+      var it = items[cur];
+      var d = it.dataset;
+      items.forEach(function (x, k) { if (k === cur) x.setAttribute('aria-current', 'true'); else x.removeAttribute('aria-current'); });
+      var img = q('[data-cinema-img]');
+      var schimba = function () {
+        if (img && d.img) { img.src = d.img; img.removeAttribute('srcset'); }
+        q('[data-cinema-title]').textContent = d.title;
+        q('[data-cinema-text]').textContent = d.text;
+        q('[data-cinema-time]').textContent = d.time ? ' · ' + d.time : '';
+        q('[data-cinema-nr]').textContent = cur + 1;
+        q('[data-cinema-after]').hidden = true;
+        poster.setAttribute('aria-label', T('Pornește') + ': ' + d.title);
+      };
+      var gsap = window.gsap;
+      if (gsap && !reduceMotion()) {
+        gsap.to([screen, info], { autoAlpha: 0, y: 12, duration: 0.25, ease: 'power2.in', onComplete: function () {
+          schimba();
+          gsap.to([screen, info], { autoAlpha: 1, y: 0, duration: 0.5, ease: 'power3.out', stagger: 0.06 });
+        } });
+      } else {
+        schimba();
+      }
+      if (focus) poster.focus({ preventScroll: true });
+    };
+    var porneste = function () {
+      if (video) return;
+      var d = items[cur].dataset;
+      video = document.createElement('video');
+      video.controls = true;
+      video.playsInline = true;
+      video.preload = 'auto';
+      video.poster = d.img || '';
+      video.src = d.video;
+      video.setAttribute('aria-label', d.title);
+      screen.appendChild(video);
+      screen.classList.add('is-playing');
+      video.addEventListener('ended', function () {
+        q('[data-cinema-nexttitle]').textContent = items[urmator()].dataset.title;
+        q('[data-cinema-after]').hidden = false;
+      });
+      var p = video.play();
+      if (p && p.catch) p.catch(function () {});
+      video.focus({ preventScroll: true });
+    };
+
+    items.forEach(function (it, k) {
+      it.addEventListener('click', function (e) {
+        // ctrl/cmd + clic deschide pagina povestii, ca orice link
+        if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+        e.preventDefault();
+        arata(k);
+        var r = box.querySelector('.pv-stage').getBoundingClientRect();
+        if (r.top < 0 || r.top > window.innerHeight * 0.5) {
+          box.querySelector('.pv-stage').scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start' });
+        }
+      });
+    });
+    box.querySelectorAll('[data-cinema-play]').forEach(function (b) { b.addEventListener('click', porneste); });
+    box.querySelectorAll('[data-cinema-next]').forEach(function (b) { b.addEventListener('click', function () { arata(urmator()); }); });
+    q('[data-cinema-prev]').addEventListener('click', function () { arata(cur - 1); });
+    // sagetile stanga/dreapta schimba inregistrarea cand esti pe ecran (nu si cand ruleaza filmul)
+    box.querySelector('.pv-stage').addEventListener('keydown', function (e) {
+      if (video || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
+      e.preventDefault();
+      arata(cur + (e.key === 'ArrowRight' ? 1 : -1), true);
+    });
+  }
+
+  /*
+     Scrisorile de la Povesti ale locului: foaia e impaturita (se vad primele randuri);
+     butonul o desface pe loc, cu tot textul, si o impatureste la loc.
+  */
+  function initScrisori() {
+    document.querySelectorAll('.pv-letter__unfold').forEach(function (b) {
+      var foaie = b.closest('[data-scrisoare-foaie]');
+      b.addEventListener('click', function () {
+        var deschis = b.getAttribute('aria-expanded') !== 'true';
+        b.setAttribute('aria-expanded', deschis ? 'true' : 'false');
+        foaie.classList.toggle('is-folded', !deschis);
+        b.querySelector('span').textContent = b.getAttribute(deschis ? 'data-impatureste' : 'data-desfa');
+        if (!deschis) foaie.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'nearest' });
+      });
+    });
+  }
+
+  /*
+     Contact: butoanele „Copiază” (telefonul, e-mailul) si scrisoarea care se
+     deschide gata scrisa in programul de e-mail al vizitatorului (mailto:).
+     Site-ul nu trimite si nu pastreaza nimic din ce se scrie aici.
+  */
+  function initContact() {
+    document.querySelectorAll('[data-copy]').forEach(function (b) {
+      var span = b.querySelector('span');
+      var text = span.textContent;
+      b.addEventListener('click', function () {
+        var ok = function () {
+          b.classList.add('is-done');
+          span.textContent = b.getAttribute('data-copied');
+          setTimeout(function () { b.classList.remove('is-done'); span.textContent = text; }, 1800);
+        };
+        if (navigator.clipboard) navigator.clipboard.writeText(b.getAttribute('data-copy')).then(ok, function () {});
+      });
+    });
+    var f = document.querySelector('[data-scrisoare]');
+    if (!f) return;
+    var sem = f.querySelector('[data-semnatura]');
+    f.nume.addEventListener('input', function () { sem.textContent = f.nume.value.trim() || '…'; });
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var subiect = (f.querySelector('input[name="subiect"]:checked') || {}).value || '';
+      var corp = f.mesaj.value.trim() + '\n\n' + T('Cu drag,') + ' ' + f.nume.value.trim();
+      location.href = 'mailto:' + f.getAttribute('data-email') + '?subject=' + encodeURIComponent(subiect) + '&body=' + encodeURIComponent(corp);
+    });
+  }
+
+  /*
+     Traseul vizitei (Vizită și bilete): firul care leaga cladirile A-D se
+     deseneaza pe masura ce derulezi, ca o cusatura care inainteaza.
+  */
+  function initTraseu() {
+    var t = document.querySelector('[data-traseu]');
+    if (!t) return;
+    var list = t.querySelector('.vz-route__list');
+    var path = t.querySelector('.vz-route__thread path');
+    if (!list || !path || reduceMotion()) { if (path) path.style.strokeDashoffset = 0; return; }
+    var pas = function () {
+      var r = list.getBoundingClientRect();
+      var p = (window.innerHeight * 0.65 - r.top) / r.height;
+      path.style.strokeDashoffset = 1 - Math.max(0, Math.min(1, p));
+    };
+    window.addEventListener('scroll', pas, { passive: true });
+    pas();
+  }
+
+  // broderiile (partials/broderie.php) se cos punct cu punct cand ajung pe ecran
+  // (motivele de la reperele din Istoric se cos cand se aprinde reperul, din CSS)
+  function initBroderii() {
+    var b = document.querySelectorAll('.broderie:not(.chrono__motiv)');
+    if (!b.length) return;
+    if (!('IntersectionObserver' in window) || reduceMotion()) { b.forEach(function (x) { x.classList.add('is-in'); }); return; }
+    var io = new IntersectionObserver(function (e) {
+      e.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('is-in'); io.unobserve(x.target); } });
+    }, { threshold: 0.25 });
+    b.forEach(function (x) { io.observe(x); });
+  }
+
+  // numele mare din subsol: literele cresc pana cand numele umple latimea ecranului, de la un capat la altul
+  function initWordmark() {
+    var el = document.querySelector('.footer__wordmark');
+    if (!el) return;
+    // (masuram la o marime mare, ca textul sa iasa sigur din cutie: scrollWidth arata atunci
+    // latimea lui reala; la o marime mica, pe ecrane late, scrollWidth era doar latimea cutiei)
+    var potriveste = function () {
+      el.style.setProperty('--wm-size', '1000px');
+      var w = el.scrollWidth;
+      if (w > el.clientWidth) el.style.setProperty('--wm-size', (1000 * el.clientWidth / w).toFixed(1) + 'px');
+    };
+    potriveste();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(potriveste);
+    var t;
+    window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(potriveste, 150); });
+  }
+
   function initVideo() {
     var player = document.querySelector('[data-video-player]');
     if (player && player.showModal) {
@@ -1449,8 +1752,8 @@
           setTimeout(function () { if (gate) gate.remove(); }, 600);
         };
         btn.disabled = true;
-        if (label) label.textContent = 'Se încarcă harta…';
-        frame.title = 'Harta: Muzeul Ianca';
+        if (label) label.textContent = T('Se încarcă harta…');
+        frame.title = T('Harta: Muzeul Ianca');
         frame.setAttribute('referrerpolicy', 'no-referrer-when-downgrade');
         frame.addEventListener('load', reveal);
         setTimeout(reveal, 6000); // daca nu vine raspuns, harta se arata oricum
@@ -1493,9 +1796,9 @@
     dlg.setAttribute('aria-label', 'Fotografii');
     dlg.innerHTML =
       '<figure class="lightbox__fig"><img class="lightbox__img" alt="" draggable="false"><figcaption class="lightbox__count" aria-live="polite"></figcaption></figure>' +
-      '<button type="button" class="lightbox__btn lightbox__close" aria-label="Închide"><svg><use href="#i-x"/></svg></button>' +
-      '<button type="button" class="lightbox__btn lightbox__prev" aria-label="Fotografia anterioară"><svg><use href="#i-arrow"/></svg></button>' +
-      '<button type="button" class="lightbox__btn lightbox__next" aria-label="Fotografia următoare"><svg><use href="#i-arrow"/></svg></button>';
+      '<button type="button" class="lightbox__btn lightbox__close" aria-label="' + T('Închide') + '"><svg><use href="#i-x"/></svg></button>' +
+      '<button type="button" class="lightbox__btn lightbox__prev" aria-label="' + T('Fotografia anterioară') + '"><svg><use href="#i-arrow"/></svg></button>' +
+      '<button type="button" class="lightbox__btn lightbox__next" aria-label="' + T('Fotografia următoare') + '"><svg><use href="#i-arrow"/></svg></button>';
     document.body.appendChild(dlg);
     var img = dlg.querySelector('.lightbox__img');
     var count = dlg.querySelector('.lightbox__count');
@@ -1567,30 +1870,254 @@
 
   /*
      Asistentul muzeului
-     deocamdata e doar fereastra, raspunsurile vor veni mai tarziu de la
-     modulul AI facut cu informatiile muzeului
+     deocamdata e doar fereastra, cu mesajul ca asistentul e in lucru si
+     campul oprit; raspunsurile vor veni mai tarziu de la modulul AI facut
+     cu informatiile muzeului (atunci se scoate disabled din index.php)
+  */
+  // lista de limbi din bara de sus se inchide la clic in afara ei sau la Escape
+  function initLangs() {
+    var d = document.querySelector('[data-langs]');
+    if (!d) return;
+    document.addEventListener('click', function (e) { if (d.open && !d.contains(e.target)) d.open = false; });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && d.open) { d.open = false; d.querySelector('summary').focus(); }
+    });
+  }
+
+  /*
+     Asistentul „Întreabă muzeul”
+     - butonul din dreapta jos deschide/inchide fereastra (Esc o inchide)
+     - intrebarea pleaca la index.php/asistent; raspunsul vine bucata cu bucata
+       si se scrie in bula pe masura ce soseste; pana atunci apar trei puncte
+     - sub raspuns: butoanele „du-ma acolo” spre locul exact (sectiune, tur, inventar)
+     - conversatia se pastreaza pe durata vizitei (sessionStorage), ca dupa un
+       buton care schimba pagina sa poti continua de unde ai ramas
   */
   function initAi() {
     var fab = document.querySelector('.ai-fab');
     var panel = document.querySelector('.ai-panel');
     if (!fab || !panel) return;
     var close = panel.querySelector('.ai-panel__close');
+    var CHEIE = 'mi-ai-' + (root.getAttribute('lang') || 'ro').slice(0, 2);
     var set = function (open) {
       panel.classList.toggle('is-open', open);
       fab.setAttribute('aria-expanded', open ? 'true' : 'false');
-      if (open) { var inp = panel.querySelector('input'); if (inp) setTimeout(function () { inp.focus(); }, 200); }
+      try { sessionStorage.setItem(CHEIE + '-deschis', open ? '1' : ''); } catch (e) {}
+      if (open) {
+        var inp = panel.querySelector('input:not([disabled])') || close;
+        if (inp) setTimeout(function () { inp.focus(); }, 200);
+        var lg = panel.querySelector('[data-ai-log]');
+        if (lg) lg.scrollTop = lg.scrollHeight;
+      }
     };
     fab.addEventListener('click', function () { set(!panel.classList.contains('is-open')); });
     if (close) close.addEventListener('click', function () { set(false); fab.focus(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && panel.classList.contains('is-open')) { set(false); fab.focus(); } });
-    var form = panel.querySelector('form');
-    if (form) form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var inp = form.querySelector('input');
-      var msg = panel.querySelector('.ai-panel__msg');
-      if (!inp.value.trim()) { inp.focus(); return; }
-      msg.textContent = 'Mulțumim! Asistentul virtual al muzeului va fi disponibil în curând. Până atunci, ne găsiți la 0723 609 033.';
+
+    var form = panel.querySelector('[data-ai-form]');
+    var log = panel.querySelector('[data-ai-log]');
+    if (!form || !log || !window.fetch || !window.TextDecoder) return;
+    var inp = form.querySelector('input[name="intrebare"]');
+    var trimite = form.querySelector('button[type="submit"]');
+    var chips = log.querySelector('[data-ai-chips]');
+    var istoric = [];
+    var ocupat = false;
+    var jos = function () { log.scrollTop = log.scrollHeight; };
+
+    // o bula de mesaj (bot sau vizitator)
+    var bula = function (cine, text) {
+      var m = document.createElement('div');
+      m.className = 'ai-msg ai-msg--' + cine;
+      var b = document.createElement('div');
+      b.className = 'ai-msg__bubble';
+      b.textContent = text || '';
+      m.appendChild(b);
+      log.appendChild(m);
+      jos();
+      return b;
+    };
+    // cele trei puncte cat timp se cauta raspunsul
+    var puncte = function (b) {
+      b.textContent = '';
+      var t = document.createElement('span');
+      t.className = 'ai-typing';
+      t.setAttribute('role', 'status');
+      t.innerHTML = '<i></i><i></i><i></i>';
+      var s = document.createElement('span');
+      s.className = 'ai-typing__txt';
+      s.textContent = T('Caut în informațiile muzeului');
+      b.appendChild(t);
+      b.appendChild(s);
+    };
+    // butoanele „du-ma acolo”; locurile exacte (tur, inventar, sectiune) sunt scoase in evidenta
+    var butoane = function (surse) {
+      if (!surse || !surse.length) return;
+      var ul = document.createElement('ul');
+      ul.className = 'ai-go';
+      ul.setAttribute('aria-label', T('Pagini folosite'));
+      surse.forEach(function (s) {
+        var li = document.createElement('li');
+        var a = document.createElement('a');
+        a.href = s.adresa;
+        a.className = s.loc ? '' : 'is-page';
+        a.textContent = s.titlu;
+        a.insertAdjacentHTML('beforeend', '<svg aria-hidden="true"><use href="#i-arrow"/></svg>');
+        li.appendChild(a);
+        ul.appendChild(li);
+      });
+      log.appendChild(ul);
+      jos();
+    };
+    // modelul mai repeta uneori numele butonului singur pe un rand: il scoatem
+    // si daca n-a venit niciun buton, scoatem fraza „Te pot duce acolo: apasa …” (ar trimite la un buton care nu exista)
+    var duce = T('Te pot duce acolo: apasă').split(':')[0];
+    var curata = function (t, faraButoane) {
+      // fraza „Te pot duce acolo” o singura data (butoanele de dedesubt le arata pe toate)
+      var vazut = false;
+      t = t.split('\n').filter(function (r) {
+        if (/^\s*«[^»]+»\s*$/.test(r)) return false;
+        if (r.trim().indexOf(duce) === 0) { if (vazut) return false; vazut = true; }
+        return true;
+      }).join('\n');
+      // eticheta interna din instructiuni („BUTOANE: …”) nu are ce cauta in raspuns
+      // (si „Butoane:”, „Butoane disponibile:” la sfarsitul raspunsului)
+      t = t.replace(/\s*BUTOANE\b[^\n]*/g, '').replace(/\s*\bButoane\b[^\n.!?]*:?\s*$/i, '');
+      // nici titlurile fragmentelor puse intre paranteze drepte („[Noaptea Muzeelor…]”)
+      t = t.replace(/\s*\[[^\]\n]{2,140}\]/g, '');
+      var i = t.indexOf(duce);
+      if (faraButoane) {
+        if (i > 0) t = t.slice(0, i);
+      } else if (i >= 0) {
+        // dupa formula („… apasă «X» mai jos.”) nu mai urmeaza nimic: restul ar fi alte butoane insirate
+        var inchis = t.indexOf('»', i);
+        if (inchis > 0) {
+          var rest = t.slice(inchis + 1);
+          var jos = T('mai jos.');
+          var m = rest.match(/^\s*([^«\n]{0,20}?[.!])/);
+          t = t.slice(0, inchis + 1) + (rest.trim().indexOf(jos) === 0 ? ' ' + jos : (m ? m[1] : '.'));
+        }
+      }
+      return t.trim();
+    };
+    var mesaje = [];
+    var salveaza = function () {
+      try { sessionStorage.setItem(CHEIE, JSON.stringify({ istoric: istoric, mesaje: mesaje.slice(-20) })); } catch (e) {}
+    };
+
+    // conversatia de pe pagina de dinainte (din aceeasi vizita)
+    try {
+      var vechi = JSON.parse(sessionStorage.getItem(CHEIE) || 'null');
+      if (vechi && vechi.mesaje && vechi.mesaje.length) {
+        istoric = vechi.istoric || [];
+        mesaje = vechi.mesaje;
+        if (chips) chips.remove();
+        chips = null;
+        mesaje.forEach(function (m) { bula(m.cine, m.text); if (m.surse) butoane(m.surse); });
+        if (sessionStorage.getItem(CHEIE + '-deschis') === '1') set(true);
+      }
+    } catch (e) {}
+
+    var intreaba = function (q) {
+      if (!q || ocupat) { inp.focus(); return; }
+      ocupat = true;
+      trimite.disabled = true;
+      if (chips) { chips.remove(); chips = null; }
+      bula('user', q);
+      mesaje.push({ cine: 'user', text: q });
+      var r = bula('bot', '');
+      puncte(r);
+      var data = new FormData(form);
+      data.set('intrebare', q);
+      data.append('istoric', JSON.stringify(istoric.slice(-6)));
       inp.value = '';
+      var text = '';
+      var surse = [];
+      /*
+         Scrisul pe ecran: textul venit de la model se strange intr-o rezerva si apare
+         cu viteza constanta (mai repede cand rezerva e mare), ca o masina de scris lina,
+         nu in smucituri. Punctele „se gandeste” raman pana se strang primele cuvinte.
+      */
+      var aratat = 0;
+      var venitTot = false;
+      var pornit = false;
+      var tinta = function () {
+        var t = curata(text, !surse.length);
+        // fraza „Te pot duce acolo: apasă «X»” doar daca X chiar e unul dintre butoanele de dedesubt
+        var m = t.match(/«([^»]+)»/);
+        var i = t.indexOf(duce);
+        if (m && i >= 0 && !surse.some(function (s) { return s.titlu === m[1]; })) t = t.slice(0, i).trim();
+        return t;
+      };
+      // cand tabul e ascuns, browserul nu mai deseneaza (requestAnimationFrame sta pe loc):
+      // atunci mergem cu un ceas obisnuit si aratam tot textul deodata, ca raspunsul sa nu ramana blocat
+      var urm = function () { if (document.hidden) setTimeout(scrie, 250); else requestAnimationFrame(scrie); };
+      var scrie = function () {
+        var t = tinta();
+        if (!pornit) {
+          if (t.length < 40 && !venitTot) { urm(); return; }
+          pornit = true;
+        }
+        if (aratat > t.length) aratat = t.length;
+        var rest = t.length - aratat;
+        aratat += reduceMotion() || document.hidden ? rest : Math.max(1, Math.min(rest, Math.ceil(rest / 40), 6));
+        r.textContent = t.slice(0, aratat);
+        jos();
+        if (aratat < t.length || !venitTot) urm();
+        else gata();
+      };
+      var final = function () { venitTot = true; };
+      urm();
+      // semnatura raspunsului (de la server): fara ea, raspunsul nu e luat in seama la intrebarea urmatoare
+      var semn = '';
+      var gata = function () {
+        var brut = text;
+        text = tinta();
+        if (!text) text = T('Momentan nu pot răspunde. Încercați din nou puțin mai târziu.');
+        r.textContent = text;
+        butoane(surse);
+        // in istoric merge textul exact primit de la server (semnatura e pe el), nu cel curatat pentru ecran
+        istoric.push({ rol: 'user', text: q });
+        if (semn) istoric.push({ rol: 'assistant', text: brut, semn: semn });
+        mesaje.push({ cine: 'bot', text: text, surse: surse });
+        salveaza();
+        ocupat = false;
+        trimite.disabled = false;
+        jos();
+      };
+      // daca nu vine nimic in 2 minute (legatura cazuta), renuntam si aratam mesajul de rezerva
+      var ctl = window.AbortController ? new AbortController() : null;
+      var ceas = setTimeout(function () { if (ctl) ctl.abort(); final(); }, 120000);
+      fetch(form.action, { method: 'POST', body: data, credentials: 'same-origin', signal: ctl ? ctl.signal : undefined }).then(function (res) {
+        var rd = res.body.getReader();
+        var dec = new TextDecoder();
+        var buf = '';
+        var pas = function () {
+          return rd.read().then(function (x) {
+            if (x.done) { clearTimeout(ceas); final(); return; }
+            buf += dec.decode(x.value, { stream: true });
+            var parti = buf.split('\n\n');
+            buf = parti.pop();
+            parti.forEach(function (p) {
+              if (p.indexOf('data: ') !== 0) return;
+              var d; try { d = JSON.parse(p.slice(6)); } catch (err) { return; }
+              if (d.t) text += d.t;
+              if (d.surse) surse = d.surse;
+              if (d.semn) semn = d.semn;
+              // serverul a oprit raspunsul (de exemplu modelul incepea sa-si scrie instructiunile): il inlocuim tot
+              if (d.inlocuieste) { text = d.inlocuieste; surse = []; aratat = 0; }
+            });
+            return pas();
+          });
+        };
+        return pas();
+      }).catch(function () { clearTimeout(ceas); final(); });
+    };
+
+    form.addEventListener('submit', function (e) { e.preventDefault(); intreaba(inp.value.trim()); });
+    // sugestiile: un clic pune intrebarea
+    log.addEventListener('click', function (e) {
+      var c = e.target.closest('[data-ai-chip]');
+      if (c) intreaba(c.textContent.trim());
     });
   }
 
@@ -1656,14 +2183,22 @@
     initTour();
     initGallery();
     initModels();
-    initEmbeds();
     initTilt();
     initJump();
     initChrono();
     initRadio();
     initVideo();
+    initCinema();
+    initScrisori();
+    initContact();
+    initTraseu();
+    initWordmark();
+    initBroderii();
+    initToTop();
+    initInventar();
     initMapGate();
     initLightbox();
     initAi();
+    initLangs();
   });
 })();

@@ -9,6 +9,8 @@
 
 defined('_JEXEC') or die;
 
+require_once JPATH_THEMES . '/muzeulianca/partials/limba.php';
+
 use Joomla\CMS\Factory;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Router\Route;
@@ -22,6 +24,8 @@ $app = Factory::getApplication();
 $app->set('muzeulianca.ownHead', true);
 
 $item = $this->item;
+// in alta limba decat romana: titlul si textul tradus automat, daca exista (partials/limba.php)
+mi_articol($item);
 $e    = static fn ($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
 $img  = static function ($path) {
 	if (!$path) {
@@ -67,14 +71,14 @@ $photos = [];
 if (preg_match('#<div class="ev-galerie"[^>]*>(.*?)</div>#s', $text, $gal)) {
 	preg_match_all('#<a[^>]+href="([^"]+)"[^>]*>\s*<img[^>]*?alt="([^"]*)"#s', $gal[1], $found, PREG_SET_ORDER);
 	foreach ($found as $p) {
-		$photos[] = ['src' => $img(html_entity_decode($p[1])), 'alt' => html_entity_decode($p[2], ENT_QUOTES, 'UTF-8')];
+		$photos[] = ['src' => $img(html_entity_decode($p[1])), 'alt' => (static fn ($a) => preg_match('/[ăâîșțşţ]/u', $a) ? mi_text($a) : $a)(html_entity_decode($p[2], ENT_QUOTES, 'UTF-8'))]; // descrierea ramasa in romana se traduce ca text separat
 	}
 	if ($photos) {
 		$text = str_replace($gal[0], '', $text);
 	}
 }
 
-$statusLabel = ['viitor' => 'Urmează', 'acum' => 'În desfășurare', 'trecut' => 'Eveniment realizat'];
+$statusLabel = ['viitor' => mi_t('Urmează'), 'acum' => mi_t('În desfășurare'), 'trecut' => mi_t('Eveniment realizat')];
 $lunaLung    = ['ianuarie', 'februarie', 'martie', 'aprilie', 'mai', 'iunie', 'iulie', 'august', 'septembrie', 'octombrie', 'noiembrie', 'decembrie'];
 
 $navLink = static function ($it, string $dir, string $label) use ($e, $size) {
@@ -96,18 +100,18 @@ $navLink = static function ($it, string $dir, string $label) use ($e, $size) {
 <article class="evd evd--<?php echo $cur ? $cur->status : 'trecut'; ?>" data-evd>
 	<header class="evd-head">
 		<div class="wrap">
-			<a class="evd-back" href="<?php echo $e($back); ?>"><svg aria-hidden="true"><use href="#i-arrow"/></svg>Toate evenimentele</a>
+			<a class="evd-back" href="<?php echo $e($back); ?>"><svg aria-hidden="true"><use href="#i-arrow"/></svg><?php echo mi_t('Toate evenimentele'); ?></a>
 			<h1 class="evd-title"><?php echo $e($item->title); ?></h1>
 			<?php if ($cur) : ?>
 				<p class="evd-meta">
 					<span class="evd-chip evd-chip--<?php echo $cur->status; ?>"><?php echo $statusLabel[$cur->status]; ?></span>
 					<span><svg aria-hidden="true"><use href="#i-cal"/></svg><time datetime="<?php echo $cur->start->format($cur->monthOnly ? 'Y-m' : 'Y-m-d'); ?>"><?php echo $e($cur->dateLong); ?></time></span>
 					<?php if ($cur->hasTime) : ?><span><svg aria-hidden="true"><use href="#i-clock"/></svg>ora <?php echo $cur->start->format('H:i'); ?></span><?php endif; ?>
-					<?php if ($cur->status === 'acum' && $cur->end->format('Y-m-d') !== $cur->start->format('Y-m-d')) : ?><span>până pe <?php echo $e($cur->end->format('j') . ' ' . $lunaLung[(int) $cur->end->format('n') - 1]); ?></span><?php endif; ?>
-					<?php if ($tparams->get('adresa')) : ?><span><svg aria-hidden="true"><use href="#i-pin"/></svg><?php echo $e($tparams->get('adresa')); ?></span><?php endif; ?>
+					<?php if ($cur->status === 'acum' && $cur->end->format('Y-m-d') !== $cur->start->format('Y-m-d')) : ?><span><?php echo mi_t('până pe'); ?> <?php echo $e($cur->end->format('j') . ' ' . $lunaLung[(int) $cur->end->format('n') - 1]); ?></span><?php endif; ?>
+					<?php if ($tparams->get('adresa')) : ?><span><svg aria-hidden="true"><use href="#i-pin"/></svg><?php echo $e(mi_param($tparams, 'adresa')); ?></span><?php endif; ?>
 				</p>
 				<?php if ($cur->status === 'viitor') : ?>
-					<div class="countdown" data-countdown="<?php echo $cur->start->format(DATE_ATOM); ?>" aria-label="Timp rămas până la eveniment">
+					<div class="countdown" data-countdown="<?php echo $cur->start->format(DATE_ATOM); ?>" aria-label="<?php echo mi_t('Timp rămas până la eveniment'); ?>">
 						<div><strong data-d>0</strong><span>zile</span></div>
 						<div><strong data-h>00</strong><span>ore</span></div>
 						<div><strong data-m>00</strong><span>min</span></div>
@@ -121,7 +125,7 @@ $navLink = static function ($it, string $dir, string $label) use ($e, $size) {
 	<?php if ($photo) : ?>
 		<div class="wrap">
 			<figure class="evd-photo develop">
-				<a href="<?php echo $e($photo); ?>" data-lightbox aria-label="Mărește fotografia"><img src="<?php echo $e($photo); ?>"<?php echo $size($photo); ?> alt="<?php echo $e($photoAlt); ?>" fetchpriority="high"></a>
+				<a href="<?php echo $e($photo); ?>" data-lightbox aria-label="<?php echo mi_t('Mărește fotografia'); ?>"><img src="<?php echo $e($photo); ?>"<?php echo $size($photo); ?> alt="<?php echo $e($photoAlt); ?>" fetchpriority="high"></a>
 				<?php if ($nr) : ?><span class="evc__nr" aria-hidden="true">N° <?php echo str_pad((string) $nr, 2, '0', STR_PAD_LEFT); ?></span><?php endif; ?>
 			</figure>
 		</div>
@@ -135,11 +139,11 @@ $navLink = static function ($it, string $dir, string $label) use ($e, $size) {
 		</div>
 
 		<?php if ($photos) : ?>
-			<aside class="evd-photos" aria-label="Fotografii de la eveniment">
-				<p class="evd-photos__label">Fotografii de la eveniment<span><?php echo count($photos) === 1 ? '1 fotografie' : count($photos) . ' fotografii'; ?></span></p>
+			<aside class="evd-photos" aria-label="<?php echo mi_t('Fotografii de la eveniment'); ?>">
+				<p class="evd-photos__label"><?php echo mi_t('Fotografii de la eveniment'); ?><span><?php echo count($photos) === 1 ? '1 ' . mi_t('fotografie') : count($photos) . ' ' . mi_t('fotografii'); ?></span></p>
 				<div class="evd-photos__grid">
 					<?php foreach ($photos as $k => $p) : ?>
-						<a class="evd-photos__item develop" href="<?php echo $e($p['src']); ?>" data-lightbox aria-label="Mărește fotografia <?php echo $k + 2; ?>"><img src="<?php echo $e($p['src']); ?>"<?php echo $size($p['src']); ?> alt="<?php echo $e($p['alt']); ?>" loading="lazy" decoding="async"></a>
+						<a class="evd-photos__item develop" href="<?php echo $e($p['src']); ?>" data-lightbox aria-label="<?php echo mi_t('Mărește fotografia'); ?> <?php echo $k + 2; ?>"><img src="<?php echo $e($p['src']); ?>"<?php echo $size($p['src']); ?> alt="<?php echo $e($p['alt']); ?>" loading="lazy" decoding="async"></a>
 					<?php endforeach; ?>
 				</div>
 			</aside>
@@ -147,9 +151,9 @@ $navLink = static function ($it, string $dir, string $label) use ($e, $size) {
 	</div>
 
 	<?php if ($older || $newer) : ?>
-		<nav class="wrap evd-nav" aria-label="Alte evenimente">
-			<?php echo $navLink($older, 'prev', 'Evenimentul anterior'); ?>
-			<?php echo $navLink($newer, 'next', 'Evenimentul următor'); ?>
+		<nav class="wrap evd-nav" aria-label="<?php echo mi_t('Alte evenimente'); ?>">
+			<?php echo $navLink($older, 'prev', mi_t('Evenimentul anterior')); ?>
+			<?php echo $navLink($newer, 'next', mi_t('Evenimentul următor')); ?>
 		</nav>
 	<?php endif; ?>
 </article>

@@ -12,6 +12,8 @@
 
 defined('_JEXEC') or die;
 
+require_once JPATH_THEMES . '/muzeulianca/partials/limba.php';
+
 return static function ($params): array {
 	$zile  = ['Luni', 'Marți', 'Miercuri', 'Joi', 'Vineri', 'Sâmbătă', 'Duminică'];
 	$cheie = static fn (string $s) => strtr(mb_strtolower(trim($s)), ['ă' => 'a', 'â' => 'a', 'î' => 'i', 'ș' => 's', 'ş' => 's', 'ț' => 't', 'ţ' => 't']);
@@ -31,12 +33,15 @@ return static function ($params): array {
 		$scris[$cheie($zi)] = $ore;
 	}
 
+	// "zi" ramane in romana (asa e scris in setari); "nume" e ziua in limba paginii, pentru afisare
+	$nume = mi_zile();
 	$orar = [];
-	foreach ($zile as $zi) {
+	foreach ($zile as $i => $zi) {
 		$ore = $scris[$cheie($zi)] ?? '';
 		preg_match('/(\d{1,2})[:.](\d{2})\s*[-–]\s*(\d{1,2})[:.](\d{2})/u', $ore, $m);
 		$orar[] = [
 			'zi'      => $zi,
+			'nume'    => $nume[$i] ?? $zi,
 			'deschis' => $m ? sprintf('%02d:%s', $m[1], $m[2]) : null,
 			'inchis'  => $m ? sprintf('%02d:%s', $m[3], $m[4]) : null,
 		];

@@ -11,6 +11,8 @@
 
 defined('_JEXEC') or die;
 
+require_once JPATH_THEMES . '/muzeulianca/partials/limba.php';
+
 $e = static fn ($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
 
 // nivelul de baza al meniului, de obicei 1
@@ -48,7 +50,8 @@ $chev = '<svg class="nav__chev" aria-hidden="true"><use href="#i-chev"/></svg>';
 	}
 
 	// linkul (separatoarele si titlurile de grup nu au)
-	$title  = $item->title;
+	// titlul in limba paginii (tradus automat, vezi partials/limba.php)
+	$title  = mi_tr('meniu', (int) $item->id, 'title', $item->title);
 	$href   = in_array($item->type, ['separator', 'heading'], true) ? '' : $item->flink;
 	$target = $href !== '' && (int) $item->browserNav === 1 ? ' target="_blank" rel="noopener"' : '';
 	$aria   = $isCurrent ? ' aria-current="page"' : '';

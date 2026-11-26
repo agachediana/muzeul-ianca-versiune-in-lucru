@@ -35,9 +35,16 @@ $cat   = (int) $one("SELECT id FROM #__categories WHERE alias = 'articole-istori
 $user  = (int) $one('SELECT id FROM #__users ORDER BY id LIMIT 1');
 $stage = (int) $one('SELECT id FROM #__workflow_stages WHERE `default` = 1 AND workflow_id = 1');
 $tur   = 'https://turvirtual.muzeulianca.ro/media/';
+// poza cu latimea si inaltimea ei, in felul in care le citeste Joomla (asa pagina nu mai sare la incarcare)
+$cuMarime = static function (string $img): string {
+	$i = @getimagesize(JPATH_BASE . '/' . $img);
+
+	return $i ? $img . '#joomlaImage://local-images/' . $img . '?width=' . $i[0] . '&height=' . $i[1] : $img;
+};
 
 // interviurile: titlul, o propozitie de prezentare, coperta si videoclipul de pe serverul turului
-$video = static fn (string $fisier, string $text) => '<p class="video-poveste"><a class="video-link" href="' . $tur . $fisier . '">' . $text . '</a></p>';
+// durata e citita din fisierul video de pe serverul turului (minute:secunde)
+$video = static fn (string $fisier, string $text, string $durata = '') => '<p class="video-poveste"><a class="video-link" href="' . $tur . $fisier . '"' . ($durata ? ' data-durata="' . $durata . '"' : '') . '>' . $text . ($durata ? ' (' . $durata . ')' : '') . '</a></p>';
 $scrisoare = [
 	'Călătoria nu are sens, până când nu ajungi la destinație. Abia atunci când partea activă a vieții mele s-a încheiat, m-am găsit în situația de a mă uita înapoi, pentru a rememora o parte din evenimentele care m-au marcat. Am lucrat la Ianca în perioada 1983-1987, fiind comandantul unității de aviație.',
 	'Am găsit aici militari care m-au ajutat să-mi conturez personalitatea și cărora le port o mare prețuire; același sentiment îl am față de oamenii locului, pe care i-am cunoscut ca fiind hotărâți, destoinici și foarte curajoși.',
@@ -54,17 +61,17 @@ $povesti = [
 			. implode('', array_map(static fn ($r) => '<p>' . $e($r) . '</p>', $scrisoare))
 			. '<p><em>Gl. av. (r) Constantin Gheorghe, București, 30 decembrie 2021</em></p></blockquote>'],
 	['alias' => 'interviu-dr-brindusa-ilie', 'titlu' => 'Interviu cu dr. Brîndușa Ilie', 'img' => 'images/muzeu/povesti/dr-brindusa-ilie.jpg',
-		'text' => '<p>Dr. Brîndușa Ilie, muzeograf la Secția Etnografie a Muzeului Brăilei „Carol I”, a coordonat sprijinul de specialitate pentru casa țărănească strămutată în curtea muzeului.</p>' . $video('video_6C7B2F4C_77B0_CA4F_41DD_5B38B354F0BF_en.mp4', 'Vezi interviul')],
+		'text' => '<p>Dr. Brîndușa Ilie, muzeograf la Secția Etnografie a Muzeului Brăilei „Carol I”, a coordonat sprijinul de specialitate pentru casa țărănească strămutată în curtea muzeului.</p>' . $video('video_6C7B2F4C_77B0_CA4F_41DD_5B38B354F0BF_en.mp4', 'Vezi interviul', '4:16')],
 	['alias' => 'interviu-preotul-paroh', 'titlu' => 'Interviu cu preotul paroh', 'img' => 'images/muzeu/povesti/preotul-paroh.jpg',
-		'text' => '<p>Preotul paroh din Ianca, filmat în fața casei țărănești a muzeului.</p>' . $video('video_572AE40A_76D0_7DCB_41DC_3BF31B13A919_en.mp4', 'Vezi interviul')],
+		'text' => '<p>Preotul paroh din Ianca, filmat în fața casei țărănești a muzeului.</p>' . $video('video_572AE40A_76D0_7DCB_41DC_3BF31B13A919_en.mp4', 'Vezi interviul', '2:53')],
 	['alias' => 'interviu-col-gaju', 'titlu' => 'Interviu cu col. Gaju', 'img' => 'images/muzeu/povesti/col-gaju.jpg',
-		'text' => '<p>Un interviu din turul virtual al Muzeului Ianca.</p>' . $video('video_573F7DD0_76B3_CE57_41C9_CFF98B67CD14_en.mp4', 'Vezi interviul')],
+		'text' => '<p>Un interviu din turul virtual al Muzeului Ianca.</p>' . $video('video_573F7DD0_76B3_CE57_41C9_CFF98B67CD14_en.mp4', 'Vezi interviul', '3:20')],
 	['alias' => 'interviu-comandor-dorin-ilie', 'titlu' => 'Interviu cu comandorul (r) aviator Dorin Ilie', 'img' => 'images/muzeu/povesti/comandor-dorin-ilie.jpg',
-		'text' => '<p>Comandorul (r) aviator Dorin Ilie, fost comandant la Ianca și membru al Asociației „Muzeul” Ianca.</p>' . $video('video_107F3AF9_012D_DB71_4157_082241E6480A_en.mp4', 'Vezi interviul')],
+		'text' => '<p>Comandorul (r) aviator Dorin Ilie, fost comandant la Ianca și membru al Asociației „Muzeul” Ianca.</p>' . $video('video_107F3AF9_012D_DB71_4157_082241E6480A_en.mp4', 'Vezi interviul', '10:37')],
 	['alias' => 'muzeul-ianca-la-tvr-3', 'titlu' => 'Muzeul Ianca la TVR 3', 'img' => 'images/muzeu/povesti/tvr3-cantec-si-poveste.jpg',
-		'text' => '<p>Prezentarea muzeului făcută de prof. Ion Bărbuceanu în emisiunea „Cântec și poveste” de la TVR 3.</p>' . $video('video_5FAC84CF_7D70_5E49_41C1_1174691096B2_en.mp4', 'Vezi emisiunea')],
+		'text' => '<p>Prezentarea muzeului făcută de prof. Ion Bărbuceanu în emisiunea „Cântec și poveste” de la TVR 3.</p>' . $video('video_5FAC84CF_7D70_5E49_41C1_1174691096B2_en.mp4', 'Vezi emisiunea', '6:45')],
 	['alias' => 'film-muzeul-ianca-ion-barbuceanu', 'titlu' => 'Film: Muzeul Ianca și prof. Ion M. Bărbuceanu', 'img' => 'images/muzeu/povesti/film-ion-barbuceanu.jpg',
-		'text' => '<p>Un film despre muzeu și despre fondatorul lui. Filmul e mare (aproape 1,2 GB) și pornește după ce apeși pe el.</p>' . $video('video_171F9188_012C_A99F_4123_F2CF3E1BDA20_en.mp4', 'Vezi filmul')],
+		'text' => '<p>Un film despre muzeu și despre fondatorul lui. Filmul e mare (aproape 1,2 GB) și pornește după ce apeși pe el.</p>' . $video('video_171F9188_012C_A99F_4123_F2CF3E1BDA20_en.mp4', 'Vezi filmul', '7:01')],
 ];
 
 foreach ($povesti as $k => $p) {
@@ -78,7 +85,7 @@ foreach ($povesti as $k => $p) {
 	$t->bind([
 		'title' => $p['titlu'], 'alias' => $p['alias'], 'introtext' => $p['text'], 'fulltext' => '', 'catid' => $cat, 'state' => 1,
 		'access' => 1, 'language' => '*', 'publish_up' => $data,
-		'images' => json_encode(['image_intro' => $p['img'], 'image_intro_alt' => $p['titlu'], 'image_fulltext' => $p['img'], 'image_fulltext_alt' => $p['titlu']], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE),
+		'images' => json_encode(['image_intro' => $cuMarime($p['img']), 'image_intro_alt' => $p['titlu'], 'image_fulltext' => $cuMarime($p['img']), 'image_fulltext_alt' => $p['titlu']], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE),
 	] + ($id ? [] : ['created' => $data, 'created_by' => $user, 'urls' => '{}', 'attribs' => '{}', 'metadata' => '{}', 'metakey' => '', 'metadesc' => '']));
 	if (!$t->check() || !$t->store()) {
 		exit('EROARE ' . $p['titlu'] . ': ' . $t->getError() . "\n");

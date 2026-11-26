@@ -1,0 +1,33 @@
+# Securitatea site-ului pe server (Apache)
+# Se adauga in fisierul .htaccess din radacina site-ului, langa viteza.htaccess, la lansare.
+# - anteturi de siguranta: site-ul nu poate fi pus intr-o alta pagina (impotriva paginilor
+#   capcana), browserul nu ghiceste tipul fisierelor, fara acces la camera/microfon/locatie,
+#   iar odata ce site-ul are HTTPS, browserul il foloseste mereu (HSTS)
+# - fisierele care nu trebuie trimise niciodata unui vizitator (setari, copii de rezerva,
+#   jurnale, baze de date exportate) sunt blocate
+# - fara liste cu fisierele dintr-un folder
+# Daca serverul da eroarea 500 dupa adaugare, gazduirea nu permite „Options”: se sterge acel rand.
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  Header always set Strict-Transport-Security "max-age=31536000" "expr=%{HTTPS} == 'on'"
+  Header always unset X-Powered-By
+  Header unset X-Powered-By
+</IfModule>
+
+<FilesMatch "(\.(sql|bak|old|orig|log|sh|dist|swp|jpa)|~)$">
+  Require all denied
+</FilesMatch>
+# fisierele asistentului din tmp (amprentele IP pentru limita de intrebari, starea modelului)
+<FilesMatch "^(muzeu-model-.*\.json|ip-.*\.json|loc-\d+\.lock)$">
+  Require all denied
+</FilesMatch>
+<FilesMatch "^(configuration\.php|\.git.*|\.env|composer\.(json|lock)|package(-lock)?\.json|htaccess\.txt|web\.config\.txt)$">
+  Require all denied
+</FilesMatch>
+
+Options -Indexes

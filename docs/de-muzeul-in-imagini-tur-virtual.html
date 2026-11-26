@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="de-DE" dir="ltr" class="no-js">
+<head>
+	<meta name="robots" content="noindex, nofollow">
+	<script>if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }</script>
+		<script>try { ['contrast', 'links', 'readable', 'spacing', 'motion', 'cursor', 'guide', 'focus', 'gray'].forEach(function (k) { var v = localStorage.getItem('mi-' + k); if (v) document.documentElement.setAttribute('data-' + k, v); }); var f = localStorage.getItem('mi-fs'); if (f) document.documentElement.style.setProperty('--fs-scale', f); } catch (e) {}</script>
+				<script>window.MI_T = {"Pauză":"Pause","Continuă":"Fortsetzen","Viteza vocii: ":"Sprechtempo: ","normală":"normal","mai rar":"langsamer","mai repede":"schneller","Am terminat de citit pagina.":"Ich habe die Seite zu Ende gelesen.","Browserul nu are o voce românească instalată; citesc cu vocea lui implicită.":"Ihr Browser hat keine deutsche Stimme installiert; ich lese mit seiner Standardstimme.","Închide":"Schließen","Te pot duce acolo: apasă":"Ich kann Sie dorthin bringen: Drücken Sie","mai jos.":"unten.","Caut în informațiile muzeului":"Ich suche in den Informationen des Museums","Momentan nu pot răspunde. Încercați din nou puțin mai târziu.":"Ich kann gerade nicht antworten. Bitte versuchen Sie es etwas später noch einmal.","Pagini folosite":"Verwendete Seiten","Se încarcă harta…":"Karte wird geladen…","Harta: Museum Ianca":"Karte: Museum Ianca","Deschis acum · până la ":"Jetzt geöffnet · bis ","Închis acum · deschidem azi la ":"Jetzt geschlossen · wir öffnen heute um ","Închis acum · deschidem ":"Jetzt geschlossen · wir öffnen ","mâine":"morgen"," la ":" um ","Trage cu mouse-ul sau cu degetul ca să te uiți în jur":"Mit Maus oder Finger ziehen, um sich umzusehen","Închide și întoarce-te la pagină":"Schließen und zur Seite zurückkehren","Se încarcă…":"Wird geladen…","Înapoi la Acasă":"Zurück zur Startseite","Fereastră mare":"Großes Fenster","1 obiect găsit":"1 Objekt gefunden"," obiecte găsite":" Objekte gefunden","Se afișează: ":"Angezeigt: ","Fotografia anterioară":"Vorheriges Foto","Fotografia următoare":"Nächstes Foto","Pornește":"Abspielen","Cu drag,":"Herzliche Grüße,","Scanare 3D":"3D-Scan","scanare 3D":"3D-Scan"};</script>
+		<meta charset="utf-8">
+	<meta name="author" content="Agache Diana">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta property="og:type" content="article">
+	<meta property="og:site_name" content="Museum Ianca">
+	<meta property="og:locale" content="de_DE">
+	<meta property="og:title" content="Virtueller Rundgang – Museum Ianca">
+	<meta property="og:description" content="Turul virtual al Museum Ianca: cele patru corpuri ale muzeului, de vizitat de oriunde.">
+	<meta property="og:url" content="https://agachediana.github.io/muzeul-ianca-versiune-in-lucru/de-muzeul-in-imagini-tur-virtual.html">
+	<meta property="og:image" content="https://agachediana.github.io/muzeul-ianca-versiune-in-lucru/assets/arta.jpg">
+	<meta name="description" content="Turul virtual al Museum Ianca: cele patru corpuri ale muzeului, de vizitat de oriunde.">
+	<meta name="generator" content="Joomla! - Open Source Content Management">
+	<title>Virtueller Rundgang – Museum Ianca</title>
+	<link href="assets/favicon-32.png" rel="icon" type="image/png" sizes="32x32">
+	<link href="assets/favicon-48.png" rel="icon" type="image/png" sizes="48x48">
+	<link href="assets/icon-192.png" rel="icon" type="image/png" sizes="192x192">
+	<link href="assets/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180">
+
+	<link href="assets/fonts.min.css?2.0.0" rel="stylesheet">
+	<link href="assets/template.min.css?2.9.26" rel="stylesheet">
+	<link href="assets/joomla-alert.min.css?0.4.1" rel="stylesheet">
+
+	<script src="assets/gsap.min.js?3.12.5" defer></script>
+	<script src="assets/ScrollTrigger.min.js?3.12.5" defer></script>
+	<script src="assets/template.min.js?2.9.26" defer></script>
+	<script type="application/json" class="joomla-script-options new">{"joomla.jtext":{"ERROR":"Fehler","MESSAGE":"Nachricht","NOTICE":"Hinweis","WARNING":"Warnung","SUCCESS":"Erfolg","JCLOSE":"Schließen","JOK":"OK","JOPEN":"Öffnen"},"system.paths":{"root":"\/muzeul-ianca-versiune-in-lucru","rootFull":"https:\/\/agachediana.github.io\/muzeul-ianca-versiune-in-lucru\/","base":"\/muzeul-ianca-versiune-in-lucru","baseFull":"https:\/\/agachediana.github.io\/muzeul-ianca-versiune-in-lucru\/"},"csrf.token":"","plg_system_schedulerunner":{"interval":300}}</script>
+	<script src="assets/core.min.js?eac6d8" defer></script>
+	<script src="assets/messages.min.js?eac6d8" type="module" defer></script>
+	<script src="assets/run-schedule.min.js?eac6d8" type="module"></script>
+	<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://agachediana.github.io/muzeul-ianca-versiune-in-lucru/#/schema/Organization/base","name":"Museum Ianca","url":"https://agachediana.github.io/muzeul-ianca-versiune-in-lucru/"},{"@type":"WebSite","@id":"https://agachediana.github.io/muzeul-ianca-versiune-in-lucru/#/schema/WebSite/base","url":"https://agachediana.github.io/muzeul-ianca-versiune-in-lucru/","name":"Museum Ianca","publisher":{"@id":"https://agachediana.github.io/muzeul-ianca-versiune-in-lucru/#/schema/Organization/base"}},{"@type":"WebPage","@id":"https://agachediana.github.io/muzeul-ianca-versiune-in-lucru/#/schema/WebPage/base","url":"https://agachediana.github.io/muzeul-ianca-versiune-in-lucru/index.php/de/muzeul-in-imagini/tur-virtual","name":"Virtueller Rundgang – Museum Ianca","description":"Turul virtual al Museum Ianca: cele patru corpuri ale muzeului, de vizitat de oriunde.","isPartOf":{"@id":"https://agachediana.github.io/muzeul-ianca-versiune-in-lucru/#/schema/WebSite/base"},"about":{"@id":"https://agachediana.github.io/muzeul-ianca-versiune-in-lucru/#/schema/Organization/base"},"inLanguage":"de-DE"},{"@type":"Article","@id":"https://agachediana.github.io/muzeul-ianca-versiune-in-lucru/#/schema/com_content/article/54","name":"Tur virtual","headline":"Tur virtual","inLanguage":"de-DE","isPartOf":{"@id":"https://agachediana.github.io/muzeul-ianca-versiune-in-lucru/#/schema/WebPage/base"}}]}</script>
+
+</head>
+<body class="is-page has-own-head ">
+<div role="note" style="background:#3d0b14;color:#efe5d3;text-align:center;padding:8px 16px;font:600 .78rem/1.4 'Source Sans 3',system-ui,sans-serif;letter-spacing:.08em">Versiune de lucru · nu este site-ul oficial al Muzeului Ianca</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="16" rx="1"/><path d="M16 3v4M8 3v4M4 11h16"/></symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8.5c0-.3.2-.5.5-.5z"/></symbol>
+  <symbol id="i-yt" viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8c1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-contrast" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6" stroke-linecap="round"/></symbol>
+  <symbol id="i-wheel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="12" cy="12" r="10.5"/><circle cx="12" cy="12" r="7.8"/><circle cx="12" cy="12" r="2.2"/><path d="M14.2 12h5.6M13.6 13.6l3.9 3.9M12 14.2v5.6M10.4 13.6l-3.9 3.9M9.8 12H4.2M10.4 10.4L6.5 6.5M12 9.8V4.2M13.6 10.4l3.9-3.9"/></symbol>
+  <symbol id="i-ticket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z"/><path d="M15 7v10" stroke-dasharray="1.5 2"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3.5 6l8.5 7 8.5-7"/></symbol>
+  <symbol id="i-360" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="12" rx="9.5" ry="4"/><path d="M12 3.5v4M9.5 18.5l2.5-2.5-2.5-2.5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-a11y" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5l7 1.5 7-1.5M12 10v4.5M12 14.5l-3.5 6M12 14.5l3.5 6"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.4 3.6 5.2 3.6 8.5s-1.2 6.1-3.6 8.5c-2.4-2.4-3.6-5.2-3.6-8.5s1.2-6.1 3.6-8.5z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></symbol>
+  <symbol id="i-info"viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.6v.1"/></symbol>
+  <symbol id="i-pause2" viewBox="0 0 24 24" fill="currentColor"><rect x="6.5" y="5.5" width="3.8" height="13" rx="1"/><rect x="13.7" y="5.5" width="3.8" height="13" rx="1"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24" fill="currentColor"><rect x="6.5" y="6.5" width="11" height="11" rx="1.5"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v4h4"/></symbol>
+</svg>
+
+<a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+<!-- bara cu programul, adresa si telefonul ramane sus impreuna cu antetul, pe orice pagina -->
+<div class="site-top">
+<aside class="topbar" aria-label="Kurzinfo">
+	<div class="wrap">
+		<div class="topbar__info">
+			<span><svg><use href="#i-clock"/></svg>Dienstag – Sonntag 10:00 – 14:00 · Montag geschlossen</span>
+			<span><svg><use href="#i-pin"/></svg>Strada Gării 9, Ianca, Kreis Brăila</span>
+			<span><svg><use href="#i-phone"/></svg><a href="tel:+40723609033">0723 609 033</a></span>
+		</div>
+		<div class="topbar__actions">
+			<div class="a11y">
+				<button type="button" class="a11y__open" data-radio-start aria-label="Seite anhören"><svg aria-hidden="true"><use href="#i-sound"/></svg><span aria-hidden="true">Anhören</span></button>
+			</div>
+						<details class="langs" data-langs>
+				<summary class="a11y__open" aria-label="Sprache der Website: Deutsch"><svg aria-hidden="true"><use href="#i-globe"/></svg><span aria-hidden="true">DE</span></summary>
+				<ul class="langs__list">
+											<li><a href="muzeul-in-imagini-tur-virtual.html" hreflang="ro" lang="ro"><span class="langs__code" aria-hidden="true">RO</span>Română</a></li>
+											<li><a href="en-muzeul-in-imagini-tur-virtual.html" hreflang="en" lang="en"><span class="langs__code" aria-hidden="true">EN</span>English</a></li>
+											<li><a href="fr-muzeul-in-imagini-tur-virtual.html" hreflang="fr" lang="fr"><span class="langs__code" aria-hidden="true">FR</span>Français</a></li>
+											<li><a href="de-muzeul-in-imagini-tur-virtual.html" hreflang="de" lang="de" aria-current="true"><span class="langs__code" aria-hidden="true">DE</span>Deutsch</a></li>
+											<li><a href="es-muzeul-in-imagini-tur-virtual.html" hreflang="es" lang="es"><span class="langs__code" aria-hidden="true">ES</span>Español</a></li>
+									</ul>
+			</details>
+							<a class="topbar__tickets" href="https://muzeul-ianca.booktes.com/" target="_blank" rel="noopener">Online-Tickets</a>
+					</div>
+	</div>
+</aside>
+
+<header class="header">
+	<div class="wrap">
+		<a class="brand" href="de.html" aria-label="Museum Ianca — Startseite">
+			<span class="brand__mark">
+				<svg class="logo" viewBox="0 10 106 86" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false">
+	<!-- M, prima linie: maneca de ie -->
+	<rect x="5" y="20" width="15" height="72" rx="1.5"/>
+	<path d="M5 26h15M5 33h15M5 88h15" stroke-width="1.5"/>
+	<path d="M5 31.5l2.5-3.5 2.5 3.5 2.5-3.5 2.5 3.5 2.5-3.5 2.5 3.5" stroke-width="1.3"/>
+	<path d="M12.5 37.5l4.5 6-4.5 6-4.5-6zM12.5 49.5l4.5 6-4.5 6-4.5-6zM12.5 61.5l4.5 6-4.5 6-4.5-6zM12.5 73.5l4.5 6-4.5 6-4.5-6z" stroke-width="1.5"/>
+	<!-- M, diagonalele si a doua linie -->
+	<path d="M20 20h6l12 30 12-30h6L41 58h-6z"/>
+	<rect x="56" y="20" width="14" height="72" rx="1.5"/>
+	<!-- i, stalpul de lemn -->
+	<path d="M76 44h24l-3 5H79z"/>
+	<rect x="81" y="49" width="14" height="37"/>
+	<path d="M81 55l14 14M95 55L81 69M81 72h14M88 75v8" stroke-width="1.5"/>
+	<path d="M79 86h18l3 6H76z"/>
+	<!-- punctul de pe i, roata de caruta -->
+	<g class="logo__wheel">
+		<circle cx="88" cy="25" r="11"/>
+		<circle cx="88" cy="25" r="8.2" stroke-width="1.4"/>
+		<circle cx="88" cy="25" r="2.4" stroke-width="1.6"/>
+		<path d="M90.4 25h5.8M89.7 26.7l4.1 4.1M88 27.4v5.8M86.3 26.7l-4.1 4.1M85.6 25h-5.8M86.3 23.3l-4.1-4.1M88 22.6v-5.8M89.7 23.3l4.1-4.1" stroke-width="1.4"/>
+	</g>
+</svg>
+			</span>
+			<span class="brand__name">Museum Ianca</span>
+		</a>
+
+					<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menü öffnen"><span></span></button>
+			<nav class="nav" id="nav" aria-label="Hauptmenü">
+				<ul class="nav__list">
+<li class="nav__item item-101"><a class="nav__link" href="de.html">Startseite</a></li><li class="nav__item item-102 has-sub"><button class="nav__link" type="button" aria-expanded="false">Über uns <svg class="nav__chev" aria-hidden="true"><use href="#i-chev"/></svg></button><ul class="nav__sub"><li class="nav__subitem item-104"><a href="de-despre-asociatia.html">Der Verein „Muzeul“ Ianca</a></li><li class="nav__subitem item-110"><a href="de-despre-amplasament.html">Lage</a></li><li class="nav__subitem item-118"><a href="de-despre-comunicate-de-presa.html">Pressemitteilungen</a></li><li class="nav__subitem item-121"><a href="de-despre-istoric.html">Geschichte des Museums</a></li></ul></li><li class="nav__item item-123 has-sub nav__item--mega is-active"><button class="nav__link" type="button" aria-expanded="false">Das Museum in Bildern <svg class="nav__chev" aria-hidden="true"><use href="#i-chev"/></svg></button><ul class="nav__sub"><li class="nav__subitem item-124 is-active"><a href="de-muzeul-in-imagini-tur-virtual.html" aria-current="page">Virtueller Rundgang</a></li><li class="nav__subitem item-125"><a href="de-muzeul-in-imagini-galerii-foto.html">Fotogalerien</a><ul class="nav__sub"><li class="nav__subitem item-127"><a href="de-muzeul-in-imagini-galerii-foto-etnografie.html">Ethnografie</a></li><li class="nav__subitem item-130"><a href="de-muzeul-in-imagini-galerii-foto-stiinte.html">Naturwissenschaften</a></li><li class="nav__subitem item-133"><a href="de-muzeul-in-imagini-galerii-foto-arta.html">Kunst</a></li></ul></li></ul></li><li class="nav__item item-136"><a class="nav__link" href="de-povesti-ale-locului.html">Geschichten des Ortes</a></li><li class="nav__item item-137 has-sub"><button class="nav__link" type="button" aria-expanded="false">Neuigkeiten und Veranstaltungen <svg class="nav__chev" aria-hidden="true"><use href="#i-chev"/></svg></button><ul class="nav__sub"><li class="nav__subitem item-138"><a href="de-stiri-si-evenimente-stiri.html">Neuigkeiten</a></li><li class="nav__subitem item-139"><a href="de-stiri-si-evenimente-evenimente.html">Veranstaltungen</a></li></ul></li><li class="nav__item item-142"><a class="nav__link" href="de-vizita.html">Besuch und Tickets</a></li><li class="nav__item item-140"><a class="nav__link" href="de-contact.html">Kontakt</a></li></ul>
+
+			</nav>
+			<div class="nav-scrim"></div>
+						</div>
+</header>
+</div>
+
+<main id="main">
+	<div id="system-message-container" aria-live="polite"></div>
+
+
+			<nav class="crumbs" aria-label="Sie sind hier">
+			<div class="wrap">
+				<ol itemscope itemtype="https://schema.org/BreadcrumbList">
+					<li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="de.html"><span itemprop="name">Startseite</span></a><meta itemprop="position" content="1"></li>
+																	<li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+															<span itemprop="name">Das Museum in Bildern</span>
+														<meta itemprop="position" content="2">
+						</li>
+																	<li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" aria-current="page">
+															<span itemprop="name">Virtueller Rundgang</span>
+														<meta itemprop="position" content="3">
+						</li>
+									</ol>
+			</div>
+		</nav>
+	
+			<article class="tour-page" data-tours>
+	<header class="evp-head">
+		<div class="wrap">
+			<p class="eyebrow">Das Museum in Bildern</p>
+			<h1 class="evp-head__title"><span>Virtueller Rundgang</span></h1>
+					</div>
+	</header>
+
+	<div class="wrap tours">
+								<section class="tour reveal" id="tour-0" aria-labelledby="tour-t-0">
+				<div class="tour__view" data-tour-view data-tour="https://turvirtual.muzeulianca.ro/#media-name=Arta%201">
+					<div class="tour__pan"><img src="assets/arta.jpg" width="640" height="427" alt="" loading="eager" draggable="false"></div>
+					<span class="tour__compass" aria-hidden="true"><svg><use href="#i-360"/></svg></span>
+					<span class="tour__letter" aria-hidden="true">A</span>
+											<button type="button" class="tour__go" data-tour-go><span data-tour-label>Den Saal betreten</span> <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+									</div>
+				<div class="tour__body">
+					<p class="tour__corp">Gebäude A</p>
+					<h2 class="tour__title" id="tour-t-0">Kunst und Sonderausstellungen</h2>
+					<p class="tour__text">Die Kunstabteilung, die Bibliothek und die Ausstellung zur Großen Vereinigung.</p>
+				</div>
+			</section>
+								<section class="tour reveal tour--flip" id="tour-1" aria-labelledby="tour-t-1">
+				<div class="tour__view" data-tour-view data-tour="https://turvirtual.muzeulianca.ro/#media-name=Hol%201%20-%20cladire%20spate">
+					<div class="tour__pan"><img src="assets/biserica.jpg" width="640" height="360" alt="" loading="lazy" draggable="false"></div>
+					<span class="tour__compass" aria-hidden="true"><svg><use href="#i-360"/></svg></span>
+					<span class="tour__letter" aria-hidden="true">B</span>
+											<button type="button" class="tour__go" data-tour-go><span data-tour-label>Den Saal betreten</span> <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+									</div>
+				<div class="tour__body">
+					<p class="tour__corp">Gebäude B</p>
+					<h2 class="tour__title" id="tour-t-1">Kirche, Armee, Schule und Dorfleben</h2>
+					<p class="tour__text">Alltagsgegenstände, Werkzeuge, Volkstrachten und gewebte Teppiche.</p>
+				</div>
+			</section>
+								<section class="tour reveal" id="tour-2" aria-labelledby="tour-t-2">
+				<div class="tour__view" data-tour-view data-tour="https://turvirtual.muzeulianca.ro/#media-name=Casa%20taraneasca">
+					<div class="tour__pan"><img src="assets/casa.jpg" width="640" height="427" alt="" loading="lazy" draggable="false"></div>
+					<span class="tour__compass" aria-hidden="true"><svg><use href="#i-360"/></svg></span>
+					<span class="tour__letter" aria-hidden="true">C</span>
+											<button type="button" class="tour__go" data-tour-go><span data-tour-label>Den Saal betreten</span> <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+									</div>
+				<div class="tour__body">
+					<p class="tour__corp">Gebäude C</p>
+					<h2 class="tour__title" id="tour-t-2">Das Bauernhaus</h2>
+					<p class="tour__text">Ein aus dem Dorf Oprișenești versetztes Haus, wiederaufgebaut mit Unterstützung des Museums Brăila.</p>
+				</div>
+			</section>
+								<section class="tour reveal tour--flip" id="tour-3" aria-labelledby="tour-t-3">
+				<div class="tour__view" data-tour-view data-tour="https://turvirtual.muzeulianca.ro/#media-name=Panorama%20Ianca%20Depozit">
+					<div class="tour__pan"><img src="assets/unelte.jpg" width="640" height="427" alt="" loading="lazy" draggable="false"></div>
+					<span class="tour__compass" aria-hidden="true"><svg><use href="#i-360"/></svg></span>
+					<span class="tour__letter" aria-hidden="true">D</span>
+											<button type="button" class="tour__go" data-tour-go><span data-tour-label>Den Saal betreten</span> <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+									</div>
+				<div class="tour__body">
+					<p class="tour__corp">Gebäude D</p>
+					<h2 class="tour__title" id="tour-t-3">Das Werkzeuglager</h2>
+					<p class="tour__text">Traditionelle bemalte Wagen mit regionaltypischen Motiven.</p>
+				</div>
+			</section>
+			</div>
+</article>
+
+			</main>
+
+<footer class="footer">
+	<div class="wrap">
+		<div class="footer__grid">
+			<div class="footer__brand">
+				<a class="brand" href="de.html" aria-label="Museum Ianca — Startseite"><span class="brand__mark"><svg class="logo" viewBox="0 10 106 86" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false">
+	<!-- M, prima linie: maneca de ie -->
+	<rect x="5" y="20" width="15" height="72" rx="1.5"/>
+	<path d="M5 26h15M5 33h15M5 88h15" stroke-width="1.5"/>
+	<path d="M5 31.5l2.5-3.5 2.5 3.5 2.5-3.5 2.5 3.5 2.5-3.5 2.5 3.5" stroke-width="1.3"/>
+	<path d="M12.5 37.5l4.5 6-4.5 6-4.5-6zM12.5 49.5l4.5 6-4.5 6-4.5-6zM12.5 61.5l4.5 6-4.5 6-4.5-6zM12.5 73.5l4.5 6-4.5 6-4.5-6z" stroke-width="1.5"/>
+	<!-- M, diagonalele si a doua linie -->
+	<path d="M20 20h6l12 30 12-30h6L41 58h-6z"/>
+	<rect x="56" y="20" width="14" height="72" rx="1.5"/>
+	<!-- i, stalpul de lemn -->
+	<path d="M76 44h24l-3 5H79z"/>
+	<rect x="81" y="49" width="14" height="37"/>
+	<path d="M81 55l14 14M95 55L81 69M81 72h14M88 75v8" stroke-width="1.5"/>
+	<path d="M79 86h18l3 6H76z"/>
+	<!-- punctul de pe i, roata de caruta -->
+	<g class="logo__wheel">
+		<circle cx="88" cy="25" r="11"/>
+		<circle cx="88" cy="25" r="8.2" stroke-width="1.4"/>
+		<circle cx="88" cy="25" r="2.4" stroke-width="1.6"/>
+		<path d="M90.4 25h5.8M89.7 26.7l4.1 4.1M88 27.4v5.8M86.3 26.7l-4.1 4.1M85.6 25h-5.8M86.3 23.3l-4.1-4.1M88 22.6v-5.8M89.7 23.3l4.1-4.1" stroke-width="1.4"/>
+	</g>
+</svg>
+</span><span class="brand__name">Museum Ianca</span></a>
+				<h2 class="footer__h">Besuch Museum Ianca</h2>
+				<dl class="footer__visit">
+					<div><dt>Adresse</dt><dd>Strada Gării 9, Ianca, Kreis Brăila</dd></div>
+					<div><dt>Öffnungszeiten</dt><dd>Dienstag – Sonntag 10:00 – 14:00 · Montag geschlossen</dd></div>
+					<div><dt>Telefon</dt><dd><a href="tel:+40723609033">0723 609 033</a></dd></div>
+					<div><dt>E-mail</dt><dd><a href="mailto:iancamuzeul@yahoo.ro">iancamuzeul@yahoo.ro</a></dd></div>				</dl>
+				<div class="footer__social">
+					<a href="https://www.facebook.com/muzeuliancadinjudetulbraila/" aria-label="Facebook"><svg><use href="#i-fb"/></svg></a>					<a href="https://www.youtube.com/channel/UCLBgqLUfyg9zFQsDvL5UjUA" aria-label="YouTube"><svg><use href="#i-yt"/></svg></a>				</div>
+			</div>
+							<div>
+					<h2 class="footer__h">Über das Museum</h2>
+					<ul><li><a href="de-despre-asociatia.html">Der Verein</a></li><li><a href="de-despre-istoric.html">Istoricul</a></li><li><a href="de-despre-amplasament.html">Amplasamentul</a></li><li><a href="de-corpurile-muzeului.html">Die Sammlung</a></li><li><a href="de-oamenii-muzeului.html">Die Menschen des Museums</a></li><li><a href="de-sustine-muzeul.html">Das Museum Ianca unterstützen</a></li><li><a href="de-contact.html">Scrie-ne</a></li></ul>
+				</div>
+										<div>
+					<h2 class="footer__h">Öffentliche Informationen</h2>
+					<ul><li><a href="de-confidentialitate.html">Datenschutzerklärung (DSGVO)</a></li><li><a href="https://anpc.ro/" target="_blank" rel="noopener">A.N.P.C. – Rumänische Verbraucherschutzbehörde</a></li><li><a href="https://reclamatiisal.anpc.ro" target="_blank" rel="noopener">Alternative Streitbeilegung (ANPC SAL)</a></li><li><span>Akkreditiert vom rumänischen Kulturministerium: O.M.C.C.P.N. Nr. 2465/03.11.2009</span></li></ul>
+									</div>
+										<div class="footer__afcn">
+					<p><strong>Kulturprojekt, kofinanziert von der Verwaltung des Nationalen Kulturfonds (AFCN).</strong></p>
+					<p>Das Projekt gibt nicht notwendigerweise die Position der Verwaltung des Nationalen Kulturfonds wieder. Die AFCN ist weder für den Inhalt des Projekts noch für die Verwendung seiner Ergebnisse verantwortlich. Diese liegen vollständig in der Verantwortung des Zuwendungsempfängers.</p>
+				</div>
+					</div>
+		<div class="footer__bottom">
+			<p class="footer__id">Kultur- und Geschichtsverein „Muzeul“ Ianca · E-mail: iancamuzeul@yahoo.ro</p>			<span>© 2026 Alle Rechte vorbehalten | Museum Ianca</span>
+		</div>
+	</div>
+		<p class="footer__wordmark" aria-hidden="true" data-text="Museum Ianca"></p>
+</footer>
+
+<!--
+  Panoul de accesibilitate (vezi initA11y din template.js). Optiunile urmaresc
+  criteriile WCAG 2.1 nivel AA cerute de OUG 112/2018 si Legea 232/2022:
+  marirea textului (1.4.4), contrastul (1.4.3), spatierea textului (1.4.12),
+  oprirea animatiilor (2.2.2), focusul vizibil (2.4.7). Alegerile raman in browser.
+-->
+<button type="button" class="a11y-tab" aria-expanded="false" aria-controls="a11y-panel" data-a11y-open aria-label="Barrierefreiheit"><svg aria-hidden="true"><use href="#i-a11y"/></svg><span class="a11y-tab__txt" aria-hidden="true">Barrierefreiheit</span></button>
+<div class="a11y-panel" id="a11y-panel" role="dialog" aria-modal="false" aria-labelledby="a11y-title" hidden>
+	<div class="a11y-panel__head">
+		<h2 id="a11y-title">Barrierefreiheit</h2>
+		<button type="button" class="a11y-panel__close" data-a11y-close aria-label="Barrierefreiheit-Bereich schließen"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+	</div>
+	<p class="a11y-panel__intro">Ihre Auswahl bleibt in diesem Browser auf allen Seiten erhalten.</p>
+
+	<div class="a11y-size">
+		<span id="a11y-size-label">Textgröße</span>
+		<div class="a11y-size__btns" role="group" aria-labelledby="a11y-size-label">
+			<button type="button" data-a11y="dec" aria-label="Text verkleinern">A−</button>
+			<span class="a11y__size" data-a11y-size aria-live="polite">100%</span>
+			<button type="button" data-a11y="inc" aria-label="Text vergrößern">A+</button>
+		</div>
+	</div>
+
+	<div class="a11y-grid">
+		<button type="button" class="a11y-opt" data-a11y="contrast" aria-pressed="false"><svg aria-hidden="true"><use href="#i-contrast"/></svg>Hoher Kontrast</button>
+		<button type="button" class="a11y-opt" data-a11y="links" aria-pressed="false"><svg aria-hidden="true"><use href="#i-link"/></svg>Links unterstreichen</button>
+		<button type="button" class="a11y-opt" data-a11y="readable" aria-pressed="false"><span class="a11y-opt__ic" aria-hidden="true">Aa</span>Gut lesbare Schrift</button>
+		<button type="button" class="a11y-opt" data-a11y="spacing" aria-pressed="false"><span class="a11y-opt__ic" aria-hidden="true">↕</span>Größerer Abstand</button>
+		<button type="button" class="a11y-opt" data-a11y="motion" aria-pressed="false"><svg aria-hidden="true"><use href="#i-pause"/></svg>Animationen stoppen</button>
+		<button type="button" class="a11y-opt" data-a11y="cursor" aria-pressed="false"><span class="a11y-opt__ic" aria-hidden="true">➤</span>Großer Mauszeiger</button>
+		<button type="button" class="a11y-opt" data-a11y="guide" aria-pressed="false"><span class="a11y-opt__ic" aria-hidden="true">▭</span>Leselineal</button>
+		<button type="button" class="a11y-opt" data-a11y="focus" aria-pressed="false"><span class="a11y-opt__ic" aria-hidden="true">◎</span>Aktives Element hervorheben</button>
+		<button type="button" class="a11y-opt" data-a11y="gray" aria-pressed="false"><span class="a11y-opt__ic" aria-hidden="true">◐</span>Graustufen</button>
+	</div>
+
+	<div class="a11y-audio">
+		<button type="button" class="btn a11y-audio__play" data-radio-start><svg aria-hidden="true"><use href="#i-sound"/></svg>Seite vorlesen</button>
+		<button type="button" class="a11y-opt a11y-opt--wide" data-a11y="autoread" aria-pressed="false">Führung nach 30 Sekunden ohne Aktivität automatisch starten (aus, wenn Sie es nicht wählen)</button>
+	</div>
+
+	<div class="a11y-panel__foot">
+		<button type="button" class="link-arrow" data-a11y="reset"><svg aria-hidden="true"><use href="#i-reset"/></svg>Alles zurücksetzen</button>	</div>
+</div>
+<div class="reading-guide" aria-hidden="true"></div>
+
+<!--
+  Ghidul audio, ca un radio de epoca: citeste pagina in romana cu vocea
+  browserului (fara servicii externe). Acul arata cat s-a citit.
+  Porneste doar la apasare; pornirea singura dupa 30 de secunde fara activitate e o optiune din panou, oprita de la inceput (vezi initRadio).
+  Sagetile sar la bucata de dinainte sau la cea care urmeaza.
+-->
+<div class="radio" data-radio hidden role="region" aria-label="Audioguide">
+	<span class="radio__grille" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+	<div class="radio__info">
+		<p class="radio__title">Die Geschichte der Seite</p>
+		<p class="radio__now" data-radio-now aria-live="polite"></p>
+		<div class="radio__dial" aria-hidden="true"><span class="radio__scale"></span><span class="radio__needle"></span></div>
+	</div>
+	<div class="radio__btns">
+		<button type="button" class="radio__btn radio__btn--step" data-radio-prev aria-label="Vorherigen Abschnitt lesen"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+		<button type="button" class="radio__btn" data-radio-toggle aria-label="Pause"><svg aria-hidden="true"><use href="#i-pause2"/></svg></button>
+		<button type="button" class="radio__btn radio__btn--speed" data-radio-speed aria-label="Sprechtempo: normal">1×</button>
+		<button type="button" class="radio__btn radio__btn--step" data-radio-next aria-label="Nächsten Abschnitt lesen"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+		<button type="button" class="radio__btn" data-radio-stop aria-label="Führung stoppen und schließen"><svg aria-hidden="true"><use href="#i-stop"/></svg></button>
+	</div>
+</div>
+
+<a class="to-top" href="#top" data-to-top aria-label="Nach oben" hidden><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+
+<button class="ai-fab" type="button" aria-expanded="false" aria-controls="ai-panel">
+	<span class="ai-fab__ic" aria-hidden="true"><svg class="ai-fab__chat"><use href="#i-chat"/></svg><svg class="ai-fab__x"><use href="#i-x"/></svg></span>
+	<span class="ai-fab__txt">Fragen Sie das Museum</span>
+</button>
+<div class="ai-panel" id="ai-panel" role="dialog" aria-labelledby="ai-title">
+	<div class="ai-head">
+		<span class="ai-head__mark" aria-hidden="true"><svg class="logo" viewBox="0 10 106 86" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false">
+	<!-- M, prima linie: maneca de ie -->
+	<rect x="5" y="20" width="15" height="72" rx="1.5"/>
+	<path d="M5 26h15M5 33h15M5 88h15" stroke-width="1.5"/>
+	<path d="M5 31.5l2.5-3.5 2.5 3.5 2.5-3.5 2.5 3.5 2.5-3.5 2.5 3.5" stroke-width="1.3"/>
+	<path d="M12.5 37.5l4.5 6-4.5 6-4.5-6zM12.5 49.5l4.5 6-4.5 6-4.5-6zM12.5 61.5l4.5 6-4.5 6-4.5-6zM12.5 73.5l4.5 6-4.5 6-4.5-6z" stroke-width="1.5"/>
+	<!-- M, diagonalele si a doua linie -->
+	<path d="M20 20h6l12 30 12-30h6L41 58h-6z"/>
+	<rect x="56" y="20" width="14" height="72" rx="1.5"/>
+	<!-- i, stalpul de lemn -->
+	<path d="M76 44h24l-3 5H79z"/>
+	<rect x="81" y="49" width="14" height="37"/>
+	<path d="M81 55l14 14M95 55L81 69M81 72h14M88 75v8" stroke-width="1.5"/>
+	<path d="M79 86h18l3 6H76z"/>
+	<!-- punctul de pe i, roata de caruta -->
+	<g class="logo__wheel">
+		<circle cx="88" cy="25" r="11"/>
+		<circle cx="88" cy="25" r="8.2" stroke-width="1.4"/>
+		<circle cx="88" cy="25" r="2.4" stroke-width="1.6"/>
+		<path d="M90.4 25h5.8M89.7 26.7l4.1 4.1M88 27.4v5.8M86.3 26.7l-4.1 4.1M85.6 25h-5.8M86.3 23.3l-4.1-4.1M88 22.6v-5.8M89.7 23.3l4.1-4.1" stroke-width="1.4"/>
+	</g>
+</svg>
+</span>
+		<div class="ai-head__txt">
+			<h3 id="ai-title">Museumsassistent</h3>
+			<p class="ai-head__sub"><span class="ai-head__dot" aria-hidden="true"></span>KI-Assistent · antwortet mit den Informationen der Website</p>
+		</div>
+		<button class="ai-panel__close" type="button" aria-label="Schließen"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+	</div>
+					<div class="ai-panel__log" data-ai-log aria-live="polite">
+			<div class="ai-msg ai-msg--bot"><div class="ai-msg__bubble">Hallo! Ich bin der virtuelle Assistent des Museums, ein Programm mit künstlicher Intelligenz. Ich antworte anhand der Informationen dieser Website: Öffnungszeiten, Tickets, Sammlungen, Veranstaltungen, Ortsgeschichte.</div></div>
+			<div class="ai-chips" data-ai-chips>
+									<button type="button" class="ai-chip" data-ai-chip>Wann ist das Museum geöffnet?</button>
+									<button type="button" class="ai-chip" data-ai-chip>Gibt es bestickte Tücher in der Sammlung?</button>
+									<button type="button" class="ai-chip" data-ai-chip>Ich möchte den virtuellen Rundgang durch die Kunstabteilung</button>
+									<button type="button" class="ai-chip" data-ai-chip>Was kostet eine Eintrittskarte?</button>
+							</div>
+		</div>
+		<form class="ai-form" data-ai-form action="/joomla/index.php/de/asistent" method="post">
+			<label class="sr-only" for="ai-q">Ihre Frage</label>
+			<input id="ai-q" name="intrebare" type="text" maxlength="400" placeholder="Stellen Sie eine Frage…" autocomplete="off" required>
+			<input type="hidden" name="token" value="">
+			<button class="ai-send" type="submit" aria-label="Senden"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+		</form>
+		<p class="ai-panel__note">Antworten können Fehler enthalten. Zur Sicherheit rufen Sie an: <a href="tel:+40723609033">0723 609 033</a>.</p>
+	</div>
+
+
+</body>
+</html>

@@ -11,6 +11,8 @@
 
 defined('_JEXEC') or die;
 
+require_once JPATH_THEMES . '/muzeulianca/partials/limba.php';
+
 use Joomla\CMS\Factory;
 use Joomla\CMS\HTML\HTMLHelper;
 
@@ -20,6 +22,8 @@ $app = Factory::getApplication();
 $app->set('muzeulianca.ownHead', true);
 
 $item = $this->item;
+// in alta limba decat romana: titlul si textul tradus automat, daca exista (partials/limba.php)
+mi_articol($item);
 $e    = static fn ($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
 $html = (string) $item->text;
 
@@ -30,18 +34,18 @@ $rest  = $pos === false ? '' : substr($html, $pos);
 $parti = (require dirname(__DIR__, 3) . '/partials/intrebari.php')($linie);
 
 if (!trim((string) $item->metadesc)) {
-	$this->document->setDescription('Istoria Muzeului Ianca, de la primele colecții din școlile orașului până la acreditarea din 2009 și proiectele de azi.');
+	$this->document->setDescription(mi_t('Istoria Muzeului Ianca, de la primele colecții din școlile orașului până la acreditarea din 2009 și proiectele de azi.'));
 }
 ?>
 <article class="chrono-page">
 	<header class="evp-head">
 		<div class="wrap">
-			<p class="eyebrow">Despre muzeu</p>
+			<p class="eyebrow"><?php echo mi_t('Despre muzeu'); ?></p>
 			<h1 class="evp-head__title"><span><?php echo $e($item->title); ?></span></h1>
-			<p class="hand-note" aria-hidden="true">din vitrinele școlii până la muzeul de azi</p>
+			<p class="hand-note" aria-hidden="true"><?php echo mi_t('din vitrinele școlii până la muzeul de azi'); ?></p>
 			<?php if ($parti['intrebari']) : ?>
 				<div class="evp-head__meta">
-					<p class="evp-head__range"><?php echo count($parti['intrebari']); ?> de repere · <?php echo $e($parti['intrebari'][0]['q']); ?> – <?php echo $e(end($parti['intrebari'])['q']); ?></p>
+					<p class="evp-head__range"><?php echo count($parti['intrebari']); ?> <?php echo mi_t('de repere ·'); ?> <?php echo $e($parti['intrebari'][0]['q']); ?> – <?php echo $e(end($parti['intrebari'])['q']); ?></p>
 				</div>
 			<?php endif; ?>
 		</div>
@@ -53,17 +57,27 @@ if (!trim((string) $item->metadesc)) {
 
 	<?php if ($parti['intrebari']) : ?>
 		<div class="wrap">
+			<?php
+			// firul timpului e o banda cusuta in cruce, care se coase pe masura ce derulezi
+			// (se descopera de sus in jos dupa --p, ca linia de dinainte), iar la fiecare
+			// reper inflorește un motiv mic; la sfarsit, o hora (partials/broderie.php)
+			$broderie = require dirname(__DIR__, 3) . '/partials/broderie.php';
+			$motive   = ['rozeta', 'romb', 'pom'];
+			?>
 			<div class="chrono" data-chrono>
 			<span class="chrono__thread" aria-hidden="true"><span class="chrono__fill"></span></span>
+			<span class="chrono__brod" aria-hidden="true"><?php echo $broderie('coloana', ['n' => count($parti['intrebari']) * 4, 'pas' => 7]); ?></span>
 			<ol>
 				<?php foreach ($parti['intrebari'] as $k => $r) : ?>
 					<li class="chrono__item<?php echo $k % 2 ? ' chrono__item--r' : ''; ?>">
 						<p class="chrono__year"><?php echo $e($r['q']); ?></p>
 						<div class="chrono__text"><?php echo $r['a']; ?></div>
+						<?php echo $broderie($motive[$k % 3], ['clasa' => 'chrono__motiv', 'pas' => 5]); ?>
 					</li>
 				<?php endforeach; ?>
 			</ol>
 			</div>
+			<div class="brod-final"><?php echo $broderie('hora', ['n' => 8, 'clasa' => 'brod-hora', 'pas' => 6]); ?></div>
 		</div>
 	<?php endif; ?>
 

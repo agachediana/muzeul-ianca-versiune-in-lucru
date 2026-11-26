@@ -13,6 +13,8 @@
 
 defined('_JEXEC') or die;
 
+require_once JPATH_THEMES . '/muzeulianca/partials/limba.php';
+
 use Joomla\CMS\Factory;
 use Joomla\CMS\Uri\Uri;
 
@@ -22,6 +24,8 @@ $app = Factory::getApplication();
 $app->set('muzeulianca.ownHead', true);
 
 $item     = $this->item;
+// in alta limba decat romana: titlul si textul tradus automat, daca exista (partials/limba.php)
+mi_articol($item);
 $e        = static fn ($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
 $params   = $app->getTemplate(true)->params;
 $size     = require dirname(__DIR__, 3) . '/partials/img-size.php';
@@ -35,7 +39,7 @@ if (!trim((string) $item->metadesc)) {
 <article class="tour-page" data-tours>
 	<header class="evp-head">
 		<div class="wrap">
-			<p class="eyebrow">Muzeul în imagini</p>
+			<p class="eyebrow"><?php echo mi_t('Muzeul în imagini'); ?></p>
 			<h1 class="evp-head__title"><span><?php echo $e($item->title); ?></span></h1>
 			<?php if ($text) : ?>
 				<div class="evp-head__meta"><div class="evp-head__lead"><?php echo $text; ?></div></div>
@@ -55,13 +59,13 @@ if (!trim((string) $item->metadesc)) {
 					<span class="tour__compass" aria-hidden="true"><svg><use href="#i-360"/></svg></span>
 					<span class="tour__letter" aria-hidden="true"><?php echo $e($s['corp']); ?></span>
 					<?php if ($url) : ?>
-						<button type="button" class="tour__go" data-tour-go><span data-tour-label>Intră în sală</span> <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+						<button type="button" class="tour__go" data-tour-go><span data-tour-label><?php echo mi_t('Intră în sală'); ?></span> <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
 					<?php else : ?>
-						<span class="tour__soon">Tur 360° în curând</span>
+						<span class="tour__soon"><?php echo mi_t('Tur 360° în curând'); ?></span>
 					<?php endif; ?>
 				</div>
 				<div class="tour__body">
-					<p class="tour__corp">Corpul <?php echo $e($s['corp']); ?></p>
+					<p class="tour__corp"><?php echo mi_t('Corpul'); ?> <?php echo $e($s['corp']); ?></p>
 					<h2 class="tour__title" id="tour-t-<?php echo $i; ?>"><?php echo $e($s['titlu']); ?></h2>
 					<p class="tour__text"><?php echo $e($s['text']); ?></p>
 				</div>

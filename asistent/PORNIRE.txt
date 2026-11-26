@@ -1,0 +1,68 @@
+ASISTENTUL MUZEULUI IANCA („Întreabă muzeul”)
+=============================================
+
+Asistentul răspunde la întrebările vizitatorilor doar din informațiile publice
+ale site-ului (program, colecții, evenimente, istoria locului). Folosește un
+model de inteligență artificială gratuit, Gemma 4 E4B (licență Apache 2.0),
+care rulează pe calculatorul sau serverul muzeului, fără niciun serviciu extern
+și fără costuri. Ce se adaugă din Panoul muzeului știe imediat.
+
+Ce trebuie să existe pe calculator
+----------------------------------
+C:\muzeu-ai\llama\   programul llama.cpp (llama-server.exe), varianta Vulkan
+C:\muzeu-ai\model\   modelul: gemma-4-E4B_q4_0-it.gguf (5,15 GB)
+                     sursa: huggingface.co/google/gemma-4-E4B-it-qat-q4_0-gguf
+Calculator: cel puțin 8 GB RAM (mai bine 16 GB); o placă video ajută, dar nu e
+obligatorie.
+
+Pornire
+-------
+1. Dublu clic pe C:\muzeu-ai\porneste-asistent.bat (după fiecare repornire a
+   calculatorului: nu pornește singur). Se deschide o fereastră neagră; când
+   scrie „server is listening on http://127.0.0.1:8080”, modelul e gata.
+   Fereastra rămâne deschisă cât timp asistentul trebuie să răspundă.
+2. În administrarea Joomla: Sistem > Stiluri șabloane > Muzeul Ianca > tabul
+   Asistent > „Asistentul răspunde” = Da > Salvează.
+3. Pe site, butonul „Întreabă muzeul” are acum câmpul de întrebare activ.
+Pentru oprire: „Asistentul răspunde” = Nu, apoi se închide fereastra neagră.
+
+Dacă placa video nu are destulă memorie (fereastra se închide cu o eroare),
+în porneste-asistent.bat se micșorează numărul de la „set STRAT=99” (de
+exemplu 20, sau 0 pentru a lucra doar cu procesorul; răspunde mai încet).
+
+Traducerile site-ului
+---------------------
+porneste-asistent.bat deschide încă două ferestre, „Traduceri en fr” și
+„Traduceri de es”. Ele traduc singure, în paralel, tot ce e publicat pe site
+(întâi titlurile și textele scurte, apoi textele articolelor) și verifică din
+30 în 30 de secunde dacă s-a adăugat sau modificat ceva: un eveniment nou din
+Panoul muzeului apare tradus după câteva minute. Prima traducere a întregului
+site a durat aproximativ o oră pe calculatorul de lucru.
+Și aceste ferestre trebuie lăsate deschise.
+
+Cum răspunde
+------------
+La fiecare întrebare, site-ul caută în paginile lui fragmentele potrivite și le
+dă modelului împreună cu programul, adresa, telefonul și evenimentele viitoare.
+Modelul are instrucțiunea să răspundă doar din ele și, dacă nu știe, să dea
+telefonul muzeului. Sub fiecare răspuns apar paginile folosite.
+Codul: muzeulianca/html/com_content/featured/asistent.php
+
+Antrenarea proprie (opțional, pentru răspunsuri mai bune)
+----------------------------------------------------------
+1. Cu modelul pornit:
+     node asistent/date-antrenare.js genereaza http://localhost/joomla/
+   Rezultă asistent/date/de-verificat.csv: întrebări și răspunsuri făcute din
+   fiecare pagină a site-ului.
+2. Cineva de la muzeu deschide tabelul în Excel și citește fiecare rând. La
+   răspunsurile greșite scrie „nu” în coloana ok (sau corectează răspunsul).
+3. node asistent/date-antrenare.js construieste http://localhost/joomla/
+   Rezultă asistent/date/antrenare.jsonl (cu tot cu exemplele din
+   exemple-fixe.json: cine e asistentul, ce face când nu știe).
+4. Pe kaggle.com (cont gratuit): New Notebook > File > Import notebook >
+   antrenare-kaggle.ipynb; se urmează pașii scriși sus în caiet. Placa video de
+   pe Kaggle e gratuită (aproximativ 30 de ore pe săptămână).
+5. Fișierul rezultat, asistent-muzeu-Q4_K_M.gguf, se pune în C:\muzeu-ai\model\
+   și se scrie numele lui în porneste-asistent.bat, la „set MODEL=”.
+Antrenarea se repetă când site-ul se schimbă mult; informațiile noi (evenimente,
+știri) le știe oricum imediat, fără antrenare.

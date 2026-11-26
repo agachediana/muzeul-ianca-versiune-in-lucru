@@ -19,6 +19,8 @@
 
 defined('_JEXEC') or die;
 
+require_once JPATH_THEMES . '/muzeulianca/partials/limba.php';
+
 use Joomla\CMS\Factory;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Router\Route;
@@ -34,8 +36,9 @@ return static function (string $alias = 'evenimente'): array {
 	$utc = new DateTimeZone('UTC');
 	$now = new DateTime('now', $tz);
 
-	$lunaLung  = ['ianuarie', 'februarie', 'martie', 'aprilie', 'mai', 'iunie', 'iulie', 'august', 'septembrie', 'octombrie', 'noiembrie', 'decembrie'];
-	$lunaAbrev = ['ian.', 'feb.', 'mar.', 'apr.', 'mai', 'iun.', 'iul.', 'aug.', 'sep.', 'oct.', 'nov.', 'dec.'];
+	// lunile in limba paginii (partials/limba.php)
+	$lunaLung  = mi_luni();
+	$lunaAbrev = mi_luni(true);
 
 	// valoarea unui camp al articolului, dupa numele campului
 	$field = static function (string $name) use ($db) {
@@ -106,11 +109,11 @@ return static function (string $alias = 'evenimente'): array {
 
 		// textele cu data
 		if ($monthOnly) {
-			$dateLong = $lunaLung[$m] . ' ' . $start->format('Y');
+			$dateLong = mi_data_lunga($start, true);
 			$badgeTop = $lunaAbrev[$m];
 			$badgeBottom = $start->format('Y');
 		} else {
-			$dateLong = $start->format('j') . ' ' . $lunaLung[$m] . ' ' . $start->format('Y');
+			$dateLong = mi_data_lunga($start);
 			$badgeTop = $start->format('j');
 			$badgeBottom = $lunaAbrev[$m] . ' ' . $start->format('Y');
 			if ($row->ev_end && $end->format('Y-m-d') !== $start->format('Y-m-d')) {
@@ -122,6 +125,9 @@ return static function (string $alias = 'evenimente'): array {
 		}
 
 		$images = json_decode((string) $row->images);
+		// titlul, textul si descrierea pozei in limba paginii, daca sunt traduse (partials/limba.php)
+		$row->title     = mi_tr('articol', (int) $row->id, 'title', $row->title);
+		$row->introtext = mi_tr('articol', (int) $row->id, 'introtext', (string) $row->introtext);
 		$text   = trim(preg_replace('/\s+/', ' ', strip_tags((string) $row->introtext)));
 
 		$all[] = (object) [
@@ -129,7 +135,7 @@ return static function (string $alias = 'evenimente'): array {
 			'title'       => $row->title,
 			'link'        => Route::_(RouteHelper::getArticleRoute($row->id . ':' . $row->alias, $row->catid, $row->language)),
 			'image'       => $img($images->image_intro ?? '') ?: $img($images->image_fulltext ?? ''),
-			'imageAlt'    => $images->image_intro_alt ?? '',
+			'imageAlt'    => mi_tr('articol', (int) $row->id, 'image_intro_alt', $images->image_intro_alt ?? ''),
 			'teaser'      => HTMLHelper::_('string.truncate', $text, 170, true, false),
 			'start'       => $start,
 			'end'         => $end,

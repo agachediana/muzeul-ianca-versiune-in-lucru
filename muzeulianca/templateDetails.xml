@@ -17,6 +17,7 @@
 
 	<files>
 		<filename>index.php</filename>
+		<filename>error.php</filename>
 		<filename>templateDetails.xml</filename>
 		<filename>joomla.asset.json</filename>
 		<folder>html</folder>
@@ -64,6 +65,14 @@
 				<field name="tur3" type="url" default="" label="Tur 360°: Corpul C (Casa țărănească)" />
 				<field name="tur4" type="url" default="" label="Tur 360°: Corpul D (Depozitul de unelte)" />
 				<field name="sketchfab" type="url" default="" label="Colecția de scanări 3D (Sketchfab, linkul de încorporare)" description="Apare pe Galerii foto, la Scanări 3D, și se încarcă doar la clic." />
+				<field name="preturi" type="textarea" rows="5" filter="string" default="" label="Prețurile biletelor" description="Un rând pentru fiecare categorie, de exemplu: Adulți: 10 lei sau Elevi și studenți: 5 lei. Gol = pe pagina Vizită și bilete scrie că prețurile apar în curând, cu telefonul muzeului." />
+				<field name="grupuri" type="text" default="" label="Grupuri (opțional)" description="De exemplu: Grupurile de peste 10 persoane sunt primite cu programare la telefon. Completați doar dacă muzeul primește grupuri." />
+				<field name="conditiiBilete" type="textarea" rows="6" filter="string" default="" label="Condiții de vânzare a biletelor" description="Fiecare rând devine un paragraf: cum se cumpără, dacă biletul se poate returna sau muta pe altă zi, ce se întâmplă dacă muzeul anulează. Gol = nu se afișează." />
+			</fieldset>
+			<fieldset name="asistent" label="Asistent" description="Asistentul „Întreabă muzeul” răspunde cu modelul muzeului (Gemma, rulat cu llama.cpp pe calculatorul sau serverul muzeului), doar din informațiile publice ale site-ului. Cât timp e oprit, panoul spune că asistentul e în lucru.">
+				<field name="asistentActiv" type="radio" default="0" label="Asistentul răspunde" description="Da doar când programul llama-server este pornit (vezi asistent/PORNIRE.txt)." layout="joomla.form.field.radio.switcher"><option value="0">JNO</option><option value="1">JYES</option></field>
+				<field name="asistentUrl" type="url" default="http://127.0.0.1:8080" label="Adresa modelului (llama-server)" description="De obicei rămâne http://127.0.0.1:8080, când modelul rulează pe același calculator cu site-ul. Când modelul e pe alt calculator (de exemplu laptopul muzeului), aici vine adresa lui publică, cu https." />
+				<field name="asistentCheie" type="password" default="" filter="raw" autocomplete="off" label="Cheia de acces a modelului" description="Aceeași cheie ca la pornirea modelului (llama-server --api-key). Obligatorie când modelul e pe alt calculator, ca nimeni altcineva să nu-l poată folosi. Gol = fără cheie (doar pe același calculator)." />
 			</fieldset>
 			<fieldset name="identitate" label="Date de identificare" description="Apar in subsolul fiecarei pagini (Legea 365/2002, art. 5). Campurile goale nu se afiseaza.">
 				<field name="denumireOficiala" type="text" default="Asociația cultural-istorică „Muzeul” Ianca" label="Denumirea exactă a asociației" />
@@ -75,7 +84,9 @@
 			<fieldset name="hero" label="Pagina de acasă">
 				<field name="heroImage" type="media" default="images/muzeu/hero-muzeu.jpg" label="Fotografia principală (hero)" description="Fotografie color; template-ul o afișează alb-negru și o colorează sub cursor." />
 				<field name="heroName" type="text" default="Muzeul Ianca" label="Titlul mare (primul cuvânt pe primul rând)" />
+				<field name="ascundeGoogle" type="radio" default="0" label="Ascunde site-ul de Google" description="Da: toate paginile primesc noindex (pentru o copie de test). La lansarea pe domeniul oficial trebuie să fie Nu." layout="joomla.form.field.radio.switcher"><option value="0">JNO</option><option value="1">JYES</option></field>
 				<field name="heroSub" type="text" default="Câmpia Brăilei · din 1999" label="Rândul de sub titlu" />
+				<field name="heroWhy" type="textarea" rows="2" default="Aviație, școala de altădată, o casă țărănească strămutată și căruțe pictate: povestea Câmpiei Brăilei, adunată de oamenii locului într-o singură curte." label="De ce merită drumul" description="O propoziție sub numele muzeului, pe prima pagină: ce vezi aici și nicăieri altundeva. Goală, nu apare." />
 				<field name="heroCta1Text" type="text" default="Planifică vizita" label="Buton 1: text" />
 				<field name="heroCta1Url" type="text" default="#vizita" label="Buton 1: link" />
 				<field name="heroCta2Text" type="text" default="Tur virtual" label="Buton 2: text" />

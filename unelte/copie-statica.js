@@ -5,7 +5,7 @@
     (index.html, despre-istoric.html, eveniment-....html)
   - pune css-ul, js-ul, pozele si fonturile in docs/assets si rescrie linkurile relativ
   - inlocuieste adresele localhost cu adresa de pe GitHub
-  - goleste codurile csrf.token ale sesiunilor Joomla
+  - goleste codurile csrf.token ale sesiunilor Joomla (si campurile ascunse cu ele din formulare)
   - pune pe fiecare pagina noindex (sa nu apara in Google) si o banda
     "Versiune de lucru, nu este site-ul oficial"
 
@@ -61,6 +61,8 @@ const curata = (html) => {
   html = html.split('http://localhost' + root).join(live);
   html = html.split('"' + root.replace(/\/$/, '').replace(/\//g, '\\/') + '"').join('"' + liveRoot + '"');
   html = html.replace(/"csrf\.token":"[0-9a-f]+"/g, '"csrf.token":""');
+  // si campul ascuns cu acelasi cod din formulare (de exemplu cel al asistentului)
+  html = html.replace(/name="[0-9a-f]{32}" value="1"/g, 'name="token" value=""');
   html = html.replace(/<meta name="robots"[^>]*>\s*/g, '');
   html = html.replace(/<head>/, '<head>\n\t' + robots);
   html = html.replace(/(<body[^>]*>)/, '$1\n' + banda);
@@ -93,6 +95,15 @@ const pages = [];
         const ver = /\.(css|js)$/i.test(rel) && /^\?[\w.-]+$/.test(query) ? query : '';
         return `${attr}="assets/${assetName(rel)}${ver}"`;
       }
+      return m;
+    });
+    // adresele complete din og:image si og:url (pentru WhatsApp / Facebook) duc la copia de pe GitHub
+    html = html.replace(/content="(https?:\/\/localhost[^"]*)"/g, (m, url) => {
+      const u = new URL(url);
+      if (!u.pathname.startsWith(root)) return m;
+      const rel = decodeURIComponent(u.pathname.slice(root.length));
+      if (/\.(png|jpe?g|webp)$/i.test(rel)) return `content="${live}assets/${assetName(rel)}"`;
+      if (isPage(rel)) return `content="${live}${pageFile(rel) === 'index.html' ? '' : pageFile(rel)}"`;
       return m;
     });
     const file = pageFile(p);

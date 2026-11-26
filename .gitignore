@@ -5,3 +5,9 @@ backup*.sql
 data_backup*/
 aria_logs_old*/
 .claude/
+
+# copii de rezerva, modelul si exporturile bazei de date nu ajung niciodata pe GitHub
+copie-de-rezerva/
+*.gguf
+*.jpa
+*.sql.gz

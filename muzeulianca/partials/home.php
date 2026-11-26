@@ -13,6 +13,8 @@
 
 defined('_JEXEC') or die;
 
+require_once JPATH_THEMES . '/muzeulianca/partials/limba.php';
+
 use Joomla\CMS\Factory;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Router\Route;
@@ -31,6 +33,8 @@ $img = static function ($path) {
 };
 // width si height pentru poze (vezi partials/img-size.php)
 $size = require __DIR__ . '/img-size.php';
+// varianta mica WebP a pozelor, pentru grile (vezi partials/mici.php)
+$mic  = require __DIR__ . '/mici.php';
 
 
 /*
@@ -44,13 +48,13 @@ $corpuriLink = $corpuri ? Route::_('index.php?Itemid=' . $corpuri->id) : '#';
 $sectiuni = array_map(static fn ($s) => $s + ['link' => $corpuriLink], require __DIR__ . '/sectiuni.php');
 
 $repere = [
-	['an' => '1995', 'titlu' => 'Primul pas',          'text' => 'Consiliul Local aprobă deschiderea unui muzeu în localul Școlii nr. 1.'],
-	['an' => '1998', 'titlu' => 'O casă a muzeului',   'text' => 'Muzeul primește clădirea din strada Gării nr. 9.'],
-	['an' => '1999', 'titlu' => 'Deschiderea',         'text' => 'La 1 decembrie, prof. Ion M. Bărbuceanu deschide oficial muzeul.'],
-	['an' => '2003', 'titlu' => 'Instituție culturală', 'text' => 'Ministerul Culturii aprobă înființarea „Muzeului Ianca”.'],
-	['an' => '2009', 'titlu' => 'Acreditarea',         'text' => 'Ordinul ministrului culturii nr. 2465 din 3 noiembrie 2009.'],
-	['an' => '2012', 'titlu' => 'Casa țărănească',     'text' => 'O casă din Oprișenești este strămutată în curtea muzeului.'],
-	['an' => 'Prezent', 'titlu' => '', 'text' => ''],
+	['an' => '1995', 'titlu' => mi_t('Primul pas'),          'text' => mi_t('Consiliul Local aprobă deschiderea unui muzeu în localul Școlii nr. 1.')],
+	['an' => '1998', 'titlu' => mi_t('O casă a muzeului'),   'text' => mi_t('Muzeul primește clădirea din strada Gării nr. 9.')],
+	['an' => '1999', 'titlu' => mi_t('Deschiderea'),         'text' => mi_t('La 1 decembrie, prof. Ion M. Bărbuceanu deschide oficial muzeul.')],
+	['an' => '2003', 'titlu' => mi_t('Instituție culturală'), 'text' => mi_t('Ministerul Culturii aprobă înființarea „Muzeului Ianca”.')],
+	['an' => '2009', 'titlu' => mi_t('Acreditarea'), 'text' => mi_t('Ordinul ministrului culturii nr. 2465 din 3 noiembrie 2009.')],
+	['an' => '2012', 'titlu' => mi_t('Casa țărănească'),     'text' => mi_t('O casă din Oprișenești este strămutată în curtea muzeului.')],
+	['an' => mi_t('Prezent'), 'titlu' => '', 'text' => ''],
 ];
 
 $aniActivitate = (int) date('Y') - 1999 - ((int) date('md') < 1201 ? 1 : 0);
@@ -112,6 +116,7 @@ $past      = array_slice($evData['trecut'], 0, 6);
 
 $anunturi = $loadArticles((string) $params->get('anunturiCategorie', 'anunturi'), 6);
 $anunturi = array_map(static function ($row) {
+	$row->title = mi_tr('articol', (int) $row->id, 'title', $row->title);
 	$row->link = Route::_(RouteHelper::getArticleRoute($row->id . ':' . $row->alias, $row->catid, $row->language));
 
 	return $row;
@@ -129,14 +134,14 @@ $istoricUrl    = $menuLink('istoric');
 $asociatieUrl  = $menuLink('asociatia');
 
 
-$renderEvent = static function ($ev, bool $featured, int $delay) use ($e, $size) {
+$renderEvent = static function ($ev, bool $featured, int $delay) use ($e, $size, $mic) {
 	$zi   = $ev->badgeTop;
 	$luna = $ev->monthOnly ? $ev->badgeBottom : explode(' ', $ev->badgeBottom)[0];
 	$lung = $ev->dateLong;
 	ob_start(); ?>
 	<article class="event<?php echo $featured ? ' event--featured' : ''; ?><?php echo $ev->image ? '' : ' event--noimg'; ?> reveal" style="--d:<?php echo $delay; ?>">
 		<div class="event__media">
-			<?php if ($ev->image) : ?><img src="<?php echo $e($ev->image); ?>"<?php echo $size($ev->image); ?> alt="" loading="lazy"><?php endif; ?>
+			<?php if ($ev->image) : ?><img src="<?php echo $e($mic($ev->image)); ?>"<?php echo $size($mic($ev->image)); ?> alt="" loading="lazy"><?php endif; ?>
 			<div class="event__date"><strong><?php echo $zi; ?></strong><span><?php echo $e($luna); ?></span></div>
 		</div>
 		<div class="event__body">
@@ -147,14 +152,14 @@ $renderEvent = static function ($ev, bool $featured, int $delay) use ($e, $size)
 			<h3><a href="<?php echo $e($ev->link); ?>"><?php echo $e($ev->title); ?></a></h3>
 			<?php if ($ev->teaser) : ?><p><?php echo $e($ev->teaser); ?></p><?php endif; ?>
 			<?php if ($featured) : ?>
-				<div class="countdown" data-countdown="<?php echo $ev->date->format(DATE_ATOM); ?>" aria-label="Timp rămas până la eveniment">
+				<div class="countdown" data-countdown="<?php echo $ev->date->format(DATE_ATOM); ?>" aria-label="<?php echo mi_t('Timp rămas până la eveniment'); ?>">
 					<div><strong data-d>0</strong><span>zile</span></div>
 					<div><strong data-h>00</strong><span>ore</span></div>
 					<div><strong data-m>00</strong><span>min</span></div>
 					<div><strong data-s>00</strong><span>sec</span></div>
 				</div>
 			<?php endif; ?>
-			<a class="link-arrow" href="<?php echo $e($ev->link); ?>">Detalii <svg width="16" height="16"><use href="#i-arrow"/></svg></a>
+			<a class="link-arrow" href="<?php echo $e($ev->link); ?>"><?php echo mi_t('Detalii'); ?> <svg width="16" height="16"><use href="#i-arrow"/></svg></a>
 		</div>
 	</article>
 	<?php return ob_get_clean();
@@ -164,11 +169,12 @@ $renderEvent = static function ($ev, bool $featured, int $delay) use ($e, $size)
 
 <!-- bannerul cu fotografia si felinarul -->
 <?php $hero = $img($params->get('heroImage', 'images/muzeu/hero-muzeu.jpg')); ?>
-<section class="hero" aria-label="Bun venit">
+<section class="hero" aria-label="<?php echo mi_t('Bun venit'); ?>">
 	<div class="hero__media" aria-hidden="true">
-		<img class="hero__img hero__img--bw" src="<?php echo $e($hero); ?>"<?php echo $size($hero); ?> alt="" fetchpriority="high">
+		<?php // poza din banner e prima care se vede: pe telefon varianta WebP de 640 px, pe calculator cea de 1600 px ?>
+		<img class="hero__img hero__img--bw" src="<?php echo $e($mic($hero, 1600)); ?>" srcset="<?php echo $e($mic($hero, 640)); ?> 640w, <?php echo $e($mic($hero, 1080)); ?> 1080w, <?php echo $e($mic($hero, 1600)); ?> 1600w" sizes="100vw"<?php echo $size($hero); ?> alt="" fetchpriority="high">
 		<!-- lumina: aceeasi fotografie, color, vazuta printr-un cerc cu margine moale -->
-		<div class="hero__spot"><img src="<?php echo $e($hero); ?>" alt=""></div>
+		<div class="hero__spot"><img src="<?php echo $e($mic($hero, 1600)); ?>" srcset="<?php echo $e($mic($hero, 640)); ?> 640w, <?php echo $e($mic($hero, 1080)); ?> 1080w, <?php echo $e($mic($hero, 1600)); ?> 1600w" sizes="100vw"<?php echo $size($mic($hero, 1600)); ?> alt=""></div>
 		<div class="hero__glow"></div>
 	</div>
 	<div class="hero__lantern" aria-hidden="true">
@@ -187,7 +193,11 @@ $renderEvent = static function ($ev, bool $featured, int $delay) use ($e, $size)
 	</div>
 	<div class="hero__content wrap">
 		<h1 class="hero__title"><span class="hero__line"><?php echo $e(trim((string) $params->get('heroName', 'Muzeul Ianca'))); ?></span></h1>
-		<p class="hero__sub"><?php echo $e($params->get('heroSub', 'Câmpia Brăilei · din 1999')); ?></p>
+		<p class="hero__sub"><?php echo $e(mi_param($params, 'heroSub', 'Câmpia Brăilei · din 1999')); ?></p>
+		<?php // de ce merita drumul pana la Ianca, intr-o propozitie (se schimba din setarile temei, campul "De ce merită drumul") ?>
+		<?php if ($why = trim((string) mi_tr('param', 0, 'heroWhy', (string) $params->get('heroWhy', mi_t('Aviație, școala de altădată, o casă țărănească strămutată și căruțe pictate: povestea Câmpiei Brăilei, adunată de oamenii locului într-o singură curte.'))))) : ?>
+			<p class="hero__why"><?php echo $e($why); ?></p>
+		<?php endif; ?>
 		<?php
 		// linkurile interne (index.php?...) trec prin router; al doilea buton duce implicit la pagina Tur virtual
 		$ctaUrl = static fn ($url) => str_starts_with((string) $url, 'index.php') ? Route::_($url) : (string) $url;
@@ -196,15 +206,15 @@ $renderEvent = static function ($ev, bool $featured, int $delay) use ($e, $size)
 		?>
 		<div class="hero__ctas">
 			<?php if ($params->get('heroCta1Text')) : ?>
-				<a class="btn" href="<?php echo $e($cta1); ?>"><?php echo $e($params->get('heroCta1Text')); ?> <svg><use href="#i-arrow"/></svg></a>
+				<a class="btn" href="<?php echo $e($cta1); ?>"><?php echo $e(mi_param($params, 'heroCta1Text')); ?> <svg><use href="#i-arrow"/></svg></a>
 			<?php endif; ?>
 			<?php if ($params->get('heroCta2Text') && $cta2) : ?>
-				<a class="link-arrow" href="<?php echo $e($cta2); ?>"><?php echo $e($params->get('heroCta2Text')); ?> <svg width="16" height="16"><use href="#i-arrow"/></svg></a>
+				<a class="link-arrow" href="<?php echo $e($cta2); ?>"><?php echo $e(mi_param($params, 'heroCta2Text')); ?> <svg width="16" height="16"><use href="#i-arrow"/></svg></a>
 			<?php endif; ?>
 		</div>
 	</div>
 	<div class="hero__scroll" aria-hidden="true">
-		<span>Descoperă</span>
+		<span><?php echo mi_t('Descoperă'); ?></span>
 		<svg class="hero__scroll-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15M6 13l6 6 6-6"/></svg>
 	</div>
 </section>
@@ -213,9 +223,9 @@ $renderEvent = static function ($ev, bool $featured, int $delay) use ($e, $size)
 <?php if ($this->countModules('home-anunturi')) : ?>
 	<jdoc:include type="modules" name="home-anunturi" style="none" />
 <?php elseif ($anunturi) : ?>
-	<section class="notice" aria-label="Anunțuri">
+	<section class="notice" aria-label="<?php echo mi_t('Anunțuri'); ?>">
 		<div class="wrap">
-			<span class="notice__label">Anunțuri</span>
+			<span class="notice__label"><?php echo mi_t('Anunțuri'); ?></span>
 			<div class="notice__track">
 				<div class="notice__rail">
 					<?php foreach ($anunturi as $a) : ?><a href="<?php echo $e($a->link); ?>"><?php echo $e($a->title); ?></a><?php endforeach; ?>
@@ -235,12 +245,12 @@ $renderEvent = static function ($ev, bool $featured, int $delay) use ($e, $size)
 	<section class="section events-section" id="evenimente">
 		<div class="wrap">
 			<div class="section__head">
-				<h2 class="reveal">Evenimente</h2>
-				<?php if ($evenimenteUrl) : ?><a class="link-arrow reveal" style="--d:1" href="<?php echo $e($evenimenteUrl); ?>">Toate evenimentele <svg width="16" height="16"><use href="#i-arrow"/></svg></a><?php endif; ?>
+				<h2 class="reveal"><?php echo mi_t('Evenimente'); ?></h2>
+				<?php if ($evenimenteUrl) : ?><a class="link-arrow reveal" style="--d:1" href="<?php echo $e($evenimenteUrl); ?>"><?php echo mi_t('Toate evenimentele'); ?> <svg width="16" height="16"><use href="#i-arrow"/></svg></a><?php endif; ?>
 			</div>
 
 			<?php if ($upcoming) : ?>
-				<h3 class="ev-label reveal">Urmează</h3>
+				<h3 class="ev-label reveal"><?php echo mi_t('Urmează'); ?></h3>
 				<div class="events events--upcoming">
 					<?php foreach ($upcoming as $i => $ev) { echo $renderEvent($ev, $i === 0, $i); } ?>
 				</div>
@@ -248,15 +258,15 @@ $renderEvent = static function ($ev, bool $featured, int $delay) use ($e, $size)
 
 			<?php if ($past) : ?>
 				<?php $lead = $past[0]; $side = array_slice($past, 1, 3); ?>
-				<?php if ($upcoming) : ?><h3 class="ev-label reveal">Au avut loc</h3><?php endif; ?>
+				<?php if ($upcoming) : ?><h3 class="ev-label reveal"><?php echo mi_t('Au avut loc'); ?></h3><?php endif; ?>
 				<div class="ev-mag">
 					<a class="ev-lead reveal" href="<?php echo $e($lead->link); ?>">
-						<span class="ev-lead__img<?php echo $lead->image ? '' : ' ev-noimg'; ?>"><?php if ($lead->image) : ?><img src="<?php echo $e($lead->image); ?>"<?php echo $size($lead->image); ?> alt="" loading="lazy"><?php endif; ?></span>
+						<span class="ev-lead__img<?php echo $lead->image ? '' : ' ev-noimg'; ?>"><?php if ($lead->image) : ?><img src="<?php echo $e($mic($lead->image)); ?>"<?php echo $size($mic($lead->image)); ?> alt="" loading="lazy"><?php endif; ?></span>
 						<span class="ev-date"><strong><?php echo $e($lead->badgeTop); ?></strong><span><?php echo $e($lead->badgeBottom); ?></span></span>
 						<span class="ev-lead__body">
 							<span class="ev-lead__title"><?php echo $e($lead->title); ?></span>
 							<?php if ($lead->teaser) : ?><span class="ev-lead__teaser"><?php echo $e($lead->teaser); ?></span><?php endif; ?>
-							<span class="ev-more">Citește <svg><use href="#i-arrow"/></svg></span>
+							<span class="ev-more"><?php echo mi_t('Citește'); ?> <svg><use href="#i-arrow"/></svg></span>
 						</span>
 					</a>
 					<?php if ($side) : ?>
@@ -264,7 +274,7 @@ $renderEvent = static function ($ev, bool $featured, int $delay) use ($e, $size)
 							<?php foreach ($side as $i => $ev) : ?>
 								<li class="reveal" style="--d:<?php echo $i + 1; ?>">
 									<a class="ev-card" href="<?php echo $e($ev->link); ?>">
-										<span class="ev-card__img<?php echo $ev->image ? '' : ' ev-noimg'; ?>"><?php if ($ev->image) : ?><img src="<?php echo $e($ev->image); ?>"<?php echo $size($ev->image); ?> alt="" loading="lazy"><?php endif; ?></span>
+										<span class="ev-card__img<?php echo $ev->image ? '' : ' ev-noimg'; ?>"><?php if ($ev->image) : ?><img src="<?php echo $e($mic($ev->image)); ?>"<?php echo $size($mic($ev->image)); ?> alt="" loading="lazy"><?php endif; ?></span>
 										<span class="ev-card__body">
 											<time class="ev-card__date" datetime="<?php echo $ev->date->format($ev->monthOnly ? 'Y-m' : 'Y-m-d'); ?>"><?php echo $e($ev->dateLong); ?></time>
 											<span class="ev-card__title"><?php echo $e($ev->title); ?></span>
@@ -278,7 +288,7 @@ $renderEvent = static function ($ev, bool $featured, int $delay) use ($e, $size)
 			<?php endif; ?>
 
 			<?php if (!$upcoming && !$past) : ?>
-				<p class="ev-empty">Momentan nu sunt evenimente publicate.</p>
+				<p class="ev-empty"><?php echo mi_t('Momentan nu sunt evenimente publicate.'); ?></p>
 			<?php endif; ?>
 		</div>
 	</section>
@@ -300,10 +310,10 @@ $folderPoze = static function (string $f): array {
 $randuri    = static fn (string $f) => is_file(JPATH_ROOT . '/images/muzeu/' . $f) ? count(file(JPATH_ROOT . '/images/muzeu/' . $f, FILE_SKIP_EMPTY_LINES)) : 0;
 $albumePoze = array_merge(...array_map($folderPoze, array_map(static fn ($d) => 'albume/' . basename($d), glob(JPATH_ROOT . '/images/muzeu/albume/*', GLOB_ONLYDIR) ?: [])) ?: [[]]);
 $colectii   = array_values(array_filter([
-	['titlu' => 'Etnografie', 'nota' => 'ștergare, scoarțe, unelte', 'nr' => $randuri('galerii/etnografie/inventar.txt'), 'ce' => 'obiecte', 'poze' => $folderPoze('galerii/etnografie'), 'link' => $menuLink('etnografie')],
-	['titlu' => 'Artă', 'nota' => 'tablourile Georgetei Crainic', 'nr' => $randuri('galerii/arta/inventar.txt'), 'ce' => 'obiecte', 'poze' => $folderPoze('galerii/arta'), 'link' => $menuLink('arta')],
-	['titlu' => 'Albumele foto', 'nota' => 'sală cu sală, pe corpuri', 'nr' => count($albumePoze), 'ce' => 'fotografii', 'poze' => $albumePoze, 'link' => $menuLink('galerii-foto')],
-	['titlu' => 'Scanări 3D', 'nota' => 'obiecte de întors pe toate părțile', 'nr' => count($folderPoze('scanari-3d')), 'ce' => 'obiecte', 'poze' => $folderPoze('scanari-3d'), 'link' => $menuLink('galerii-foto')],
+	['titlu' => mi_t('Etnografie'), 'nota' => mi_t('ștergare, scoarțe, unelte'), 'nr' => $randuri('galerii/etnografie/inventar.txt'), 'ce' => mi_t('obiecte'), 'poze' => $folderPoze('galerii/etnografie'), 'link' => $menuLink('etnografie')],
+	['titlu' => mi_t('Artă'), 'nota' => mi_t('tablourile Georgetei Crainic'), 'nr' => $randuri('galerii/arta/inventar.txt'), 'ce' => mi_t('obiecte'), 'poze' => $folderPoze('galerii/arta'), 'link' => $menuLink('arta')],
+	['titlu' => mi_t('Albumele foto'), 'nota' => mi_t('sală cu sală, pe corpuri'), 'nr' => count($albumePoze), 'ce' => mi_t('fotografii'), 'poze' => $albumePoze, 'link' => $menuLink('galerii-foto')],
+	['titlu' => mi_t('Scanări 3D'), 'nota' => mi_t('obiecte de întors pe toate părțile'), 'nr' => count($folderPoze('scanari-3d')), 'ce' => mi_t('obiecte'), 'poze' => $folderPoze('scanari-3d'), 'link' => $menuLink('galerii-foto')],
 ], static fn ($c) => $c['nr'] > 0 && $c['link']));
 $fisierUrl = static fn (string $f) => Uri::root(true) . '/' . str_replace('%2F', '/', rawurlencode(ltrim(str_replace([JPATH_ROOT, '\\'], ['', '/'], $f), '/')));
 ?>
@@ -313,24 +323,77 @@ $fisierUrl = static fn (string $f) => Uri::root(true) . '/' . str_replace('%2F',
 		<div class="wrap">
 			<div class="section__head">
 				<div>
-					<p class="eyebrow">Colecțiile</p>
-					<h2 id="colectii-titlu" class="split">Ce păstrează muzeul</h2>
+					<p class="eyebrow"><?php echo mi_t('Colecțiile'); ?></p>
+					<h2 id="colectii-titlu" class="split"><?php echo mi_t('Ce păstrează muzeul'); ?></h2>
 				</div>
-				<p class="hand-note reveal" style="--d:2">obiecte strânse din casă în casă</p>
+				<p class="hand-note reveal" style="--d:2"><?php echo mi_t('obiecte strânse din casă în casă'); ?></p>
 			</div>
 			<div class="coll-grid">
 				<?php foreach ($colectii as $k => $c) : ?>
 					<?php $coperta = $c['poze'][(int) floor(count($c['poze']) / 3)] ?? ($c['poze'][0] ?? ''); ?>
 					<a class="coll reveal" style="--d:<?php echo $k; ?>" href="<?php echo $e($c['link']); ?>" data-tilt>
-						<span class="coll__img develop"><?php if ($coperta) : ?><img src="<?php echo $e($fisierUrl($coperta)); ?>"<?php echo $size($fisierUrl($coperta)); ?> alt="" loading="lazy"><?php endif; ?></span>
+						<span class="coll__img develop"><?php if ($coperta) : ?><img src="<?php echo $e($mic($fisierUrl($coperta))); ?>"<?php echo $size($mic($fisierUrl($coperta))); ?> alt="" loading="lazy"><?php endif; ?></span>
 						<span class="coll__body">
 							<span class="coll__nr"><span data-count="<?php echo $c['nr']; ?>"><?php echo $c['nr']; ?></span> <?php echo $e($c['ce']); ?></span>
 							<span class="coll__title"><?php echo $e($c['titlu']); ?></span>
 							<span class="coll__note"><?php echo $e($c['nota']); ?></span>
-							<span class="coll__more">Vedeți colecția <svg><use href="#i-arrow"/></svg></span>
+							<span class="coll__more"><?php echo mi_t('Vedeți colecția'); ?> <svg><use href="#i-arrow"/></svg></span>
 						</span>
 					</a>
 				<?php endforeach; ?>
+			</div>
+		</div>
+	</section>
+<?php endif; ?>
+
+<?php
+/*
+  Obiectul lunii: cel mai nou articol din categoria "Obiectul lunii".
+  Muzeul adauga unul pe luna (o poza buna si un text scurt), iar aici apare singur.
+  Nu are pagina lui: daca obiectul are scanare 3D (campul "Scanarea 3D" din
+  formular), poza si butonul deschid direct obiectul in 3D, pe tot ecranul.
+  Fara scanare, ramane doar poza cu textul. Fara articole, sectiunea nu apare.
+*/
+$obiect = $loadArticles('obiectul-lunii', 1)[0] ?? null;
+if ($obiect) {
+	// titlul si textul obiectului in limba paginii (traduse automat, partials/limba.php)
+	$obiect->title     = mi_tr('articol', (int) $obiect->id, 'title', $obiect->title);
+	$obiect->introtext = mi_tr('articol', (int) $obiect->id, 'introtext', (string) $obiect->introtext);
+}
+if ($obiect) :
+	$oImg   = json_decode((string) $obiect->images);
+	$oImg   = $img(($oImg->image_intro ?? '') ?: ($oImg->image_fulltext ?? ''));
+	$oText  = trim(preg_replace('/\s+/', ' ', strip_tags((string) $obiect->introtext)));
+	$luni   = ['ianuarie', 'februarie', 'martie', 'aprilie', 'mai', 'iunie', 'iulie', 'august', 'septembrie', 'octombrie', 'noiembrie', 'decembrie'];
+	$oLuna  = Factory::getDate($obiect->publish_up ?: 'now');
+	// scanarea 3D aleasa in formular (id-ul modelului Sketchfab)
+	$dbo    = Factory::getContainer()->get(DatabaseInterface::class);
+	$model  = (string) $dbo->setQuery("SELECT v.value FROM #__fields_values v JOIN #__fields f ON f.id = v.field_id WHERE f.name = 'model-3d' AND f.state = 1 AND v.item_id = " . $dbo->quote((string) $obiect->id))->loadResult();
+	$model  = preg_match('/^[0-9a-f]{32}$/', $model) ? $model : '';
+	// cine a facut scanarea (licenta CC BY cere autorul), vezi partials/credit-3d.php
+	$cr     = $model ? (require __DIR__ . '/credit-3d.php')($model) : null;
+	$crAttr = $cr ? ' data-credit="' . $e($cr['autor']) . '" data-credit-url="' . $e($cr['url']) . '" data-credit-lic="' . $e($cr['licenta']) . '"' : '';
+	?>
+	<section class="section obj-month" aria-labelledby="obiect-titlu">
+		<div class="wrap obj-month__grid">
+			<?php if ($oImg && $model) : ?>
+				<button type="button" class="obj-month__img obj-month__img--3d reveal" data-model="<?php echo $e($model); ?>" data-model-title="<?php echo $e($obiect->title); ?>"<?php echo $crAttr; ?> aria-label="<?php echo mi_t('Rotește în 3D'); ?>: <?php echo $e($obiect->title); ?>">
+					<span class="gal-3d__img"><img src="<?php echo $e($mic($oImg)); ?>"<?php echo $size($mic($oImg)); ?> alt="" loading="lazy"><span class="gal-3d__copy" aria-hidden="true"><?php echo mi_t('Scanare 3D'); ?>: <?php echo $e($cr['scurt']); ?></span></span>
+					<span class="obj-month__badge" aria-hidden="true"><svg><use href="#i-360"/></svg>3D</span>
+				</button>
+			<?php elseif ($oImg) : ?>
+				<span class="obj-month__img reveal"><img src="<?php echo $e($mic($oImg)); ?>"<?php echo $size($mic($oImg)); ?> alt="<?php echo $e($obiect->title); ?>" loading="lazy"></span>
+			<?php endif; ?>
+			<div class="obj-month__body">
+				<p class="eyebrow"><?php echo mi_t('Obiectul lunii ·'); ?> <?php echo $e($luni[(int) $oLuna->format('n') - 1] . ' ' . $oLuna->format('Y')); ?></p>
+				<h2 id="obiect-titlu" class="split"><?php echo $e($obiect->title); ?></h2>
+				<p class="hand-note"><?php echo mi_t('un obiect, o poveste, în fiecare lună'); ?></p>
+				<div class="obj-month__text reveal" style="--d:1"><?php echo nl2br($e($oText)); ?></div>
+				<?php if ($model) : ?>
+					<p class="obj-month__links reveal" style="--d:2">
+						<button type="button" class="btn" data-model="<?php echo $e($model); ?>" data-model-title="<?php echo $e($obiect->title); ?>"<?php echo $crAttr; ?>><svg aria-hidden="true"><use href="#i-360"/></svg> <?php echo mi_t('Rotește obiectul în 3D'); ?></button>
+					</p>
+				<?php endif; ?>
 			</div>
 		</div>
 	</section>
@@ -348,7 +411,7 @@ $fisierUrl = static fn (string $f) => Uri::root(true) . '/' . str_replace('%2F',
 		<div class="wrap">
 			<div class="intro">
 				<div class="intro__media reveal">
-					<figure class="reveal-img"><img src="<?php echo $e($img('images/muzeu/prezentare.jpg')); ?>"<?php echo $size($img('images/muzeu/prezentare.jpg')); ?> alt="Instrumente muzicale vechi și costum popular în secția de etnografie" loading="lazy"></figure>
+					<figure class="reveal-img"><img src="<?php echo $e($mic($img('images/muzeu/prezentare.jpg'))); ?>"<?php echo $size($mic($img('images/muzeu/prezentare.jpg'))); ?> alt="<?php echo mi_t('Instrumente muzicale vechi și costum popular în secția de etnografie'); ?>" loading="lazy"></figure>
 					<svg class="intro__seal" viewBox="0 0 120 120" aria-hidden="true">
 						<defs><path id="seal-path" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs>
 						<circle cx="60" cy="60" r="58" />
@@ -357,14 +420,14 @@ $fisierUrl = static fn (string $f) => Uri::root(true) . '/' . str_replace('%2F',
 					</svg>
 				</div>
 				<div class="intro__text">
-					<p class="eyebrow">Muzeul în cifre</p>
-					<h2 class="split">Despre muzeu</h2>
-					<p class="hand-note">adunat cu răbdare, casă cu casă</p>
+					<p class="eyebrow"><?php echo mi_t('Muzeul în cifre'); ?></p>
+					<h2 class="split"><?php echo mi_t('Despre muzeu'); ?></h2>
+					<p class="hand-note"><?php echo mi_t('adunat cu răbdare, casă cu casă'); ?></p>
 					<div class="stitch-sm" aria-hidden="true"></div>
-					<p class="lead reveal" style="--d:1">Deschis la 1 decembrie 1999 de prof. Ion M. Bărbuceanu, muzeul păstrează obiecte de uz casnic, unelte, costume populare, documente de istorie locală și o colecție de istoria aviației.</p>
+					<p class="lead reveal" style="--d:1"><?php echo mi_t('Deschis la 1 decembrie 1999 de prof. Ion M. Bărbuceanu, muzeul păstrează obiecte de uz casnic, unelte, costume populare, documente de istorie locală și o colecție de istoria aviației.'); ?></p>
 					<dl class="about-figs">
-						<div class="figure reveal" style="--d:2"><dt>ani de activitate</dt><dd data-count="<?php echo $aniActivitate; ?>"><?php echo $aniActivitate; ?></dd></div>
-						<div class="figure reveal" style="--d:3"><dt>corpuri de clădire</dt><dd data-count="4">4</dd></div>
+						<div class="figure reveal" style="--d:2"><dt><?php echo mi_t('ani de activitate'); ?></dt><dd data-count="<?php echo $aniActivitate; ?>"><?php echo $aniActivitate; ?></dd></div>
+						<div class="figure reveal" style="--d:3"><dt><?php echo mi_t('corpuri de clădire'); ?></dt><dd data-count="4">4</dd></div>
 						<?php
 						// exponatele din catalogul selectiv: cate un rand in fiecare inventar.txt (Etnografie, Artă, Științe)
 						$exponate = 0;
@@ -372,10 +435,10 @@ $fisierUrl = static fn (string $f) => Uri::root(true) . '/' . str_replace('%2F',
 							$exponate += count(array_filter(file($inv, FILE_IGNORE_NEW_LINES), static fn ($r) => trim($r) !== ''));
 						}
 						?>
-						<div class="figure reveal" style="--d:4"><dt>exponate în catalog</dt><dd data-count="<?php echo $exponate; ?>"><?php echo $exponate; ?></dd></div>
-						<div class="figure reveal" style="--d:5"><dt>evenimente în arhivă</dt><dd data-count="<?php echo count($evData['all']); ?>"><?php echo count($evData['all']); ?></dd></div>
+						<div class="figure reveal" style="--d:4"><dt><?php echo mi_t('exponate în catalog'); ?></dt><dd data-count="<?php echo $exponate; ?>"><?php echo $exponate; ?></dd></div>
+						<div class="figure reveal" style="--d:5"><dt><?php echo mi_t('evenimente în arhivă'); ?></dt><dd data-count="<?php echo count($evData['all']); ?>"><?php echo count($evData['all']); ?></dd></div>
 					</dl>
-					<?php if ($asociatieUrl) : ?><a class="link-arrow reveal" style="--d:6" href="<?php echo $e($asociatieUrl); ?>">Asociația „Muzeul” Ianca <svg width="16" height="16"><use href="#i-arrow"/></svg></a><?php endif; ?>
+					<?php if ($asociatieUrl) : ?><a class="link-arrow reveal" style="--d:6" href="<?php echo $e($asociatieUrl); ?>"><?php echo mi_t('Asociația „Muzeul” Ianca'); ?> <svg width="16" height="16"><use href="#i-arrow"/></svg></a><?php endif; ?>
 				</div>
 			</div>
 		</div>
@@ -389,8 +452,8 @@ $fisierUrl = static fn (string $f) => Uri::root(true) . '/' . str_replace('%2F',
 	<section class="section section--dark history-section" id="istoric">
 		<div class="wrap">
 			<div class="section__head">
-				<h2 class="reveal">Scurt istoric</h2>
-				<?php if ($istoricUrl) : ?><a class="link-arrow reveal" style="--d:1" href="<?php echo $e($istoricUrl); ?>">Toată cronologia <svg width="16" height="16"><use href="#i-arrow"/></svg></a><?php endif; ?>
+				<h2 class="reveal"><?php echo mi_t('Scurt istoric'); ?></h2>
+				<?php if ($istoricUrl) : ?><a class="link-arrow reveal" style="--d:1" href="<?php echo $e($istoricUrl); ?>"><?php echo mi_t('Toată cronologia'); ?> <svg width="16" height="16"><use href="#i-arrow"/></svg></a><?php endif; ?>
 			</div>
 			<div class="timeline">
 				<div class="timeline__line" aria-hidden="true"><span></span></div>
@@ -417,16 +480,16 @@ $fisierUrl = static fn (string $f) => Uri::root(true) . '/' . str_replace('%2F',
 	<section class="section halls-section" id="sectiuni">
 		<div class="wrap">
 			<div class="section__head">
-				<h2 class="reveal">Secțiunile muzeului</h2>
+				<h2 class="reveal"><?php echo mi_t('Secțiunile muzeului'); ?></h2>
 			</div>
 			<div class="halls reveal" style="--d:1">
 				<?php foreach ($sectiuni as $i => $s) : ?>
 					<a class="hall" href="<?php echo $e($s['link']); ?>">
-						<span class="hall__img"><img src="<?php echo $e($img($s['img'])); ?>"<?php echo $size($img($s['img'])); ?> alt="" loading="lazy"></span>
+						<span class="hall__img"><img src="<?php echo $e($mic($img($s['img']))); ?>"<?php echo $size($mic($img($s['img']))); ?> alt="" loading="lazy"></span>
 						<span class="hall__body">
 							<span class="hall__title"><?php echo $e($s['titlu']); ?></span>
 							<span class="hall__text"><?php echo $e($s['text']); ?></span>
-							<span class="hall__more">Descoperă <svg><use href="#i-arrow"/></svg></span>
+							<span class="hall__more"><?php echo mi_t('Descoperă'); ?> <svg><use href="#i-arrow"/></svg></span>
 						</span>
 					</a>
 				<?php endforeach; ?>
@@ -440,18 +503,18 @@ $fisierUrl = static fn (string $f) => Uri::root(true) . '/' . str_replace('%2F',
 	<section class="tour-band" aria-labelledby="tur-titlu">
 		<div class="wrap tour-band__grid">
 			<div class="tour-band__text">
-				<p class="eyebrow">Tur virtual 360°</p>
-				<h2 id="tur-titlu" class="split">Intrați în muzeu de oriunde</h2>
-				<p class="hand-note">patru corpuri, patru plimbări</p>
-				<a class="btn btn--ghost" href="<?php echo $e($turUrl); ?>">Pornește turul <svg><use href="#i-arrow"/></svg></a>
+				<p class="eyebrow"><?php echo mi_t('Tur virtual 360°'); ?></p>
+				<h2 id="tur-titlu" class="split"><?php echo mi_t('Intrați în muzeu de oriunde'); ?></h2>
+				<p class="hand-note"><?php echo mi_t('patru corpuri, patru plimbări'); ?></p>
+				<a class="btn btn--ghost" href="<?php echo $e($turUrl); ?>"><?php echo mi_t('Pornește turul'); ?> <svg><use href="#i-arrow"/></svg></a>
 			</div>
 			<ul class="tour-band__doors">
 				<?php foreach ($sectiuni as $i => $s) : ?>
 					<li class="door reveal" style="--d:<?php echo $i; ?>">
 						<a href="<?php echo $e($turUrl); ?>#tour-<?php echo $i; ?>-acasa">
-							<span class="door__img"><img src="<?php echo $e($img($s['img'])); ?>"<?php echo $size($img($s['img'])); ?> alt="" loading="lazy"></span>
+							<span class="door__img"><img src="<?php echo $e($mic($img($s['img']))); ?>"<?php echo $size($mic($img($s['img']))); ?> alt="" loading="lazy"></span>
 							<span class="door__leaf" aria-hidden="true"></span>
-							<span class="door__letter"><small>Corpul</small><?php echo $e($s['corp']); ?></span>
+							<span class="door__letter"><small><?php echo mi_t('Corpul'); ?></small><?php echo $e($s['corp']); ?></span>
 							<span class="door__name"><?php echo $e($s['titlu']); ?></span>
 						</a>
 					</li>
@@ -468,15 +531,15 @@ $fisierUrl = static fn (string $f) => Uri::root(true) . '/' . str_replace('%2F',
 	<section class="section" id="vizita">
 		<div class="wrap visit">
 			<div class="visit__card reveal">
-				<h2>Vizitează muzeul</h2>
-				<?php $orarJs = array_map(static fn ($z) => ['zi' => $z['zi'], 'de' => $z['deschis'], 'la' => $z['inchis']], (require __DIR__ . '/orar.php')($params)); ?>
-				<p class="vz-status vz-status--small" data-status data-orar="<?php echo $e(json_encode($orarJs, JSON_UNESCAPED_UNICODE)); ?>"><span class="vz-status__dot" aria-hidden="true"></span><span data-status-text><?php echo $e($params->get('program')); ?></span></p>
+				<h2><?php echo mi_t('Vizitează muzeul'); ?></h2>
+				<?php $orarJs = array_map(static fn ($z) => ['zi' => $z['nume'], 'de' => $z['deschis'], 'la' => $z['inchis']], (require __DIR__ . '/orar.php')($params)); ?>
+				<p class="vz-status vz-status--small" data-status data-orar="<?php echo $e(json_encode($orarJs, JSON_UNESCAPED_UNICODE)); ?>"><span class="vz-status__dot" aria-hidden="true"></span><span data-status-text><?php echo $e(mi_param($params, 'program')); ?></span></p>
 				<div class="visit__rows">
-					<div class="visit__row"><svg><use href="#i-clock"/></svg><div><strong>Program</strong><?php echo $e($params->get('program')); ?></div></div>
-					<div class="visit__row"><svg><use href="#i-pin"/></svg><div><strong>Adresă</strong><?php echo $e($params->get('adresa')); ?></div></div>
-					<div class="visit__row"><svg><use href="#i-phone"/></svg><div><strong>Telefon</strong><a href="<?php echo $e($telLink); ?>"><?php echo $e($telefon); ?></a></div></div>
+					<div class="visit__row"><svg><use href="#i-clock"/></svg><div><strong><?php echo mi_t('Program'); ?></strong><?php echo $e(mi_param($params, 'program')); ?></div></div>
+					<div class="visit__row"><svg><use href="#i-pin"/></svg><div><strong><?php echo mi_t('Adresă'); ?></strong><?php echo $e(mi_param($params, 'adresa')); ?></div></div>
+					<div class="visit__row"><svg><use href="#i-phone"/></svg><div><strong><?php echo mi_t('Telefon'); ?></strong><a href="<?php echo $e($telLink); ?>"><?php echo $e($telefon); ?></a></div></div>
 				</div>
-				<?php if ($bilete) : ?><a class="btn" href="<?php echo $e($bilete); ?>" target="_blank" rel="noopener">Cumpără bilete <svg><use href="#i-arrow"/></svg></a><?php endif; ?>
+				<?php if ($bilete) : ?><a class="btn" href="<?php echo $e($bilete); ?>" target="_blank" rel="noopener"><?php echo mi_t('Cumpără bilete'); ?> <svg><use href="#i-arrow"/></svg></a><?php endif; ?>
 			</div>
 			<?php require __DIR__ . '/harta.php'; ?>
 		</div>

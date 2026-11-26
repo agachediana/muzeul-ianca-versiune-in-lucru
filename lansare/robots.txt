@@ -1,0 +1,9 @@
+# Muzeul Ianca: Google poate citi tot site-ul public
+User-agent: *
+Disallow: /administrator/
+Disallow: /api/
+Disallow: /cli/
+Disallow: /tmp/
+Disallow: /index.php/cautare
+
+Sitemap: https://www.muzeulianca.ro/sitemap.xml
