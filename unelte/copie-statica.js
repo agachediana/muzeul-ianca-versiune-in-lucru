@@ -97,6 +97,14 @@ const pages = [];
       }
       return m;
     });
+    // srcset (aceeasi poza in mai multe marimi, de exemplu fotografia din banner): fiecare marime
+    // ajunge si ea in assets; altfel browserul alege o marime cu adresa din XAMPP si poza lipseste pe GitHub
+    html = html.replace(/srcset="([^"]*)"/g, (m, lista) => 'srcset="' + lista.split(',').map((c) => {
+      const [url, ...rest] = c.trim().split(/\s+/);
+      if (!url || !url.startsWith(root)) return c.trim();
+      const rel = decodeURIComponent(url.slice(root.length).split('?')[0]);
+      return /\.(png|jpe?g|gif|webp|svg)$/i.test(rel) ? ['assets/' + assetName(rel), ...rest].join(' ') : c.trim();
+    }).join(', ') + '"');
     // adresele complete din og:image si og:url (pentru WhatsApp / Facebook) duc la copia de pe GitHub
     html = html.replace(/content="(https?:\/\/localhost[^"]*)"/g, (m, url) => {
       const u = new URL(url);
