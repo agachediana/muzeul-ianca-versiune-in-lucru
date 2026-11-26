@@ -29,6 +29,8 @@ $active = $menu->getActive();
 $isHome = $active && (int) $active->home === 1;
 
 $this->getWebAssetManager()->usePreset('template.muzeulianca');
+// functiile adaugate in noiembrie 2026 (media/js/muzeu-extra.js): contact, corpuri, galerii, povesti, dislexie, vizite
+$this->getWebAssetManager()->useStyle('template.muzeulianca.extra')->useScript('template.muzeulianca.extra');
 // scriptul de baza Joomla nu trebuie sa opreasca desenarea paginii: se incarca dupa (viteza pe telefon)
 foreach (['core', 'messages'] as $script) {
 	if ($this->getWebAssetManager()->assetExists('script', $script)) {
@@ -194,6 +196,7 @@ if ($isPanel) {
 	<jdoc:include type="metas" />
 	<jdoc:include type="styles" />
 	<jdoc:include type="scripts" />
+	<script>window.MI_API = <?php echo json_encode(rtrim(trim((string) $params->get('apiUrl', 'https://muzeu.savingdog.win/api')), '/')); ?>;</script>
 </head>
 <body class="<?php echo $isHome ? 'is-home' : 'is-page'; ?><?php echo $ownHead ? ' has-own-head' : ''; ?> <?php echo $e($pageClass); ?>">
 

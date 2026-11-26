@@ -7,7 +7,7 @@
 -->
 <extension type="template" client="site" method="upgrade">
 	<name>muzeulianca</name>
-	<version>2.10.0</version>
+	<version>2.11.0</version>
 	<creationDate>2026-10</creationDate>
 	<author>Muzeul Ianca</author>
 	<copyright>(C) 2026 Asociația cultural-istorică „Muzeul” Ianca</copyright>
@@ -74,6 +74,7 @@
 				<field name="asistentMod" type="list" default="model" label="Cum răspunde" description="Fără model: asistentul răspunde pe loc, doar din paginile site-ului (program, bilete, inventar, clădiri, evenimente, texte), fără niciun program pornit pe calculator și fără așteptare. Cu modelul: răspunsul e formulat de Gemma (trebuie pornit llama-server); dacă modelul nu răspunde, vine tot răspunsul fără model."><option value="fara">Fără model (răspuns pe loc, recomandat)</option><option value="model">Cu modelul muzeului (Gemma)</option></field>
 				<field name="asistentUrl" type="url" default="http://127.0.0.1:8080" label="Adresa modelului (llama-server)" description="De obicei rămâne http://127.0.0.1:8080, când modelul rulează pe același calculator cu site-ul. Când modelul e pe alt calculator (de exemplu laptopul muzeului), aici vine adresa lui publică, cu https." />
 				<field name="asistentCheie" type="password" default="" filter="raw" autocomplete="off" label="Cheia de acces a modelului" description="Aceeași cheie ca la pornirea modelului (llama-server --api-key). Obligatorie când modelul e pe alt calculator, ca nimeni altcineva să nu-l poată folosi. Gol = fără cheie (doar pe același calculator)." />
+				<field name="apiUrl" type="url" default="https://muzeu.savingdog.win/api" label="Adresa serviciului site-ului" description="Serviciul mic care numără vizitele (fără cookie-uri) și primește mesajele din formularul Contact. Panoul cu vizite și mesaje: aceeași adresă + /panou. Vezi NOTA-DE-LA-CRISTIAN.md." />
 			</fieldset>
 			<fieldset name="identitate" label="Date de identificare" description="Apar in subsolul fiecarei pagini (Legea 365/2002, art. 5). Campurile goale nu se afiseaza.">
 				<field name="denumireOficiala" type="text" default="Asociația cultural-istorică „Muzeul” Ianca" label="Denumirea exactă a asociației" />

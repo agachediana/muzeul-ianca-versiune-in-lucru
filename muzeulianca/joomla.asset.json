@@ -16,43 +16,84 @@
       "type": "script",
       "uri": "vendor/gsap.min.js",
       "version": "3.12.5",
-      "attributes": { "defer": true }
+      "attributes": {
+        "defer": true
+      }
     },
     {
       "name": "template.muzeulianca.scrolltrigger",
       "type": "script",
       "uri": "vendor/ScrollTrigger.min.js",
       "version": "3.12.5",
-      "attributes": { "defer": true },
-      "dependencies": ["template.muzeulianca.gsap"]
+      "attributes": {
+        "defer": true
+      },
+      "dependencies": [
+        "template.muzeulianca.gsap"
+      ]
     },
     {
       "name": "template.muzeulianca.flip",
       "type": "script",
       "uri": "vendor/Flip.min.js",
       "version": "3.12.5",
-      "attributes": { "defer": true },
-      "dependencies": ["template.muzeulianca.gsap"]
+      "attributes": {
+        "defer": true
+      },
+      "dependencies": [
+        "template.muzeulianca.gsap"
+      ]
     },
     {
       "name": "template.muzeulianca",
       "type": "style",
       "uri": "template.css",
       "version": "2.9.26",
-      "dependencies": ["template.muzeulianca.fonts"]
+      "dependencies": [
+        "template.muzeulianca.fonts"
+      ]
     },
     {
       "name": "template.muzeulianca",
       "type": "script",
       "uri": "template.js",
       "version": "2.9.26",
-      "attributes": { "defer": true },
-      "dependencies": ["template.muzeulianca.gsap", "template.muzeulianca.scrolltrigger"]
+      "attributes": {
+        "defer": true
+      },
+      "dependencies": [
+        "template.muzeulianca.gsap",
+        "template.muzeulianca.scrolltrigger"
+      ]
+    },
+    {
+      "name": "template.muzeulianca.extra",
+      "type": "style",
+      "uri": "muzeu-extra.css",
+      "version": "2.11.0",
+      "dependencies": [
+        "template.muzeulianca"
+      ]
+    },
+    {
+      "name": "template.muzeulianca.extra",
+      "type": "script",
+      "uri": "muzeu-extra.js",
+      "version": "2.11.0",
+      "attributes": {
+        "defer": true
+      },
+      "dependencies": [
+        "template.muzeulianca"
+      ]
     },
     {
       "name": "template.muzeulianca",
       "type": "preset",
-      "dependencies": ["template.muzeulianca#style", "template.muzeulianca#script"]
+      "dependencies": [
+        "template.muzeulianca#style",
+        "template.muzeulianca#script"
+      ]
     }
   ]
 }
