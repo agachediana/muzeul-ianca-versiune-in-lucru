@@ -216,7 +216,7 @@ if ($isPanel) {
 			</div>
 			<?php // limba site-ului: aceeasi pagina in alta limba (vezi partials/limba.php) ?>
 			<details class="langs" data-langs>
-				<summary class="a11y__open" aria-label="<?php echo mi_t('Limba site-ului'); ?>: <?php echo $e(mi_limbi()[mi_limba()]['nume']); ?>"><svg aria-hidden="true"><use href="#i-globe"/></svg><span aria-hidden="true"><?php echo strtoupper(mi_limba()); ?></span></summary>
+				<summary class="a11y__open" aria-label="<?php echo strtoupper(mi_limba()); ?>, <?php echo mi_t('Limba site-ului'); ?>: <?php echo $e(mi_limbi()[mi_limba()]['nume']); ?>"><svg aria-hidden="true"><use href="#i-globe"/></svg><span aria-hidden="true"><?php echo strtoupper(mi_limba()); ?></span></summary>
 				<ul class="langs__list">
 					<?php foreach (mi_limbi() as $cod => $l) : ?>
 						<li><a href="<?php echo $e(mi_url($cod)); ?>" hreflang="<?php echo $cod; ?>" lang="<?php echo $cod; ?>"<?php echo $cod === mi_limba() ? ' aria-current="true"' : ''; ?>><span class="langs__code" aria-hidden="true"><?php echo strtoupper($cod); ?></span><?php echo $e($l['nume']); ?></a></li>
@@ -485,7 +485,7 @@ $linkList = static function (array $links) use ($e) {
 */
 $aiItem = $params->get('asistentActiv', 0) ? $menu->getItems('alias', 'asistent', true) : null;
 ?>
-<button class="ai-fab" type="button" aria-expanded="false" aria-controls="ai-panel">
+<button class="ai-fab" type="button" aria-label="<?php echo mi_t('Întreabă muzeul'); ?>" aria-expanded="false" aria-controls="ai-panel">
 	<span class="ai-fab__ic" aria-hidden="true"><svg class="ai-fab__chat"><use href="#i-chat"/></svg><svg class="ai-fab__x"><use href="#i-x"/></svg></span>
 	<span class="ai-fab__txt"><?php echo mi_t('Întreabă muzeul'); ?></span>
 </button>
