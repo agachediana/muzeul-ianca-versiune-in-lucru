@@ -1,0 +1,25 @@
+# Linkul public temporar spre site-ul din XAMPP (Cloudflare Tunnel, ...trycloudflare.com)
+# Se adauga in .htaccess-ul site-ului din XAMPP doar cat e pornit linkul; pe serverul oficial NU.
+# Cererile venite prin legatura au antetul CF-Connecting-IP (il pune Cloudflare):
+# - paginile nu intra in Google (X-Robots-Tag noindex)
+# - Joomla afla ca vizitatorul e pe HTTPS (legatura e https), ca adresele sa iasa cu https
+# Administrarea (/administrator) si Panoul muzeului sunt deschise si prin link (pentru
+# evaluator), cu intrarea obisnuita din Joomla (nume de utilizator si parola).
+# Ca sa le blocati din nou prin link, se pun la loc regulile de mai jos (scoase din comentariu).
+
+<IfModule mod_setenvif.c>
+  SetEnvIf CF-Connecting-IP . PRIN_LEGATURA=1
+  SetEnvIf CF-Visitor "https" HTTPS=on
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Robots-Tag "noindex, nofollow" env=PRIN_LEGATURA
+</IfModule>
+
+# <IfModule mod_rewrite.c>
+#   RewriteEngine On
+#   RewriteCond %{HTTP:CF-Connecting-IP} .
+#   RewriteRule ^administrator - [F,L]
+#   RewriteCond %{HTTP:CF-Connecting-IP} .
+#   RewriteRule ^index\.php/([a-z]{2}/)?(panou|panou-intrare|adauga-[a-z-]+)(/|$) - [F,L]
+# </IfModule>

@@ -144,7 +144,11 @@ function mi_articol(object $item): bool
 		$item->fulltext  = $full;
 		$item->text      = HTMLHelper::_('content.prepare', $intro . ($full !== '' ? ' ' . $full : ''), '', 'com_content.article');
 		$tradus          = true;
-		mi_corp_tradus(true);
+		// stirile, comunicatele (nota cp-nota) si textele legale (mi-legal-limba) au traducerea scrisa de mana,
+		// sau raman voit in romana: fara nota „traducere automata” sub text
+		if (!preg_match('/class="(cp-nota|mi-legal-limba)"/', $intro)) {
+			mi_corp_tradus(true);
+		}
 	}
 	if (!empty($item->metadesc)) {
 		$doc->setDescription($item->metadesc);

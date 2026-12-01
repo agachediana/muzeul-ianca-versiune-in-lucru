@@ -1,0 +1,5 @@
+pdf.js 6.5.438 (Mozilla, licenta Apache 2.0, LICENSE.txt), din pachetul npm pdfjs-dist, varianta legacy
+(merge si in browsere mai vechi: Chrome, Edge, Firefox, Safari din ultimii ani).
+Fisierele .mjs au fost redenumite .js ca orice server sa le trimita ca JavaScript.
+wasm/, standard_fonts/, cmaps/, iccs/: pentru pozele JPEG 2000, fonturi si culori.
+Le foloseste js/album.js (albumul aniversar din pagina Istoric muzeu).

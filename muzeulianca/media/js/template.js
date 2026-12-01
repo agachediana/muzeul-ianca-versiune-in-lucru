@@ -1545,6 +1545,7 @@
       video.preload = 'auto';
       video.poster = d.img || '';
       video.src = d.video;
+      subtitrari(video, d.vtt);
       video.setAttribute('aria-label', d.title);
       screen.appendChild(video);
       screen.classList.add('is-playing');
@@ -1721,6 +1722,7 @@
         v.controls = true;
         v.playsInline = true;
         v.src = a.href;
+        subtitrari(v, a.getAttribute('data-vtt'));
         if (img) v.poster = img.src;
         box.replaceChild(v, btn);
         var p = v.play();
@@ -1728,6 +1730,22 @@
         v.focus();
       });
     });
+  }
+
+  /*
+     Subtitrarile in romana ale videoclipurilor: fisiere text statice (.vtt) din images/subtitrari,
+     date playerului de povesti.php si default.php prin data-vtt. Pornesc din prima; din player
+     (butonul CC) se pot opri.
+  */
+  function subtitrari(video, src) {
+    if (!src) return;
+    var tr = document.createElement('track');
+    tr.kind = 'subtitles';
+    tr.srclang = 'ro';
+    tr.label = 'Română';
+    tr.src = src;
+    tr.default = true;
+    video.appendChild(tr);
   }
 
   /*

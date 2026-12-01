@@ -48,7 +48,7 @@
       "name": "template.muzeulianca",
       "type": "style",
       "uri": "template.css",
-      "version": "2.9.26",
+      "version": "2.9.27",
       "dependencies": [
         "template.muzeulianca.fonts"
       ]
@@ -57,7 +57,7 @@
       "name": "template.muzeulianca",
       "type": "script",
       "uri": "template.js",
-      "version": "2.9.26",
+      "version": "2.9.27",
       "attributes": {
         "defer": true
       },
@@ -70,7 +70,7 @@
       "name": "template.muzeulianca.extra",
       "type": "style",
       "uri": "muzeu-extra.css",
-      "version": "2.11.0",
+      "version": "2.12.2",
       "dependencies": [
         "template.muzeulianca"
       ]
@@ -79,7 +79,7 @@
       "name": "template.muzeulianca.extra",
       "type": "script",
       "uri": "muzeu-extra.js",
-      "version": "2.11.0",
+      "version": "2.12.2",
       "attributes": {
         "defer": true
       },

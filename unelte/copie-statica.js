@@ -72,6 +72,7 @@ const curata = (html) => {
 const queue = [''];
 const seen = new Set(queue);
 const pages = [];
+let pdfjs = false;
 
 (async () => {
   while (queue.length) {
@@ -81,7 +82,11 @@ const pages = [];
     let html = await res.text();
 
     // linkurile spre site (href, src) devin relative
-    html = html.replace(/(href|src|poster|content)="(\/[^"]*)"/g, (m, attr, url) => {
+    // pdf.js (albumul de pe Muzeul pe scurt) are nevoie de folderul lui intreg (wasm, fonturi...):
+    // il copiem la sfarsit in assets/pdfjs/
+    html = html.replace(/data-pdfjs="[^"]*\/js\/vendor\/pdfjs\/"/g, () => { pdfjs = true; return 'data-pdfjs="assets/pdfjs/"'; });
+    // data-pdf (albumul) si data-vtt (subtitrarile interviurilor) sunt fisiere, ca src
+    html = html.replace(/(href|src|poster|content|data-pdf|data-vtt)="(\/[^"]*)"/g, (m, attr, url) => {
       if (!url.startsWith(root)) return m;
       const [full, hash = ''] = url.split('#');
       const rel = full.slice(root.length).split('?')[0];
@@ -90,7 +95,7 @@ const pages = [];
         if (!seen.has(rel)) { seen.add(rel); queue.push(rel); }
         return `${attr}="${pageFile(rel)}${hash ? '#' + hash : ''}"`;
       }
-      if (/\.(css|js|png|jpe?g|gif|webp|svg|ico|woff2?|ttf|mp4|pdf)$/i.test(rel)) {
+      if (/\.(css|js|png|jpe?g|gif|webp|svg|ico|woff2?|ttf|mp4|pdf|vtt)$/i.test(rel)) {
         // css si js isi pastreaza versiunea (?2.5.2), ca browserul sa ia varianta noua dupa fiecare actualizare
         const ver = /\.(css|js)$/i.test(rel) && /^\?[\w.-]+$/.test(query) ? query : '';
         return `${attr}="assets/${assetName(rel)}${ver}"`;
@@ -136,6 +141,11 @@ const pages = [];
     }
     fs.writeFileSync(path.join(out, 'assets', name), buf);
     bytes += buf.length;
+  }
+  if (pdfjs) {
+    // folderul pdf.js luat direct din tema (aceleasi fisiere ca pe site)
+    const din = path.join(__dirname, '..', 'muzeulianca', 'media', 'js', 'vendor', 'pdfjs');
+    fs.cpSync(din, path.join(out, 'assets', 'pdfjs'), { recursive: true });
   }
   // fara Jekyll, GitHub Pages serveste fisierele exact cum sunt
   fs.writeFileSync(path.join(out, '.nojekyll'), '');

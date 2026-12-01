@@ -81,7 +81,29 @@ if (mi_limba() !== 'ro') {
 	$app->getDispatcher()->addListener('onAfterRender', static function () use ($app) {
 		$html = (string) $app->getBody();
 		$nume = mi_t('Muzeul Ianca');
+		// textul lasat intentionat in romana (un bloc cu lang="ro", de exemplu textele legale sau restul unui
+		// comunicat) ramane neschimbat: il scoatem pe durata inlocuirii si il punem la loc
+		$pastrate = [];
+		$pozitie  = 0;
+		while (preg_match('#<(div|section|article|p)\b[^>]*\slang="ro"[^>]*>#i', $html, $m, PREG_OFFSET_CAPTURE, $pozitie)) {
+			$tag   = strtolower($m[1][0]);
+			$start = $m[0][1];
+			$i     = $start + strlen($m[0][0]);
+			$nivel = 1;
+			while ($nivel > 0 && preg_match('#<(/?)' . $tag . '\b[^>]*>#i', $html, $t, PREG_OFFSET_CAPTURE, $i)) {
+				$nivel += $t[1][0] === '/' ? -1 : 1;
+				$i      = $t[0][1] + strlen($t[0][0]);
+			}
+			if ($nivel > 0) {
+				break;
+			}
+			$cheie            = '<!--mi-ro-' . count($pastrate) . '-->';
+			$pastrate[$cheie] = substr($html, $start, $i - $start);
+			$html             = substr_replace($html, $cheie, $start, $i - $start);
+			$pozitie          = $start + strlen($cheie);
+		}
 		$html = str_replace(['Muzeul Ianca', 'MUZEUL IANCA', 'Muzeului Ianca', 'Muzeul „Ianca”', 'Muzeul “Ianca”'], [$nume, mb_strtoupper($nume), $nume, $nume, $nume], $html);
+		$html = strtr($html, $pastrate);
 		// titlurile legaturilor RSS puse de Joomla („Știri - ...”)
 		$html = preg_replace_callback('#(<link\b[^>]*rel="alternate"[^>]*title=")([^"]*?)( [-–] [^"]*)?"#u', static fn ($m) => $m[1] . htmlspecialchars(mi_titlu(html_entity_decode($m[2])), ENT_QUOTES, 'UTF-8') . ($m[3] ?? '') . '"', $html);
 		$l    = mi_limba();
@@ -339,7 +361,7 @@ $lg = static function (string $ro) {
 	$t = [
 		'Declarație de accesibilitate' => ['en' => 'Accessibility statement', 'fr' => 'Déclaration d’accessibilité', 'de' => 'Erklärung zur Barrierefreiheit', 'es' => 'Declaración de accesibilidad'],
 		'Termeni de utilizare'         => ['en' => 'Terms of use', 'fr' => 'Conditions d’utilisation', 'de' => 'Nutzungsbedingungen', 'es' => 'Condiciones de uso'],
-		'Sediu: '                      => ['en' => 'Registered office: ', 'fr' => 'Siège : ', 'de' => 'Sitz: ', 'es' => 'Sede: '],
+		'Sediu: '                      => ['en' => 'Registered office: ', 'fr' => 'Siège: ', 'de' => 'Sitz: ', 'es' => 'Sede: '],
 		'Nr. în Registrul asociațiilor și fundațiilor: ' => ['en' => 'No. in the Register of Associations and Foundations: ', 'fr' => 'N° au Registre des associations et fondations : ', 'de' => 'Nr. im Register der Vereine und Stiftungen: ', 'es' => 'N.º en el Registro de asociaciones y fundaciones: '],
 	];
 

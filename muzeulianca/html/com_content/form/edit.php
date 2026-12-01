@@ -95,6 +95,28 @@ $upload = Route::_('index.php?option=com_media&task=api.files&format=json&mediat
 				</div>
 			</section>
 
+			<?php
+			// previzualizarea traducerii (js/traducere.js: traducatorul inclus in Google Chrome, fara serviciu extern)
+			$wa->registerAndUseScript('template.muzeulianca.traducere', 'media/templates/site/muzeulianca/js/traducere.js', ['version' => (string) @filemtime(JPATH_ROOT . '/media/templates/site/muzeulianca/js/traducere.js')], ['defer' => true]);
+			?>
+			<section class="pm-step pm-tr" data-pm-tr>
+				<p class="pm-step__nr" aria-hidden="true">✓</p>
+				<div class="pm-step__body">
+					<p class="pm-step__q">Cum se va citi în celelalte limbi</p>
+					<p class="pm-help" data-pm-tr-info>Site-ul se citește în română, engleză, franceză, germană și spaniolă. După „Salvează”, panoul traduce automat titlul și textul, direct în browser (Google Chrome). Aici vedeți dinainte cum va arăta traducerea.</p>
+					<div class="pm-tr__limbi" role="tablist" aria-label="Limba">
+						<?php foreach (['en' => 'English', 'fr' => 'Français', 'de' => 'Deutsch', 'es' => 'Español'] as $cod => $numeL) : ?>
+							<button type="button" class="pm-btn" role="tab" data-pm-tr-limba="<?php echo $cod; ?>" aria-selected="<?php echo $cod === 'en' ? 'true' : 'false'; ?>"><?php echo $numeL; ?></button>
+						<?php endforeach; ?>
+						<button type="button" class="btn" data-pm-tr-arata>Arată traducerea</button>
+					</div>
+					<div class="pm-tr__rez" data-pm-tr-rez aria-live="polite" hidden>
+						<p class="pm-tr__titlu" data-pm-tr-titlu></p>
+						<div class="pm-tr__text" data-pm-tr-text></div>
+					</div>
+				</div>
+			</section>
+
 			<?php if ($alias === 'evenimente') : ?>
 				<!-- data evenimentului: campuri obisnuite, puse in campurile Joomla de script -->
 				<section class="pm-step" data-pm-date>
@@ -278,4 +300,72 @@ $upload = Route::_('index.php?option=com_media&task=api.files&format=json&mediat
     }, true);
   });
 })();
+
+/*
+  Previzualizarea traducerii: titlul si textul de acum, traduse in limba aleasa de
+  traducatorul inclus in Google Chrome (js/traducere.js). Nu se salveaza nimic aici:
+  traducerea pe site o face panoul dupa „Salvează”.
+*/
+document.addEventListener('DOMContentLoaded', function () {
+  var box = document.querySelector('[data-pm-tr]');
+  if (!box) return;
+  var info = box.querySelector('[data-pm-tr-info]');
+  var rez = box.querySelector('[data-pm-tr-rez]');
+  var arata = box.querySelector('[data-pm-tr-arata]');
+  var limba = 'en';
+  var nume = { en: 'engleză', fr: 'franceză', de: 'germană', es: 'spaniolă' };
+  if (!window.MiTraduce || !MiTraduce.exista()) {
+    info.textContent = 'Previzualizarea și traducerea automată se fac în Google Chrome (versiunea 138 sau mai nouă). În acest browser articolul se salvează în română și se traduce data viitoare când deschideți panoul în Chrome.';
+    box.querySelector('.pm-tr__limbi').hidden = true;
+    return;
+  }
+  var textul = function () {
+    try {
+      if (window.Joomla && Joomla.editors && Joomla.editors.instances && Joomla.editors.instances.jform_articletext) {
+        return Joomla.editors.instances.jform_articletext.getValue();
+      }
+    } catch (e) {}
+    var t = document.getElementById('jform_articletext');
+    return t ? t.value : '';
+  };
+  var traduce = function () {
+    var titlu = (document.getElementById('jform_title') || {}).value || '';
+    var text = textul();
+    if (!titlu.trim() && !text.trim()) { info.textContent = 'Scrieți întâi titlul și textul, apoi apăsați „Arată traducerea”.'; return; }
+    rez.hidden = false;
+    box.querySelector('[data-pm-tr-titlu]').textContent = 'Se traduce în ' + nume[limba] + '…';
+    box.querySelector('[data-pm-tr-text]').innerHTML = '';
+    MiTraduce.pregateste([limba], function (l, p) {
+      box.querySelector('[data-pm-tr-titlu]').textContent = 'Chrome descarcă limba ' + nume[l] + ' (o singură dată): ' + Math.round(p * 100) + '%';
+    }).then(function () {
+      return Promise.all([MiTraduce.text(titlu, limba), MiTraduce.html(text, limba)]);
+    }).then(function (r) {
+      box.querySelector('[data-pm-tr-titlu]').textContent = r[0];
+      // previzualizarea: doar textul tradus, fara scripturi (e textul scris aici, tradus)
+      var tpl = document.createElement('template');
+      tpl.innerHTML = r[1];
+      tpl.content.querySelectorAll('script, iframe, object, embed').forEach(function (x) { x.remove(); });
+      var t = box.querySelector('[data-pm-tr-text]');
+      t.innerHTML = '';
+      t.appendChild(tpl.content);
+      t.setAttribute('lang', limba);
+    }).catch(function () {
+      box.querySelector('[data-pm-tr-titlu]').textContent = 'Traducerea nu a mers acum. Încercați din nou peste puțin timp.';
+    });
+  };
+  box.querySelectorAll('[data-pm-tr-limba]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      limba = b.getAttribute('data-pm-tr-limba');
+      box.querySelectorAll('[data-pm-tr-limba]').forEach(function (x) { x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
+      if (!rez.hidden) traduce();
+    });
+  });
+  arata.addEventListener('click', traduce);
+  MiTraduce.stare('en').then(function (s) {
+    if (s === 'unavailable') {
+      info.textContent = 'Acest browser nu poate traduce din română. Folosiți Google Chrome (versiunea 138 sau mai nouă) pentru previzualizare și traducerea automată.';
+      box.querySelector('.pm-tr__limbi').hidden = true;
+    }
+  });
+});
 </script>

@@ -28,6 +28,12 @@ $item   = $this->item;
 // in alta limba decat romana: titlul si textul tradus automat, daca exista (partials/limba.php)
 mi_articol($item);
 $params = $item->params;
+// subtitrarile in romana ale videoclipului din articol (fisier text static images/subtitrari/<alias>.ro.vtt):
+// le pune playerul (initVideo din template.js) daca fisierul exista
+$vtt = 'images/subtitrari/' . $item->alias . '.ro.vtt';
+if (is_file(JPATH_ROOT . '/' . $vtt) && str_contains((string) $item->text, 'video-link')) {
+	$item->text = preg_replace('#<a\b(?=[^>]*class="[^"]*video-link)#', '<a data-vtt="' . htmlspecialchars(\Joomla\CMS\Uri\Uri::root(true) . '/' . $vtt . '?' . filemtime(JPATH_ROOT . '/' . $vtt), ENT_QUOTES, 'UTF-8') . '"', (string) $item->text, 1);
+}
 // titlul: cel din elementul de meniu daca e setat acolo, altfel titlul articolului
 $title  = $this->params->get('show_page_heading') && $this->params->get('page_heading')
 	? $this->params->get('page_heading')
@@ -44,6 +50,15 @@ $active  = $app->getMenu()->getActive();
 $parinte = $active && $active->parent_id > 1 ? $app->getMenu()->getItem($active->parent_id) : null;
 // (la o poveste deschisa din Povesti ale locului, numele paginii povestilor)
 $eyebrow = mi_titlu($parinte ? $parinte->title : ($active && ($active->query['view'] ?? '') === 'category' ? $active->title : 'Muzeul Ianca'));
+// un comunicat de presa (categoria lui are alias comunicate-presa): „Comunicat de presă”, sau „Din arhivă”
+// pentru textele alcatuite din articolele vechi, ca pe muzeu.savingdog.win
+if (($item->category_alias ?? '') === 'comunicate-presa') {
+	$eyebrow = mi_t(str_starts_with((string) $item->alias, 'din-arhiva') ? 'Din arhivă' : 'Comunicat de presă');
+}
+// o stire deschisa din pagina Stiri: deasupra „Știri” (numele paginii), nu „Știri și evenimente”
+if (($item->category_alias ?? '') === 'stiri' && $active && ($active->query['view'] ?? '') === 'category') {
+	$eyebrow = mi_titlu($active->title);
+}
 
 // nota de mana de sub titlu, pentru paginile din Despre muzeu
 $note = [

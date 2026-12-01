@@ -46,14 +46,16 @@ if (!trim((string) $item->metadesc)) {
 			<?php if ($parti['intrebari']) : ?>
 				<div class="evp-head__meta">
 					<p class="evp-head__range"><?php echo count($parti['intrebari']); ?> <?php echo mi_t('de repere ·'); ?> <?php echo $e($parti['intrebari'][0]['q']); ?> – <?php echo $e(end($parti['intrebari'])['q']); ?></p>
-					<?php // legatura spre cartea muzeului (unelte/continut-carte.php), doar daca e in meniu ?>
-					<?php if ($carte = $app->getMenu()->getItems('alias', 'muzeul-pe-scurt', true)) : ?>
-						<p class="carte-link"><a class="link-arrow" href="<?php echo $e(\Joomla\CMS\Router\Route::_('index.php?Itemid=' . $carte->id)); ?>" hreflang="ro" lang="ro">Muzeul pe scurt: 12 file, cu PDF de descărcat<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+					<?php // sageata spre Muzeul pe scurt (albumul aniversar ca o carte), in aceeasi fila, ca pe muzeu.savingdog.win ?>
+					<?php // cartea e doar in romana, deci legatura apare doar pe site-ul romanesc ?>
+					<?php if (mi_limba() === 'ro' && ($carte = $app->getMenu()->getItems('alias', 'muzeul-pe-scurt', true))) : ?>
+						<p class="carte-link"><a class="link-arrow" href="<?php echo $e(\Joomla\CMS\Router\Route::_('index.php?Itemid=' . $carte->id)); ?>">Muzeul pe scurt: albumul aniversar, răsfoit filă cu filă<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
 					<?php endif; ?>
 				</div>
 			<?php endif; ?>
 		</div>
 	</header>
+
 
 	<?php if (trim(strip_tags($parti['inceput'])) !== '') : ?>
 		<div class="content vz-text"><div class="wrap"><div class="item-page__body"><?php echo $parti['inceput']; ?></div></div></div>

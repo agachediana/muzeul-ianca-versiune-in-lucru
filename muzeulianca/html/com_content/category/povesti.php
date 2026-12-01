@@ -78,6 +78,9 @@ foreach ($rows as $r) {
 		'film'  => html_entity_decode($film),
 		// durata videoclipului, pusa in link de unelte/site-vechi/povesti.php (data-durata="4:16")
 		'durata' => preg_match('#data-durata="(\d+:\d\d)"#', $html, $dm) ? $dm[1] : '',
+		// subtitrarile in romana (fisier text static), daca exista: images/subtitrari/<alias>.ro.vtt
+		'vtt'    => is_file(JPATH_ROOT . '/images/subtitrari/' . $r->alias . '.ro.vtt')
+			? Uri::root(true) . '/images/subtitrari/' . $r->alias . '.ro.vtt?' . filemtime(JPATH_ROOT . '/images/subtitrari/' . $r->alias . '.ro.vtt') : '',
 	];
 	if ($film) {
 		$video[] = $p;
@@ -185,7 +188,7 @@ foreach ($rows as $r) {
 							<a class="pv-item" href="<?php echo $e($v->link); ?>"<?php echo $k === 0 ? ' aria-current="true"' : ''; ?>
 								data-cinema-item data-video="<?php echo $e($v->film); ?>" data-title="<?php echo $e($v->title); ?>"
 								data-text="<?php echo $e(HTMLHelper::_('string.truncate', $v->lead, 320, true, false)); ?>"
-								data-img="<?php echo $e($v->img ? $mic($v->img) : ''); ?>" data-time="<?php echo $e($v->durata); ?>">
+								data-img="<?php echo $e($v->img ? $mic($v->img) : ''); ?>" data-time="<?php echo $e($v->durata); ?>"<?php echo $v->vtt ? ' data-vtt="' . $e($v->vtt) . '"' : ''; ?>>
 								<span class="pv-item__img">
 									<?php if ($v->img) : ?><img src="<?php echo $e($mic($v->img)); ?>"<?php echo $size($mic($v->img)); ?> alt="" loading="lazy"><?php endif; ?>
 									<span class="pv-item__now" aria-hidden="true"><span></span><span></span><span></span></span>

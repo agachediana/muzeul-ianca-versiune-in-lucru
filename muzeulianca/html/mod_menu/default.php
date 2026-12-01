@@ -15,6 +15,22 @@ require_once JPATH_THEMES . '/muzeulianca/partials/limba.php';
 
 $e = static fn ($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
 
+// „Muzeul pe scurt” (cartea muzeului) e doar in romana: in celelalte limbi nu apare in meniul de sus
+// (ramane in subsol), ca pe muzeu.savingdog.win
+if (mi_limba() !== 'ro') {
+	$list = array_values($list);
+	foreach ($list as $k => $it) {
+		if ($it->alias === 'muzeul-pe-scurt' && !$it->deeper) {
+			// daca era ultimul din submeniu, inchiderea submeniului trece la elementul dinainte
+			if ($it->shallower && $k > 0) {
+				$list[$k - 1]->shallower  = true;
+				$list[$k - 1]->level_diff = $it->level_diff;
+			}
+			unset($list[$k]);
+		}
+	}
+}
+
 // nivelul de baza al meniului, de obicei 1
 $base = $list ? (int) reset($list)->level : 1;
 

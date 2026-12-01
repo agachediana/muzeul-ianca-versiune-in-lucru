@@ -97,7 +97,12 @@ $stiri = array_map(static function ($r) use ($tz, $luni) {
 	$images = json_decode((string) $r->images);
 	$img    = ($images->image_intro ?? '') ?: ($images->image_fulltext ?? '');
 	$img    = $img ? HTMLHelper::_('cleanImageURL', $img)->url : '';
-	$text   = trim(preg_replace('/\s+/', ' ', strip_tags($r->introtext . ' ' . $r->fulltext)));
+	// stirile propuse (cu nota „Text propus, în curs de aprobare”, cp-nota) n-au inca o data aprobata:
+	// in lista nota apare o singura data, deasupra, iar rezumatul incepe cu textul stirii (ca pe muzeu.savingdog.win)
+	$corp    = $r->introtext . ' ' . $r->fulltext;
+	$propusa = str_contains($corp, 'class="cp-nota"');
+	$corp    = preg_replace('#<p class="cp-nota">.*?</p>|<p><a class="link-arrow"[^>]*>.*?</a></p>#su', '', $corp);
+	$text    = trim(preg_replace('/\s+/', ' ', strip_tags($corp)));
 
 	return (object) [
 		'title' => $r->title,
@@ -109,6 +114,7 @@ $stiri = array_map(static function ($r) use ($tz, $luni) {
 		'zi'    => $d->format('j') . ' ' . $luni[(int) $d->format('n') - 1] . ' ' . $d->format('Y'),
 		'luna'  => $luni[(int) $d->format('n') - 1] . ' ' . $d->format('Y'),
 		'tip'   => empty($r->eveniment) ? '' : mi_t('Eveniment'),
+		'propusa' => $propusa,
 	];
 }, $rows);
 
@@ -133,6 +139,9 @@ $arhiva  = [];
 		<?php if (!$lead) : ?>
 			<p class="gz-empty"><?php echo mi_t('Primul număr al gazetei este în pregătire.'); ?></p>
 		<?php else : ?>
+			<?php if (array_filter($stiri, static fn ($s) => $s->propusa)) : ?>
+				<p class="cp-nota"><?php echo mi_t('Text propus, în curs de aprobare de către muzeu.'); ?></p>
+			<?php endif; ?>
 			<!-- articolul principal -->
 			<article class="gz-lead">
 				<?php if ($lead->img) : ?>
@@ -141,7 +150,7 @@ $arhiva  = [];
 					</a>
 				<?php endif; ?>
 				<div class="gz-lead__body">
-					<p class="gz-date"><?php if ($lead->tip) : ?><span class="gz-tag"><?php echo $e($lead->tip); ?></span><?php endif; ?><time datetime="<?php echo $lead->date->format('Y-m-d'); ?>"><?php echo $e($lead->zi); ?></time></p>
+					<?php if (!$lead->propusa) : ?><p class="gz-date"><?php if ($lead->tip) : ?><span class="gz-tag"><?php echo $e($lead->tip); ?></span><?php endif; ?><time datetime="<?php echo $lead->date->format('Y-m-d'); ?>"><?php echo $e($lead->zi); ?></time></p><?php endif; ?>
 					<h2 class="gz-lead__title press"><a href="<?php echo $e($lead->link); ?>"><?php echo $e($lead->title); ?></a></h2>
 					<?php // fara introducerea lunga: titlul, data si poza spun destul, restul e pe pagina stirii ?>
 					<a class="link-arrow" href="<?php echo $e($lead->link); ?>"><?php echo mi_t('Citește tot'); ?> <svg width="16" height="16"><use href="#i-arrow"/></svg></a>
@@ -156,7 +165,7 @@ $arhiva  = [];
 							<?php if ($s->img) : ?>
 								<a class="gz-col__img develop" href="<?php echo $e($s->link); ?>" tabindex="-1" aria-hidden="true"><img src="<?php echo $e($mic($s->img)); ?>"<?php echo $size($mic($s->img)); ?> alt="" loading="lazy"></a>
 							<?php endif; ?>
-							<p class="gz-date"><?php if ($s->tip) : ?><span class="gz-tag"><?php echo $e($s->tip); ?></span><?php endif; ?><time datetime="<?php echo $s->date->format('Y-m-d'); ?>"><?php echo $e($s->zi); ?></time></p>
+							<?php if (!$s->propusa) : ?><p class="gz-date"><?php if ($s->tip) : ?><span class="gz-tag"><?php echo $e($s->tip); ?></span><?php endif; ?><time datetime="<?php echo $s->date->format('Y-m-d'); ?>"><?php echo $e($s->zi); ?></time></p><?php endif; ?>
 							<h3 class="gz-col__title"><a href="<?php echo $e($s->link); ?>"><?php echo $e($s->title); ?></a></h3>
 							<?php if ($s->text) : ?><p class="gz-col__text"><?php echo $e(HTMLHelper::_('string.truncate', $s->text, 220, true, false)); ?></p><?php endif; ?>
 						</article>

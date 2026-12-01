@@ -46,16 +46,17 @@ $pdfRel = 'media/templates/site/muzeulianca/pdf/muzeul-ianca-pe-scurt.pdf';
 $pdfFis = JPATH_ROOT . '/' . $pdfRel;
 $pdfMb  = is_file($pdfFis) ? number_format(filesize($pdfFis) / 1048576, 1, ',', '') . ' MB' : '';
 ?>
-<article class="carte-page">
-	<header class="evp-head">
-		<div class="wrap">
-			<p class="eyebrow"><?php echo mi_t('Despre'); ?></p>
-			<h1 class="evp-head__title"><span><?php echo $e($item->title); ?></span></h1>
-			<p class="hand-note" aria-hidden="true">muzeul în <?php echo $n; ?> file</p>
-		</div>
-	</header>
-	<div class="content">
-		<div class="wrap">
+<header class="evp-head">
+	<div class="wrap">
+		<p class="eyebrow"><?php echo mi_t('Despre'); ?></p>
+		<h1 class="evp-head__title"><span><?php echo $e($item->title); ?></span></h1>
+		<p class="hand-note" aria-hidden="true">muzeul în <?php echo $n; ?> file</p>
+	</div>
+</header>
+<div class="content">
+	<div class="wrap">
+		<?php // aceeasi structura ca pagina de pe muzeu.savingdog.win: cartea in article.item-page (latime 820px) ?>
+		<article class="item-page">
 			<div class="item-page__body">
 				<?php echo $inainte; ?>
 				<div class="carte" data-carte>
@@ -89,6 +90,6 @@ $pdfMb  = is_file($pdfFis) ? number_format(filesize($pdfFis) / 1048576, 1, ',', 
 					</div>
 				</div>
 			</div>
-		</div>
+		</article>
 	</div>
-</article>
+</div>

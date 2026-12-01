@@ -22,6 +22,7 @@
 		<filename>joomla.asset.json</filename>
 		<folder>html</folder>
 		<folder>partials</folder>
+		<folder>limbi</folder>
 	</files>
 
 	<media destination="templates/site/muzeulianca" folder="media">

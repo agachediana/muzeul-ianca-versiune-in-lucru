@@ -110,7 +110,15 @@ if (!Session::checkToken('post')) {
   proba=1: fara limita de intrebari; 2: doar butoanele si fragmentele; 3: mesajele pentru model.
 */
 $ip    = (string) $in->server->getString('REMOTE_ADDR');
-$proba = in_array($ip, ['127.0.0.1', '::1'], true)
+// prin legatura Cloudflare (linkul temporar sau un proxy pe acelasi calculator) cererea pare sa vina
+// de pe calculatorul local: adresa reala a vizitatorului e in antetul pus de Cloudflare
+$cf    = (string) $in->server->getString('HTTP_CF_CONNECTING_IP');
+$local = in_array($ip, ['127.0.0.1', '::1'], true);
+if ($local && $cf !== '') {
+	$ip    = $cf;
+	$local = false;
+}
+$proba = $local
 	&& hash_equals(hash_hmac('sha256', 'proba', $secret), (string) $in->server->getString('HTTP_X_MUZEU_PROBA'))
 	? (int) $in->post->getInt('proba', 0) : 0;
 

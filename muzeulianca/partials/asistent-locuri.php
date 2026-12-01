@@ -96,7 +96,7 @@ return static function ($params): array {
 		['confidentialitate', 'Politica de confidențialitate', 'Politica de confidențialitate: ce date personale prelucrează site-ul și de ce, cookie-urile, mesajele trimise din formular, asistentul, cât timp se păstrează datele și drepturile dumneavoastră.'],
 		['accesibilitate', 'Declarație de accesibilitate', 'Declarația de accesibilitate: cât de accesibil este site-ul, panoul Accesibilitate (mărimea textului, contrast ridicat, mod dislexie și altele), ce nu merge încă și cui scrieți dacă nu puteți folosi site-ul.'],
 		['comunicate-de-presa', 'Comunicate de presă', 'Comunicate de presă: textele oficiale ale muzeului pentru jurnaliști.'],
-		['muzeul-pe-scurt', 'Muzeul pe scurt', 'Muzeul pe scurt: broșura muzeului, o carte de 12 file despre muzeu, de citit pe site sau de descărcat ca PDF.'],
+		['muzeul-pe-scurt', 'Muzeul pe scurt', 'Muzeul pe scurt: albumul aniversar al muzeului, o carte de 52 de pagini de răsfoit pe site, filă cu filă, sau de descărcat ca PDF.'],
 	];
 	foreach ($pagini as [$alias, $nume, $text]) {
 		if ($u = $link($alias)) {

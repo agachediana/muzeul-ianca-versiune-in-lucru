@@ -26,16 +26,19 @@
 	<link href="assets/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180">
 
 	<link href="assets/fonts.min.css?2.0.0" rel="stylesheet">
-	<link href="assets/template.min.css?2.9.26" rel="stylesheet">
+	<link href="assets/template.min.css?2.9.27" rel="stylesheet">
+	<link href="assets/muzeu-extra.css?2.12.2" rel="stylesheet">
 	<link href="assets/joomla-alert.min.css?0.4.1" rel="stylesheet">
 
 	<script src="assets/gsap.min.js?3.12.5" defer></script>
 	<script src="assets/ScrollTrigger.min.js?3.12.5" defer></script>
-	<script src="assets/template.min.js?2.9.26" defer></script>
+	<script src="assets/template.min.js?2.9.27" defer></script>
+	<script src="assets/muzeu-extra.js?2.12.2" defer></script>
 	<script type="application/json" class="joomla-script-options new">{"joomla.jtext":{"ERROR":"Erreur","MESSAGE":"Message","NOTICE":"Annonce","WARNING":"Alerte","SUCCESS":"Succès","JCLOSE":"Fermer","JOK":"OK","JOPEN":"Ouvrir"},"system.paths":{"root":"\/muzeul-ianca-versiune-in-lucru","rootFull":"https:\/\/agachediana.github.io\/muzeul-ianca-versiune-in-lucru\/","base":"\/muzeul-ianca-versiune-in-lucru","baseFull":"https:\/\/agachediana.github.io\/muzeul-ianca-versiune-in-lucru\/"},"csrf.token":""}</script>
 	<script src="assets/core.min.js?701c25" defer></script>
 	<script src="assets/messages.min.js?701c25" type="module" defer></script>
 
+	<script>window.MI_API = "https:\/\/muzeu.savingdog.win\/api";</script>
 </head>
 <body class="is-page has-own-head ">
 <div role="note" style="background:#3d0b14;color:#efe5d3;text-align:center;padding:8px 16px;font:600 .78rem/1.4 'Source Sans 3',system-ui,sans-serif;letter-spacing:.08em">Versiune de lucru · nu este site-ul oficial al Muzeului Ianca</div>
@@ -87,7 +90,7 @@
 				<button type="button" class="a11y__open" data-radio-start aria-label="Écouter la page"><svg aria-hidden="true"><use href="#i-sound"/></svg><span aria-hidden="true">Écouter</span></button>
 			</div>
 						<details class="langs" data-langs>
-				<summary class="a11y__open" aria-label="Langue du site: Français"><svg aria-hidden="true"><use href="#i-globe"/></svg><span aria-hidden="true">FR</span></summary>
+				<summary class="a11y__open" aria-label="FR, Langue du site: Français"><svg aria-hidden="true"><use href="#i-globe"/></svg><span aria-hidden="true">FR</span></summary>
 				<ul class="langs__list">
 											<li><a href="povesti-ale-locului.html" hreflang="ro" lang="ro"><span class="langs__code" aria-hidden="true">RO</span>Română</a></li>
 											<li><a href="en-povesti-ale-locului.html" hreflang="en" lang="en"><span class="langs__code" aria-hidden="true">EN</span>English</a></li>
@@ -228,7 +231,7 @@
 											<li class="pv-list__li reveal" style="--d:0">
 							<a class="pv-item" href="fr-povesti-ale-locului-interviu-dr-brindusa-ilie.html" aria-current="true"								data-cinema-item data-video="https://turvirtual.muzeulianca.ro/media/video_6C7B2F4C_77B0_CA4F_41DD_5B38B354F0BF_en.mp4" data-title="Interview avec Dr. Brîndușa Ilie"
 								data-text="Dr. Brîndușa Ilie, conservatrice à la Section d&#039;Ethnographie du Musée de Brăila « Carol I », a coordonné le soutien spécial pour la maison paysanne déplacée dans la cour du musée."
-								data-img="/joomla/images/_mici/640/muzeu/povesti/dr-brindusa-ilie.webp" data-time="4:16">
+								data-img="/joomla/images/_mici/640/muzeu/povesti/dr-brindusa-ilie.webp" data-time="4:16" data-vtt="assets/interviu-dr-brindusa-ilie.ro.vtt">
 								<span class="pv-item__img">
 									<img src="assets/dr-brindusa-ilie.webp" width="640" height="360" alt="" loading="lazy">									<span class="pv-item__now" aria-hidden="true"><span></span><span></span><span></span></span>
 									<span class="pv-card__time"><span class="sr-only">Durée: </span>4:16</span>								</span>
@@ -239,7 +242,7 @@
 											<li class="pv-list__li reveal" style="--d:1">
 							<a class="pv-item" href="fr-povesti-ale-locului-interviu-preotul-paroh.html"								data-cinema-item data-video="https://turvirtual.muzeulianca.ro/media/video_572AE40A_76D0_7DCB_41DC_3BF31B13A919_en.mp4" data-title="Interview avec le prêtre paroissial"
 								data-text="Le prêtre paroissial d&#039;Ianca, filmé devant la maison paysanne du musée."
-								data-img="/joomla/images/_mici/640/muzeu/povesti/preotul-paroh.webp" data-time="2:53">
+								data-img="/joomla/images/_mici/640/muzeu/povesti/preotul-paroh.webp" data-time="2:53" data-vtt="assets/interviu-preotul-paroh.ro.vtt">
 								<span class="pv-item__img">
 									<img src="assets/preotul-paroh.webp" width="640" height="360" alt="" loading="lazy">									<span class="pv-item__now" aria-hidden="true"><span></span><span></span><span></span></span>
 									<span class="pv-card__time"><span class="sr-only">Durée: </span>2:53</span>								</span>
@@ -250,7 +253,7 @@
 											<li class="pv-list__li reveal" style="--d:2">
 							<a class="pv-item" href="fr-povesti-ale-locului-interviu-col-gaju.html"								data-cinema-item data-video="https://turvirtual.muzeulianca.ro/media/video_573F7DD0_76B3_CE57_41C9_CFF98B67CD14_en.mp4" data-title="Interview with Col. Gaju"
 								data-text="Un entretien lors de la visite virtuelle du Musée de Ianca."
-								data-img="/joomla/images/_mici/640/muzeu/povesti/col-gaju.webp" data-time="3:20">
+								data-img="/joomla/images/_mici/640/muzeu/povesti/col-gaju.webp" data-time="3:20" data-vtt="assets/interviu-col-gaju.ro.vtt">
 								<span class="pv-item__img">
 									<img src="assets/col-gaju.webp" width="640" height="360" alt="" loading="lazy">									<span class="pv-item__now" aria-hidden="true"><span></span><span></span><span></span></span>
 									<span class="pv-card__time"><span class="sr-only">Durée: </span>3:20</span>								</span>
@@ -261,7 +264,7 @@
 											<li class="pv-list__li reveal" style="--d:3">
 							<a class="pv-item" href="fr-povesti-ale-locului-interviu-comandor-dorin-ilie.html"								data-cinema-item data-video="https://turvirtual.muzeulianca.ro/media/video_107F3AF9_012D_DB71_4157_082241E6480A_en.mp4" data-title="Interview with Commander Aviator Dorin Ilie"
 								data-text="Le commandant aviateur Dorin Ilie, ancien commandant à Ianca et membre de l&#039;Association « Muzeul » Ianca."
-								data-img="/joomla/images/_mici/640/muzeu/povesti/comandor-dorin-ilie.webp" data-time="10:37">
+								data-img="/joomla/images/_mici/640/muzeu/povesti/comandor-dorin-ilie.webp" data-time="10:37" data-vtt="assets/interviu-comandor-dorin-ilie.ro.vtt">
 								<span class="pv-item__img">
 									<img src="assets/comandor-dorin-ilie.webp" width="640" height="360" alt="" loading="lazy">									<span class="pv-item__now" aria-hidden="true"><span></span><span></span><span></span></span>
 									<span class="pv-card__time"><span class="sr-only">Durée: </span>10:37</span>								</span>
@@ -272,7 +275,7 @@
 											<li class="pv-list__li reveal" style="--d:0">
 							<a class="pv-item" href="fr-povesti-ale-locului-muzeul-ianca-la-tvr-3.html"								data-cinema-item data-video="https://turvirtual.muzeulianca.ro/media/video_5FAC84CF_7D70_5E49_41C1_1174691096B2_en.mp4" data-title="Le Musée Ianca à TVR 3"
 								data-text="Présentation du musée faite par le prof. Ion Bărbuceanu dans l&#039;émission « Chanson et histoire » de TVR 3."
-								data-img="/joomla/images/_mici/640/muzeu/povesti/tvr3-cantec-si-poveste.webp" data-time="6:45">
+								data-img="/joomla/images/_mici/640/muzeu/povesti/tvr3-cantec-si-poveste.webp" data-time="6:45" data-vtt="assets/muzeul-ianca-la-tvr-3.ro.vtt">
 								<span class="pv-item__img">
 									<img src="assets/tvr3-cantec-si-poveste.webp" width="640" height="360" alt="" loading="lazy">									<span class="pv-item__now" aria-hidden="true"><span></span><span></span><span></span></span>
 									<span class="pv-card__time"><span class="sr-only">Durée: </span>6:45</span>								</span>
@@ -283,7 +286,7 @@
 											<li class="pv-list__li reveal" style="--d:1">
 							<a class="pv-item" href="fr-povesti-ale-locului-film-muzeul-ianca-ion-barbuceanu.html"								data-cinema-item data-video="https://turvirtual.muzeulianca.ro/media/video_171F9188_012C_A99F_4123_F2CF3E1BDA20_en.mp4" data-title="Film : Le Musée Ianca et le prof. Ion M. Bărbuceanu"
 								data-text="Un film sur le musée et son fondateur. Le film est volumineux (presque 1,2 Go) et démarre après avoir cliqué dessus."
-								data-img="/joomla/images/_mici/640/muzeu/povesti/film-ion-barbuceanu.webp" data-time="7:01">
+								data-img="/joomla/images/_mici/640/muzeu/povesti/film-ion-barbuceanu.webp" data-time="7:01" data-vtt="assets/film-muzeul-ianca-ion-barbuceanu.ro.vtt">
 								<span class="pv-item__img">
 									<img src="assets/film-ion-barbuceanu.webp" width="369" height="208" alt="" loading="lazy">									<span class="pv-item__now" aria-hidden="true"><span></span><span></span><span></span></span>
 									<span class="pv-card__time"><span class="sr-only">Durée: </span>7:01</span>								</span>
@@ -336,11 +339,12 @@
 			</div>
 							<div>
 					<h2 class="footer__h">À propos du musée</h2>
-					<ul><li><a href="fr-despre-asociatia.html">L’Association</a></li><li><a href="fr-despre-istoric.html">Istoricul</a></li><li><a href="fr-despre-amplasament.html">Amplasamentul</a></li><li><a href="fr-corpurile-muzeului.html">La collection</a></li><li><a href="fr-oamenii-muzeului.html">Les gens du musée</a></li><li><a href="fr-sustine-muzeul.html">Soutenir le Musée de Ianca</a></li><li><a href="fr-contact.html">Scrie-ne</a></li></ul>
+					<ul><li><a href="fr-despre-asociatia.html">L’Association</a></li><li><a href="fr-despre-istoric.html">Istoricul</a></li><li><a href="fr-despre-muzeul-pe-scurt.html">Muzeul pe scurt</a></li><li><a href="fr-despre-amplasament.html">Amplasamentul</a></li><li><a href="fr-corpurile-muzeului.html">La collection</a></li><li><a href="fr-oamenii-muzeului.html">Les gens du musée</a></li><li><a href="fr-sustine-muzeul.html">Soutenir le Musée de Ianca</a></li><li><a href="fr-contact.html">Scrie-ne</a></li></ul>
 				</div>
 										<div>
 					<h2 class="footer__h">Informations publiques</h2>
-					<ul><li><a href="fr-confidentialitate.html">Politique de confidentialité (RGPD)</a></li><li><a href="https://anpc.ro/" target="_blank" rel="noopener">A.N.P.C. – Autorité roumaine de protection des consommateurs</a></li><li><a href="https://reclamatiisal.anpc.ro" target="_blank" rel="noopener">Règlement extrajudiciaire des litiges (ANPC SAL)</a></li><li><span>Accrédité par le ministère roumain de la Culture : O.M.C.C.P.N. n° 2465/03.11.2009</span></li></ul>
+					<ul><li><a href="fr-confidentialitate.html">Politique de confidentialité (RGPD)</a></li><li><a href="fr-accesibilitate.html">Déclaration d’accessibilité</a></li><li><a href="fr-termeni-utilizare.html">Conditions d’utilisation</a></li><li><a href="https://anpc.ro/" target="_blank" rel="noopener">A.N.P.C. – Autorité roumaine de protection des consommateurs</a></li><li><span>Accrédité par le ministère roumain de la Culture : O.M.C.C.P.N. n° 2465/03.11.2009</span></li></ul>
+											<a class="footer__sal" href="https://reclamatiisal.anpc.ro/" target="_blank" rel="noopener"><img src="assets/anpc-sal.png" width="201" height="50" style="width:201px" loading="lazy" decoding="async" alt="Règlement extrajudiciaire des litiges (ANPC SAL)"></a>
 									</div>
 										<div class="footer__afcn">
 					<p><strong>Projet culturel cofinancé par l’Administration du Fonds culturel national (AFCN).</strong></p>
@@ -348,7 +352,7 @@
 				</div>
 					</div>
 		<div class="footer__bottom">
-			<p class="footer__id">Association culturelle et historique « Muzeul » Ianca · E-mail: iancamuzeul@yahoo.ro</p>			<span>© 2026 Tous droits réservés | Musée de Ianca</span>
+			<p class="footer__id">Association culturelle et historique « Muzeul » Ianca · Siège: orașul Ianca, str. Gării nr. 9, județul Brăila · iancamuzeul@yahoo.ro</p>			<span>© 2026 Tous droits réservés | Musée de Ianca</span>
 		</div>
 	</div>
 		<p class="footer__wordmark" aria-hidden="true" data-text="Musée de Ianca"></p>
@@ -395,7 +399,7 @@
 	</div>
 
 	<div class="a11y-panel__foot">
-		<button type="button" class="link-arrow" data-a11y="reset"><svg aria-hidden="true"><use href="#i-reset"/></svg>Tout réinitialiser</button>	</div>
+		<button type="button" class="link-arrow" data-a11y="reset"><svg aria-hidden="true"><use href="#i-reset"/></svg>Tout réinitialiser</button><a class="mi-a11y-decl" href="fr-accesibilitate.html">Déclaration d’accessibilité</a>	</div>
 </div>
 <div class="reading-guide" aria-hidden="true"></div>
 
@@ -423,7 +427,7 @@
 
 <a class="to-top" href="#top" data-to-top aria-label="Retour en haut" hidden><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
 
-<button class="ai-fab" type="button" aria-expanded="false" aria-controls="ai-panel">
+<button class="ai-fab" type="button" aria-label="Demandez au musée" aria-expanded="false" aria-controls="ai-panel">
 	<span class="ai-fab__ic" aria-hidden="true"><svg class="ai-fab__chat"><use href="#i-chat"/></svg><svg class="ai-fab__x"><use href="#i-x"/></svg></span>
 	<span class="ai-fab__txt">Demandez au musée</span>
 </button>

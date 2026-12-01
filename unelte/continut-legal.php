@@ -76,7 +76,8 @@ $compId = (int) $one("SELECT extension_id FROM #__extensions WHERE element = 'co
 if (!$one("SELECT id FROM #__menu_types WHERE menutype = 'altepagini'")) {
 	echo "meniu ascuns nou: altepagini\n";
 	if (!$proba) {
-		$db->insertObject('#__menu_types', (object) ['asset_id' => 0, 'menutype' => 'altepagini', 'title' => 'Alte pagini', 'description' => 'Pagini legate din subsol', 'client_id' => 0]);
+		$tip = (object) ['asset_id' => 0, 'menutype' => 'altepagini', 'title' => 'Alte pagini', 'description' => 'Pagini legate din subsol', 'client_id' => 0];
+		$db->insertObject('#__menu_types', $tip);
 	}
 }
 
@@ -98,8 +99,13 @@ foreach ($pagini as $alias => $titlu) {
 				exit('EROARE pagina: ' . $t->getError() . "\n");
 			}
 			$id = (int) $t->id;
-			$db->insertObject('#__workflow_associations', (object) ['item_id' => $id, 'stage_id' => $stage, 'extension' => 'com_content.article']);
 		}
+	}
+	// legatura cu fluxul de lucru (fara ea articolul nu se poate edita din administrare);
+	// insertObject cere o variabila, nu un obiect facut pe loc (Joomla 6)
+	if ($id && !$proba && !$one('SELECT item_id FROM #__workflow_associations WHERE extension = ' . $db->quote('com_content.article') . ' AND item_id = ' . $id)) {
+		$asoc = (object) ['item_id' => $id, 'stage_id' => $stage, 'extension' => 'com_content.article'];
+		$db->insertObject('#__workflow_associations', $asoc);
 	}
 	$articole[$alias] = $id;
 
